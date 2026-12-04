@@ -346,7 +346,7 @@
       .lyrics-stage-head .hint { font-size: 11.5px; color: var(--ink-faint); }
       .lyrics-wrap { position: relative; }
       .lyrics-viewport {
-        height: 196px; overflow-y: auto; position: relative;
+        height: 196px; overflow-y: auto; position: relative; touch-action: none;
         scrollbar-width: none;
         -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
         mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
@@ -355,7 +355,7 @@
       @media (max-width: 820px) { .lyrics-viewport { height: 188px; } }
       /* top/bottom padding = half the stage minus half a line, so the first
          and last lines can sit exactly on the vertical centre */
-      .lyrics { padding: 82px 10px; text-align: center; }
+      .lyrics { padding: 82px 10px; text-align: center; will-change: transform; }
       @media (max-width: 820px) { .lyrics { padding: 78px 8px; } }
       .lyrics .stanza { margin: 0 0 10px; }
       .lyrics .stanza:last-child { margin-bottom: 0; }
@@ -363,7 +363,7 @@
         margin: 0; padding: 0 6px; font-size: 16.5px; line-height: 1.95; color: var(--ink);
         font-family: "Noto Serif SC", "Songti SC", serif; font-weight: 600;
         text-align: center; cursor: pointer; border-radius: 8px;
-        transition: color 0.3s ease, opacity 0.3s ease, transform 0.3s ease, background 0.2s ease;
+        transition: color 0.45s cubic-bezier(0.33, 1, 0.68, 1), opacity 0.45s cubic-bezier(0.33, 1, 0.68, 1), transform 0.45s cubic-bezier(0.33, 1, 0.68, 1), background 0.25s ease;
         transform-origin: center center;
       }
       .lyrics p:hover { background: var(--panel-2); }
@@ -388,6 +388,9 @@
       .follow-btn.show { display: inline-flex; }
       .follow-btn:hover { filter: brightness(1.07); }
       @media (prefers-color-scheme: dark) { .follow-btn { color: #221503; } }
+      @media (prefers-reduced-motion: reduce) {
+        .lyrics p { transition: none; }
+      }
 
       footer.note { margin-top: 26px; color: var(--ink-faint); font-size: 12.5px; text-align: center; }
     </style>
@@ -1076,23 +1079,31 @@
           drawSpectrum(playing);
           drawParticles(playing, dt);
         }
+        updateLyricsFrame(dt);
       }
       requestAnimationFrame(frameLoop);
 
-      window.addEventListener("resize", function () { sizeParticles(); sizeSpectrum(); });
+      window.addEventListener("resize", function () { sizeParticles(); sizeSpectrum(); measureLines(); });
 
       /* ================= lyric sync =================
          The ONLY timing source is each track's lineTimes array: one start
          time (seconds) per lyric line, in flattened lyric order. Current-line
-         detection and scrolling read nothing else, so swapping in real
-         transcribed times later means replacing those numbers only. */
+         detection reads nothing else, so swapping in real transcribed times
+         later means replacing those numbers only.
+         Positioning is a continuous drift, not a per-line jump: the master
+         rAF loop interpolates the column's translateY between the current
+         line's centre offset and the next line's, weighted by playback
+         progress through the line, so the text glides upward at a steady
+         pace and the next line lands exactly on centre as it starts. */
       var lineEls = [];
       var lineStarts = [];
+      var lineCenterY = []; // translateY that centres each line on the stage
       var curLine = -1;
       var follow = true;
       var suspendUntil = 0;
-      var progTarget = null;
-      var progFrom = 0;
+      var lyrY = 0;         // displayed translateY of the lyrics column
+      var lyrSnap = true;   // next frame aligns instantly (seek / track change)
+      var suppressClickUntil = 0;
 
       function useLineTimes(t) {
         lineStarts = (t.lineTimes || []).slice(0, lineEls.length);
@@ -1107,71 +1118,153 @@
         return idx;
       }
 
-      function scrollToLine(idx, instant) {
-        var el = lineEls[idx];
-        if (!el) return;
+      // Measure each line's centre against the stage centre. Rects include
+      // the column's current transform, so adding lyrY back cancels it out.
+      function measureLines() {
+        lineCenterY = [];
+        if (!lineEls.length) return;
         var vRect = lyricsViewport.getBoundingClientRect();
-        var r = el.getBoundingClientRect();
-        var target = lyricsViewport.scrollTop + (r.top - vRect.top) - vRect.height / 2 + r.height / 2;
-        var maxScroll = Math.max(0, lyricsViewport.scrollHeight - lyricsViewport.clientHeight);
-        target = Math.min(Math.max(0, target), maxScroll);
-        progFrom = lyricsViewport.scrollTop;
-        progTarget = target;
-        lyricsViewport.scrollTo({ top: target, behavior: (instant || reducedMotion) ? "auto" : "smooth" });
+        var mid = vRect.top + vRect.height / 2;
+        for (var i = 0; i < lineEls.length; i++) {
+          var r = lineEls[i].getBoundingClientRect();
+          lineCenterY.push(lyrY + mid - (r.top + r.height / 2));
+        }
       }
 
-      function setCurrentLine(idx, force) {
-        if (idx !== curLine) {
-          if (curLine >= 0 && lineEls[curLine]) lineEls[curLine].classList.remove("current");
-          for (var n = 0; n < lineEls.length; n++) lineEls[n].classList.remove("near");
-          curLine = idx;
-          if (curLine >= 0 && lineEls[curLine]) {
-            lineEls[curLine].classList.add("current");
-            if (lineEls[curLine - 1]) lineEls[curLine - 1].classList.add("near");
-            if (lineEls[curLine + 1]) lineEls[curLine + 1].classList.add("near");
-          }
-          lyricsBox.classList.toggle("has-current", curLine >= 0);
+      // The drift target at a playback time: line idx sits on centre at its
+      // start time and the next line reaches centre at its own start time,
+      // with a constant-speed glide in between.
+      function lyricsBaseY(time) {
+        if (!lineCenterY.length) return 0;
+        var idx = findLine(time);
+        if (idx < 0) return lineCenterY[0];
+        if (idx >= lineCenterY.length - 1) return lineCenterY[lineCenterY.length - 1];
+        var t0 = lineStarts[idx], t1 = lineStarts[idx + 1];
+        var f = t1 > t0 ? (time - t0) / (t1 - t0) : 0;
+        if (f < 0) f = 0; else if (f > 1) f = 1;
+        return lineCenterY[idx] + (lineCenterY[idx + 1] - lineCenterY[idx]) * f;
+      }
+
+      function clampLyrY(y) {
+        if (!lineCenterY.length) return y;
+        var lo = lineCenterY[lineCenterY.length - 1] - 28;
+        var hi = lineCenterY[0] + 28;
+        return y < lo ? lo : (y > hi ? hi : y);
+      }
+
+      function applyLyrY() {
+        lyricsBox.style.transform = "translate3d(0," + lyrY.toFixed(2) + "px,0)";
+      }
+
+      function setCurrentLine(idx) {
+        if (idx === curLine) return;
+        if (curLine >= 0 && lineEls[curLine]) lineEls[curLine].classList.remove("current");
+        for (var n = 0; n < lineEls.length; n++) lineEls[n].classList.remove("near");
+        curLine = idx;
+        if (curLine >= 0 && lineEls[curLine]) {
+          lineEls[curLine].classList.add("current");
+          if (lineEls[curLine - 1]) lineEls[curLine - 1].classList.add("near");
+          if (lineEls[curLine + 1]) lineEls[curLine + 1].classList.add("near");
         }
-        if (curLine < 0) return;
-        if (force) {
-          follow = true;
-          suspendUntil = 0;
-          followBtn.classList.remove("show");
-          scrollToLine(curLine, false);
-        } else if (follow && Date.now() >= suspendUntil) {
-          followBtn.classList.remove("show");
-          scrollToLine(curLine, false);
-        }
+        lyricsBox.classList.toggle("has-current", curLine >= 0);
       }
 
       function syncLyrics(force) {
-        setCurrentLine(findLine(audio.currentTime), force);
+        setCurrentLine(findLine(audio.currentTime));
+        if (force) {
+          // seek / line click: re-engage follow and align on the next frame,
+          // with no glide or leftover motion queued behind it
+          follow = true;
+          suspendUntil = 0;
+          followBtn.classList.remove("show");
+          lyrSnap = true;
+        }
+      }
+
+      // Called every frame by the master rAF loop.
+      function updateLyricsFrame(dt) {
+        if (!lineEls.length) return;
+        setCurrentLine(findLine(audio.currentTime));
+        var following = follow && Date.now() >= suspendUntil;
+        if (following) followBtn.classList.remove("show");
+        if (reducedMotion) {
+          // degraded mode: no drift, sit exactly on the current line and
+          // move only when the line changes
+          lyrY = (curLine >= 0 && curLine < lineCenterY.length)
+            ? lineCenterY[curLine] : lyricsBaseY(audio.currentTime);
+          applyLyrY();
+          return;
+        }
+        if (!following) return; // the user is browsing: the position is theirs
+        var base = lyricsBaseY(audio.currentTime);
+        if (lyrSnap) {
+          lyrY = base;
+          lyrSnap = false;
+        } else {
+          // exponential approach: absorbs currentTime jitter during the
+          // drift and glides back to the current line when follow resumes
+          lyrY += (base - lyrY) * (1 - Math.exp(-dt / 0.13));
+          if (Math.abs(base - lyrY) < 0.05) lyrY = base;
+        }
+        applyLyrY();
       }
 
       function suspendFollow() {
         suspendUntil = Date.now() + 5000;
         if (curLine >= 0) followBtn.classList.add("show");
       }
-      lyricsViewport.addEventListener("wheel", suspendFollow, { passive: true });
-      lyricsViewport.addEventListener("touchstart", suspendFollow, { passive: true });
+      // Manual browsing moves the same transform the drift drives: wheel on
+      // desktop, drag on touch. Both suspend follow for a few seconds.
+      lyricsViewport.addEventListener("wheel", function (e) {
+        e.preventDefault();
+        var d = e.deltaY;
+        if (e.deltaMode === 1) d *= 33;
+        else if (e.deltaMode === 2) d *= lyricsViewport.clientHeight;
+        lyrY = clampLyrY(lyrY - d);
+        applyLyrY();
+        suspendFollow();
+      }, { passive: false });
+      // The stage stays a scrollable port, but positioning is transform-only:
+      // any native scroll (keyboard, scroll restore) is folded into the
+      // transform offset and the scroll position reset straight back to 0.
       lyricsViewport.addEventListener("scroll", function () {
-        if (progTarget !== null) {
-          var st = lyricsViewport.scrollTop;
-          var lo = Math.min(progFrom, progTarget) - 3;
-          var hi = Math.max(progFrom, progTarget) + 3;
-          if (st >= lo && st <= hi) {
-            if (Math.abs(st - progTarget) <= 2) progTarget = null;
-            return;
-          }
-          progTarget = null;
+        var st = lyricsViewport.scrollTop;
+        if (st !== 0) {
+          lyrY = clampLyrY(lyrY - st);
+          lyricsViewport.scrollTop = 0;
+          applyLyrY();
+          suspendFollow();
+        }
+      });
+      var touchStartY = null, touchStartLyrY = 0, touchMoved = false;
+      lyricsViewport.addEventListener("touchstart", function (e) {
+        if (e.touches.length === 1) {
+          touchStartY = e.touches[0].clientY;
+          touchStartLyrY = lyrY;
+          touchMoved = false;
         }
         suspendFollow();
-      });
+      }, { passive: true });
+      lyricsViewport.addEventListener("touchmove", function (e) {
+        if (touchStartY === null || e.touches.length !== 1) return;
+        var dy = e.touches[0].clientY - touchStartY;
+        if (Math.abs(dy) > 8) {
+          touchMoved = true;
+          suppressClickUntil = Date.now() + 400;
+        }
+        if (touchMoved) {
+          lyrY = clampLyrY(touchStartLyrY + dy);
+          applyLyrY();
+          suspendFollow();
+        }
+      }, { passive: true });
+      lyricsViewport.addEventListener("touchend", function () { touchStartY = null; });
+      lyricsViewport.addEventListener("touchcancel", function () { touchStartY = null; });
       followBtn.addEventListener("click", function () {
         follow = true;
         suspendUntil = 0;
         followBtn.classList.remove("show");
-        if (curLine >= 0) scrollToLine(curLine, false);
+        lyrSnap = false; // glide back through the frame loop's easing
       });
 
       function fmt(sec) {
@@ -1226,6 +1319,7 @@
             p.title = "跳到这一行";
             (function (el) {
               el.addEventListener("click", function () {
+                if (Date.now() < suppressClickUntil) return; // was a drag, not a tap
                 var idx = lineEls.indexOf(el);
                 if (idx < 0 || idx >= lineStarts.length) return;
                 ensureAudioGraph();
@@ -1246,10 +1340,11 @@
         follow = true;
         suspendUntil = 0;
         followBtn.classList.remove("show");
-        progTarget = 0;
-        progFrom = lyricsViewport.scrollTop;
-        lyricsViewport.scrollTop = 0;
+        lyrY = 0;
+        lyrSnap = true;
+        lyricsBox.style.transform = "translate3d(0, 0px, 0)";
         useLineTimes(t);
+        measureLines();
       }
 
       function markActive() {
@@ -1380,6 +1475,10 @@
       makeParticles(TRACKS[0].theme);
       applyFx();
       renderLyrics(TRACKS[0]);
+      if (document.fonts && document.fonts.ready) {
+        // webfont arrival changes line heights: re-measure the centres
+        document.fonts.ready.then(function () { measureLines(); });
+      }
       markActive();
       updatePlayUI();
     </script>
