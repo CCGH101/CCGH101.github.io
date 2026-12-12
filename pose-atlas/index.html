@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>形衣颜手册｜动作·服饰·面孔参考库</title>
+<style>
+:root{
+  --bg:#e9ebee; --panel:#ffffff; --sidebar:#171c28; --card:#ffffff; --imgbg:#dfe3e9;
+  --ink:#1a2233; --muted:#5d6575; --faint:#98a0ae; --line:#d2d7df; --line2:#dde1e8;
+  --chip:#e4e7ec; --black:#1c2333; --black-ink:#fff;
+  --accent:#4338ca; --accent-bg:#e3e6fb; --pink:#9d2c4a; --pink-bg:#fbe9ee;
+  --radius:10px; --shadow:0 10px 28px rgba(20,28,48,.14);
+  --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1219; --panel:#171c28; --sidebar:#12161f; --card:#1a2130; --imgbg:#242c3f;
+    --ink:#eceef4; --muted:#9aa3b5; --faint:#6b7488; --line:#2b3347; --line2:#242c3f;
+    --chip:#242c3f; --black:#eceef4; --black-ink:#171c28; --accent:#818cf8; --accent-bg:#262b52; --pink-bg:#3d1626;
+    --shadow:0 10px 28px rgba(0,0,0,.5); }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:ui-sans-system,system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
+button,[role="button"],select,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ============ LAYOUT（顶部导航 · 全宽版式） ============ */
+.app{display:block;min-height:100vh}
+.sidebar{display:none}
+.main{width:100%;min-width:0;display:flex;flex-direction:column}
+
+/* ============ SIDEBAR ============ */
+.brand{display:flex;gap:10px;align-items:flex-start;padding:2px 6px 18px}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:0 0 34px}
+.brand-mark svg{width:19px;height:19px}
+.brand h1{font-size:14.5px;line-height:1.15;margin:1px 0 3px;letter-spacing:.01em;font-weight:800}
+.brand p{margin:0;font-size:11.5px;color:var(--muted)}
+.nav-sec{font-size:11.5px;color:var(--faint);padding:14px 8px 7px;font-weight:500}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:9px;font-size:13.5px;font-weight:500;color:var(--ink);min-height:36px;width:100%;background:none;border:0;text-align:left}
+.nav-item svg{width:17px;height:17px;flex:0 0 17px;stroke:var(--muted)}
+.nav-item:hover{background:var(--chip)}
+.nav-item.active{background:var(--chip);font-weight:700}
+.nav-item.active svg{stroke:var(--ink)}
+.nav-item .count{margin-left:auto;font-size:12px;color:var(--muted);font-weight:500}
+.nav-item .pro{margin-left:auto;font-size:10px;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.side-spacer{flex:1}
+.recipe-box{display:flex;gap:10px;align-items:center;background:var(--chip);border-radius:12px;padding:11px 12px;width:100%;border:0;text-align:left;color:var(--ink)}
+.recipe-box .ric{width:30px;height:30px;border-radius:8px;background:var(--card);display:grid;place-items:center;flex:0 0 30px}
+.recipe-box .ric svg{width:16px;height:16px}
+.recipe-box b{font-size:12.5px;display:block}
+.recipe-box span{font-size:11px;color:var(--muted);display:block;margin-top:1px}
+.gh-link{display:flex;gap:7px;align-items:center;font-size:12px;color:var(--muted);padding:12px 8px 2px;min-height:32px}
+.gh-link svg{width:14px;height:14px}
+
+/* ============ TOPBAR ============ */
+.topbar{min-height:58px;background:#1c2333;border-bottom:3px solid var(--accent);color:#fff;display:flex;align-items:center;gap:14px;padding:6px 22px;position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.topbar .collapse{width:32px;height:32px;border-radius:8px;border:0;background:none;display:grid;place-items:center;color:var(--muted)}
+.topbar .collapse svg{width:17px;height:17px}
+.topbar .crumb{font-size:13.5px;font-weight:600;border-left:1px solid var(--line);padding-left:14px}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.pill-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.pill-btn svg{width:14px;height:14px}
+.pill-btn.safe{color:#c7d2fe;border-color:#4b5570;background:#2a3350}
+.pill-btn.safe.off{color:var(--muted);background:var(--card);border-color:var(--line)}
+.pill-btn.black{background:#4338ca;color:#fff;border-color:#4338ca}
+.flag-btn{width:34px;height:34px;border-radius:9px;border:1px solid transparent;background:none;display:grid;place-items:center;font-size:16px;padding:0}
+.flag-btn.sel{border-color:#fff;background:#2a3350}
+.icon-btn{width:34px;height:34px;border-radius:9px;border:0;background:none;display:grid;place-items:center;color:#c6ccd9}
+.icon-btn svg{width:17px;height:17px}
+.mobile-brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:.04em;color:#fff;font-family:Georgia,"Songti SC","STSong",serif}
+.mobile-brand .brand-mark{width:30px;height:30px;flex-basis:30px;border-radius:6px;background:#fff;color:#1c2333}
+.mobile-brand small{display:block;font-size:10.5px;font-weight:500;color:#aeb6c6;letter-spacing:.06em;font-family:ui-sans-system,system-ui,sans-serif}
+.mobile-nav{display:flex;gap:8px;padding:12px 22px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.mobile-nav::-webkit-scrollbar{display:none}
+.mobile-nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:600;color:var(--ink);min-height:38px}
+.mobile-nav button:hover{background:var(--chip)}
+.mobile-nav button.active{background:var(--black);color:var(--black-ink);border-color:var(--black)}
+.topbar .collapse{display:none}
+.topbar .crumb{display:none}
+
+/* ============ CONTENT ============ */
+.content{padding:24px 30px 150px;max-width:1500px;width:100%;margin:0 auto}
+.title-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.title-row h2{font-size:28px;margin:0;font-weight:700;letter-spacing:.02em;font-family:Georgia,"Songti SC","STSong","SimSun",serif}
+
+/* ============ SAFETY NOTICE + FOOTER DISCLAIMER ============ */
+.notice-bar{display:flex;gap:10px;align-items:flex-start;background:var(--accent-bg);border-radius:8px;padding:11px 14px;margin-bottom:20px;font-size:12.5px;line-height:1.6;color:var(--ink)}
+.notice-bar svg{width:16px;height:16px;flex:0 0 16px;margin-top:2px;stroke:var(--accent)}
+.notice-bar p{margin:0;flex:1;min-width:0}
+.notice-bar button{flex:0 0 auto;border:0;background:none;color:var(--accent);font-weight:700;font-size:12.5px;padding:2px 0;text-decoration:underline;text-underline-offset:3px;min-height:28px}
+.site-footer{margin-top:48px;border-top:1px solid var(--line);padding-top:22px}
+.disclaimer{background:var(--chip);border-radius:14px;padding:18px 20px}
+.disclaimer h4{margin:0 0 9px;font-size:14px;display:flex;gap:8px;align-items:center}
+.disclaimer h4 svg{width:16px;height:16px;stroke:var(--accent)}
+.disclaimer p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.75}
+.disclaimer p + p{margin-top:7px}
+.foot-meta{margin-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.foot-meta a{display:inline-flex;gap:6px;align-items:center;min-height:28px}
+.foot-meta a svg{width:13px;height:13px}
+.disc-list{margin:6px 0 0;padding-left:19px;color:var(--muted);font-size:13px;line-height:1.8}
+.disc-list li{margin:5px 0}
+.disc-list b{color:var(--ink)}
+.title-tools{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--chip);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--muted);min-height:32px}
+.seg button.sel{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.seg.dark button.sel{background:var(--black);color:var(--black-ink);box-shadow:none}
+
+.type-row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.type-pill{border:0;background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;min-height:36px}
+.type-pill.sel{background:var(--black);color:var(--black-ink)}
+.type-pill.unlock{background:var(--pink-bg);color:var(--pink);border:1.5px dashed #f3a8c0;font-weight:700}
+
+.filter-bar{margin-top:14px;background:var(--chip);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search-box{flex:1 1 280px;display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:0 13px;height:40px}
+.search-box svg{width:15px;height:15px;flex:0 0 15px;stroke:var(--faint)}
+.search-box input{border:0;outline:0;background:none;flex:1;font-size:13px;color:var(--ink);min-width:0}
+.search-box input::placeholder{color:var(--faint)}
+.cat-select{height:40px;border:1px solid var(--line2);border-radius:10px;background:var(--card);padding:0 10px;font-size:13px;font-weight:500;color:var(--ink);max-width:230px}
+.view-seg{display:inline-flex;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:3px;gap:1px;flex-wrap:wrap}
+.view-seg button{border:0;background:transparent;border-radius:7px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--muted);min-height:32px}
+.view-seg button.sel{background:var(--black);color:var(--black-ink)}
+.reset-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:0;background:none;font-size:13px;font-weight:600;color:var(--ink);min-height:36px;padding:0 8px}
+.reset-btn svg{width:14px;height:14px}
+.result-line{margin:14px 2px 0;font-size:12.5px;color:var(--muted)}
+.result-line b{color:var(--ink)}
+.loading-line{margin:40px 2px;font-size:13.5px;color:var(--muted);text-align:center}
+
+/* ============ GRID / CARDS ============ */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px;margin-top:18px}
+.grid>*{min-width:0}
+.card{background:var(--card);border-radius:var(--radius);padding:9px 9px 13px;display:flex;flex-direction:column;min-width:0;text-align:left;border:1px solid var(--line2);color:var(--ink);width:100%}
+.more-row{grid-column:1/-1;display:flex;justify-content:center;padding:10px 0 4px}
+.more-btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:11px 22px;font-weight:700;font-size:13.5px;color:var(--ink);min-height:44px}
+.more-btn:hover{background:var(--chip)}
+.img-wrap{position:relative;background:var(--imgbg);border-radius:6px;aspect-ratio:.82;overflow:hidden}
+.img-wrap img.main{width:100%;height:100%;object-fit:contain}
+.img-wrap img.main.cover{object-fit:cover}
+.img-wrap.depth{background:#101010}
+.badge-id{position:absolute;top:9px;left:9px;background:rgba(255,255,255,.92);color:#1a2233;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:.03em;z-index:2;border:1px solid #d2d7df}
+.badge-view{position:absolute;top:11px;right:11px;font-size:11.5px;font-weight:600;color:var(--ink);z-index:2;text-shadow:0 1px 3px rgba(255,255,255,.6)}
+.img-wrap.depth .badge-view{color:#eee;text-shadow:none}
+.badge-hot{position:absolute;bottom:9px;right:9px;background:var(--pink);color:#fff;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;z-index:2}
+.add-btn{position:absolute;left:9px;bottom:9px;background:rgba(28,35,51,.94);color:#fff;border:0;border-radius:999px;font-size:12px;font-weight:600;padding:7px 12px;display:inline-flex;gap:5px;align-items:center;min-height:32px;z-index:2}
+.add-btn.added{background:var(--accent)}
+.card h3{font-size:13.5px;line-height:1.35;margin:11px 4px 0;font-weight:700}
+.meta-row{display:flex;justify-content:space-between;gap:8px;margin:7px 4px 0;font-size:11.5px}
+.meta-row .l{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta-row .r{font-weight:600;white-space:nowrap}
+.thumb-row{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}
+.thumb{border:1.5px solid transparent;background:var(--imgbg);border-radius:9px;padding:3px 2px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;color:var(--muted);overflow:hidden}
+.thumb img{width:100%;height:34px;object-fit:cover;border-radius:5px}
+.thumb span{font-size:8.5px;line-height:1.15;text-align:center;font-weight:500}
+.thumb.sel{border-color:var(--ink);background:var(--card);color:var(--ink)}
+.card.single .thumb-row{display:none}
+.tag-row{display:flex;gap:5px;flex-wrap:wrap;margin:8px 4px 0}
+.tag{font-size:10.5px;background:var(--chip);color:var(--muted);border-radius:999px;padding:3px 8px;font-weight:500}
+.empty-state{grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--muted)}
+.empty-state b{color:var(--ink);font-size:16px;display:block;margin-bottom:6px}
+
+/* overview */
+.ov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.ov-card{background:var(--card);border-radius:var(--radius);padding:20px}
+.ov-card .num{font-size:30px;font-weight:800}
+.ov-card .lbl{color:var(--muted);font-size:12.5px;margin-top:3px}
+.ov-card p{color:var(--muted);font-size:13px;line-height:1.6}
+.ov-card button{margin-top:8px}
+
+/* ============ BOTTOM COMPOSE BAR ============ */
+.compose-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:40;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);box-shadow:var(--shadow);border-radius:10px;padding:9px;display:flex;gap:8px;align-items:stretch;width:min(880px,calc(100vw - 32px))}
+.slot{flex:1;background:var(--chip);border:0;border-radius:11px;display:flex;align-items:center;gap:9px;padding:9px 13px;text-align:left;color:var(--muted);min-height:48px;min-width:0}
+.slot svg{width:16px;height:16px;flex:0 0 16px}
+.slot .s-lbl{font-size:11px;display:block}
+.slot .s-val{font-size:12.5px;font-weight:700;color:var(--ink);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.slot.filled{background:var(--accent-bg);color:var(--accent)}
+.compose-actions{display:flex;gap:8px;align-items:center}
+.btn-light{border:1px solid var(--line);background:var(--card);border-radius:11px;padding:0 15px;font-weight:600;font-size:13px;display:inline-flex;gap:6px;align-items:center;min-height:48px;color:var(--ink)}
+.btn-light svg{width:14px;height:14px}
+.btn-black{background:#4338ca;color:#fff;border:0;border-radius:8px;padding:0 17px;font-weight:700;font-size:13px;display:inline-flex;gap:6px;align-items:center;min-height:48px;white-space:nowrap}
+.btn-black svg{width:14px;height:14px}
+
+/* ============ MODAL ============ */
+.modal-back{position:fixed;inset:0;background:rgba(15,16,15,.45);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal-back.open{display:flex}
+.modal{background:var(--panel);width:min(720px,100vw);max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:24px 24px calc(24px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+@media(min-width:700px){.modal-back{align-items:center;padding:20px}.modal{border-radius:20px}}
+.modal h3{margin:0 0 4px;font-size:19px;line-height:1.35}
+.modal .sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.detail-img{background:var(--imgbg);border-radius:14px;overflow:hidden;display:grid;place-items:center;margin-bottom:14px}
+.detail-img img{max-height:56vh;width:100%;object-fit:contain}
+.detail-img.tall img{max-height:64vh}
+.detail-views{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.detail-views button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:5px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted);min-width:64px}
+.detail-views button img{width:52px;height:56px;object-fit:cover;border-radius:6px}
+.detail-views button.sel{border-color:var(--ink);color:var(--ink)}
+.kv{display:flex;flex-direction:column;gap:0;margin-bottom:6px}
+.kv .row{display:flex;gap:12px;padding:8px 2px;border-bottom:1px solid var(--line2);font-size:13px}
+.kv .row .k{flex:0 0 76px;color:var(--muted)}
+.kv .row .v{flex:1;line-height:1.55;word-break:break-word}
+.recipe-list{display:flex;flex-direction:column;gap:9px;margin-bottom:16px}
+.recipe-item{display:flex;gap:12px;align-items:center;background:var(--chip);border-radius:12px;padding:10px 13px}
+.recipe-item img{width:44px;height:52px;object-fit:cover;border-radius:8px;flex:0 0 44px;background:var(--card)}
+.recipe-item b{font-size:13.5px;display:block;line-height:1.35}
+.recipe-item span{font-size:11.5px;color:var(--muted)}
+.recipe-item button{margin-left:auto;border:0;background:none;color:var(--muted);font-size:16px;width:36px;height:36px;flex:0 0 36px}
+.prompt-box{background:var(--imgbg);border-radius:12px;padding:14px;font-size:12.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto}
+.modal-actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
+.modal-actions .btn-black,.modal-actions .btn-light{min-height:44px}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));background:var(--black);color:var(--black-ink);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+
+/* ============ PASSWORD GATE ============ */
+.gate{display:none}
+body.locked .gate{display:flex;position:fixed;inset:0;z-index:100;background:var(--bg);align-items:center;justify-content:center;padding:20px}
+body.locked .app,body.locked .compose-bar,body.locked .modal-back,body.locked .toast{display:none!important}
+.gate-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 28px 28px;width:min(360px,100%);text-align:center;box-shadow:var(--shadow)}
+.gate-ic{width:52px;height:52px;border-radius:14px;background:var(--black);color:var(--black-ink);display:grid;place-items:center;margin:0 auto 16px}
+.gate-ic svg{width:24px;height:24px}
+.gate-card h2{font-size:19px;margin:0 0 6px}
+.gate-card p{color:var(--muted);font-size:13px;margin:0 0 18px;line-height:1.55}
+.gate-card input{width:100%;height:48px;border:1px solid var(--line);border-radius:11px;padding:0 14px;font-size:16px;text-align:center;background:var(--panel);color:var(--ink);outline:none;letter-spacing:.08em}
+.gate-card input:focus{border-color:var(--ink)}
+.gate-err{color:var(--pink)!important;font-weight:600;margin:12px 0 0!important}
+.gate-btn{width:100%;justify-content:center;margin-top:16px;min-height:48px}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1280px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){
+  .mobile-nav{padding:10px 14px}
+  .topbar{padding:6px 10px;gap:8px}
+  .top-actions{gap:4px;flex-wrap:nowrap;min-width:0}
+  .flag-btn{display:none}
+  .flag-btn.sel{display:grid;width:30px;height:30px}
+  #randomCharBtn{display:none}
+  .pill-btn{padding:0 9px;height:32px;font-size:11.5px}
+  .icon-btn{width:30px;height:30px}
+  .topbar .crumb{display:none}
+  .content{padding:16px 14px 160px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px 10px}
+  .compose-bar{width:calc(100vw - 20px);flex-wrap:wrap}
+  .slot{flex:1 1 30%}
+  .compose-actions{flex:1}
+  .compose-actions .btn-light,.compose-actions .btn-black{flex:1;justify-content:center}
+  .pill-btn .lbl-long{display:none}
+  .ov-grid{grid-template-columns:1fr}
+  .cat-select{max-width:100%}
+}
+@media(max-width:420px){.card h3{font-size:12.5px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<!-- ================= PASSWORD GATE ================= -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <form class="gate-card" id="gateForm" autocomplete="off">
+    <div class="gate-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+    <h2 id="gateTitle">请输入访问密码</h2>
+    <p>此工具设有访问密码，输入正确密码后即可查看图库内容。</p>
+    <input type="password" id="gateInput" placeholder="访问密码" aria-label="访问密码"/>
+    <p class="gate-err" id="gateErr" hidden>密码不正确，请重新输入。</p>
+    <button type="submit" class="btn-black gate-btn">进入</button>
+  </form>
+</div>
+
+<div class="app">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar" aria-label="侧边栏">
+    <div class="brand">
+      <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/></svg></div>
+      <div><h1>形 · 衣 · 颜</h1><p>动作 / 服饰 / 面孔参考手册</p></div>
+    </div>
+
+    <div class="nav-sec">工作区</div>
+    <button class="nav-item" data-nav="overview"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>手册概览</button>
+    <button class="nav-item" data-nav="studio"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l1.7 4.6L18 9.2l-4.3 1.6L12 15.4l-1.7-4.6L6 9.2l4.3-1.6L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>组合工坊<span class="pro">PRO</span></button>
+
+    <div class="nav-sec">三大参考库</div>
+    <button class="nav-item active" data-nav="poses"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="13" cy="4.5" r="1.8"/><path d="M13 7v5l3.5 3M13 12l-3 2.5L8 21M13 8.5 9 11M13 8.5l4 1.5 2.5-1"/></svg>动作参考<span class="count">1,439</span></button>
+    <button class="nav-item" data-nav="costumes"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M9 4 4 7l2 3 2-1v11h8V9l2 1 2-3-5-3a3 3 0 0 1-6 0Z"/></svg>服饰参考<span class="count">3,224</span></button>
+    <button class="nav-item" data-nav="portraits"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg>面孔参考<span class="count">1,499</span></button>
+
+    <div class="nav-sec">设置与文档</div>
+    <button class="nav-item" data-nav="api"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3m-3 3 3 3"/></svg>接口设置</button>
+    <button class="nav-item" data-nav="usage"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h6M9 13h6"/></svg>使用须知</button>
+
+    <div class="side-spacer"></div>
+    <button class="recipe-box" id="sideRecipe">
+      <span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.7 4.6L18 9.2l-4.3 1.6L12 15.4l-1.7-4.6L6 9.2l4.3-1.6L12 3Z"/></svg></span>
+      <span><b id="sideRecipeTitle">角色组合（0/3）</b><span id="sideRecipeSub">尚未选择 · 点击查看</span></span>
+    </button>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <div class="mobile-brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/></svg></span><span>形衣颜手册<small>动作 · 服饰 · 面孔参考库</small></span></div>
+      <button class="collapse" aria-label="折叠侧边栏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9.5 4v16"/></svg></button>
+      <div class="crumb" id="crumb">动作参考</div>
+      <div class="top-actions">
+        <button class="pill-btn safe" id="safeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 5.8v5.4c0 4.3 2.9 7.4 7 8.8 4.1-1.4 7-4.5 7-8.8V5.8L12 3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg><span class="lbl-long">安全模式（SFW）</span><span class="lbl-short" style="display:none">SFW</span></button>
+        <button class="pill-btn" id="randomCharBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg><span class="lbl-long">随机组合</span></button>
+        <button class="pill-btn black" id="aiStudioBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.7 4.6L18 9.2l-4.3 1.6L12 15.4l-1.7-4.6L6 9.2l4.3-1.6L12 3Z"/></svg>组合工坊</button>
+        <button class="flag-btn sel" data-lang="zh" aria-label="中文">🇨🇳</button>
+        <button class="flag-btn" data-lang="en" aria-label="English">🇬🇧</button>
+        <button class="flag-btn" data-lang="th" aria-label="ไทย">🇹🇭</button>
+        <button class="icon-btn" id="themeBtn" aria-label="主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="页面导航">
+      <button data-nav="overview">手册概览</button>
+      <button data-nav="poses" class="active">动作参考</button>
+      <button data-nav="costumes">服饰参考</button>
+      <button data-nav="portraits">面孔参考</button>
+      <button data-nav="studio">组合工坊</button>
+      <button data-nav="api">接口设置</button>
+      <button data-nav="usage">使用须知</button>
+    </nav>
+
+    <div class="content">
+      <!-- ===== SAFETY NOTICE ===== -->
+      <div class="notice-bar" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3 5 5.8v5.4c0 4.3 2.9 7.4 7 8.8 4.1-1.4 7-4.5 7-8.8V5.8L12 3Z"/><path d="M12 8.5v4M12 15.8v.2"/></svg>
+        <p><b>安全提示：</b>本手册素材仅供个人学习与角色创作参考，请勿用于违法违规或侵权用途；安全模式（SFW）默认开启，关闭后可能出现成人向参考素材，未成年人请勿关闭。</p>
+        <button data-goto="usage">完整免责声明</button>
+      </div>
+
+      <!-- ===== POSES PAGE ===== -->
+      <section id="page-poses">
+        <div class="title-row">
+          <h2>动作参考</h2>
+          <div class="title-tools">
+            <div class="seg" id="modeSeg" role="tablist" aria-label="渲染模式">
+              <button class="sel" data-mode="mannequin">白模图</button>
+              <button data-mode="depth">深度图 Depth</button>
+            </div>
+            <div class="seg dark" id="layoutSeg" role="tablist" aria-label="布局">
+              <button class="sel" data-layout="grouped">分组</button>
+              <button data-layout="single">单张</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="type-row" id="typeRow"></div>
+
+        <div class="filter-bar">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="poseSearch" type="search" placeholder="搜索动作名称、编号、分类…" autocomplete="off"/>
+          </label>
+          <select class="cat-select" id="poseCat" aria-label="姿势分类"></select>
+          <div class="view-seg" id="poseViewSeg">
+            <button class="sel" data-view="all">全部视角</button>
+            <button data-view="正面">正面</button>
+            <button data-view="俯视">俯视</button>
+            <button data-view="仰视">仰视</button>
+            <button data-view="侧面">侧面</button>
+            <button data-view="斜侧">斜侧</button>
+          </div>
+          <button class="reset-btn" id="poseReset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>重置</button>
+        </div>
+
+        <p class="result-line" id="poseResult"></p>
+        <div class="grid" id="poseGrid"><p class="loading-line">正在加载动作数据…</p></div>
+      </section>
+
+      <!-- ===== COSTUMES PAGE ===== -->
+      <section id="page-costumes" class="hidden">
+        <div class="title-row"><h2>服饰参考</h2></div>
+        <div class="type-row" id="costumeSrcRow"></div>
+        <div class="filter-bar">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="costumeSearch" type="search" placeholder="搜索服饰名称、标签、关键词…" autocomplete="off"/>
+          </label>
+          <select class="cat-select" id="costumeCat" aria-label="服装分类"></select>
+          <button class="reset-btn" id="costumeReset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>重置</button>
+        </div>
+        <p class="result-line" id="costumeResult"></p>
+        <div class="grid" id="costumeGrid"><p class="loading-line">打开服饰参考时加载数据…</p></div>
+      </section>
+
+      <!-- ===== PORTRAITS PAGE ===== -->
+      <section id="page-portraits" class="hidden">
+        <div class="title-row"><h2>面孔参考</h2></div>
+        <div class="filter-bar">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="portraitSearch" type="search" placeholder="搜索发型名称、标题…" autocomplete="off"/>
+          </label>
+          <select class="cat-select" id="portraitZone" aria-label="人像分区">
+            <option value="all">全部分区</option><option value="正脸参考">正脸参考</option><option value="造型氛围">造型氛围</option>
+          </select>
+          <div class="view-seg" id="portraitLenSeg">
+            <button class="sel" data-len="all">全部发长</button>
+            <button data-len="短发">短发</button>
+            <button data-len="中发">中发</button>
+            <button data-len="中长发">中长发</button>
+            <button data-len="长发">长发</button>
+          </div>
+          <button class="reset-btn" id="portraitReset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>重置</button>
+        </div>
+        <p class="result-line" id="portraitResult"></p>
+        <div class="grid" id="portraitGrid"><p class="loading-line">打开面孔参考时加载数据…</p></div>
+      </section>
+
+      <!-- ===== OVERVIEW PAGE ===== -->
+      <section id="page-overview" class="hidden">
+        <div class="title-row"><h2>手册概览</h2></div>
+        <div class="ov-grid">
+          <div class="ov-card"><div class="num">1,439</div><div class="lbl">动作条目 · 288 组 × 5 个机位</div><p>按体态体系与动作分类整理：站、坐、跪、趴卧、蹲、侧坐等，每组含正面 / 俯视 / 仰视 / 侧面 / 斜侧五张素体图，并配同机位深度图，可切换查看。</p><button class="btn-light" data-goto="poses">查看动作参考</button></div>
+          <div class="ov-card"><div class="num">3,224</div><div class="lbl">服饰条目 · 日常 / 动漫风 / 历代</div><p>日常穿搭 1,407 套（按季节与场合分类）、动漫风服饰 1,760 套、历代服饰 57 套，均为平铺参考图，配有搭配关键词便于检索与套用。</p><button class="btn-light" data-goto="costumes">查看服饰参考</button></div>
+          <div class="ov-card"><div class="num">1,499</div><div class="lbl">面孔条目 · 正脸 + 造型氛围</div><p>面孔与发型参考共 1,499 张：正脸参考 893 张、造型氛围 606 张，可按短发 / 中发 / 中长发 / 长发筛选，用来确定角色的面孔与发型方向。</p><button class="btn-light" data-goto="portraits">查看面孔参考</button></div>
+        </div>
+        <div class="ov-card" style="margin-top:14px"><div class="lbl" style="font-size:13px;font-weight:700;color:var(--ink)">组合怎么用</div><p>从三册各选一项 —— 面孔定脸、服饰定穿搭、动作定姿态 —— 填进屏幕底部的三个组合槽，点「生成组合」即可得到一条组合提示词，可复制或下载后粘贴到你常用的绘图工具里使用。点「随机」可以一次随机填满三槽。</p></div>
+      </section>
+
+      <!-- ===== STUDIO / API / USAGE ===== -->
+      <section id="page-studio" class="hidden">
+        <div class="title-row"><h2>组合工坊</h2></div>
+        <div class="ov-card" style="margin-top:16px;max-width:640px"><div class="lbl" style="font-size:13px;font-weight:700;color:var(--ink)">拼一组角色设定</div><p>先在动作、服饰、面孔三册里各选一项加入组合（或点底部「随机」一次填满），再点「生成组合」得到组合提示词，复制到你自己的绘图工具中使用。</p><button class="btn-black" data-goto="poses" style="min-height:44px">从动作参考开始</button></div>
+      </section>
+      <section id="page-api" class="hidden">
+        <div class="title-row"><h2>接口设置</h2></div>
+        <div class="ov-card" style="margin-top:16px;max-width:640px"><div class="lbl" style="font-size:13px;font-weight:700;color:var(--ink)">关于密钥</div><p>如需在本页之外调用图像模型，请使用你自己配置的密钥。浏览、搜索、筛选与组合拼装不需要任何密钥，密钥也不会随本手册的数据一同分发。</p></div>
+      </section>
+      <section id="page-usage" class="hidden">
+        <div class="title-row"><h2>使用须知</h2></div>
+        <div class="ov-card" style="margin-top:16px;max-width:720px"><p style="margin-top:0">本手册收录的素体动作、服饰平铺与面孔照片均为角色设计与绘图创作的参考素材，按动作、服饰、面孔三册整理，条目内容以图面与分类信息为准。</p><p>安全模式（SFW）默认开启，会隐藏性感系与双人动作（674 条）及标注敏感的服饰条目；在顶部关闭安全模式或点击动作参考页的解锁按钮即可查看全部内容。请遵守你所使用的绘图服务的条款，合理使用这些参考。</p></div>
+        <div class="ov-card" style="margin-top:14px;max-width:720px">
+          <div class="lbl" style="font-size:14px;font-weight:700;color:var(--ink)">安全免责声明</div>
+          <ul class="disc-list">
+            <li><b>版权与来源：</b>本页为个人整理的参考工具，收录的图片与数据来自公开渠道，版权归各自的原作者及权利方所有。本页不主张对这些素材的任何权利，仅作学习与创作参考，不以此作商业用途主张。</li>
+            <li><b>禁止用途：</b>请勿将本库素材、或据此生成的任何内容用于违法违规、侵权、骚扰、欺诈、诽谤等用途，也不得用于生成涉及未成年人的不当内容。涉及真人肖像、姓名、商标或受版权保护的角色形象时，须先取得权利方授权。</li>
+            <li><b>内容分级：</b>安全模式（SFW）默认开启。关闭安全模式后，页面可能显示性感系、双人等成人向参考素材；请确认你已达到所在地法定成年年龄并自行判断是否查看，未成年人请勿关闭安全模式，监护人请留意未成年人的使用情况。</li>
+            <li><b>AI 生成责任：</b>使用本库提示词或参考图在第三方 AI 平台生成的内容，其合法性、合规性与后果由使用者自行承担，并须遵守相应平台的服务条款与所在地法律法规。</li>
+            <li><b>侵权处理：</b>如认为本页内容侵犯了你的合法权益，请通过本页维护渠道联系我们，核实后会及时处理相关条目。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== FOOTER + DISCLAIMER ===== -->
+      <footer class="site-footer">
+        <div class="disclaimer">
+          <h4><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3 5 5.8v5.4c0 4.3 2.9 7.4 7 8.8 4.1-1.4 7-4.5 7-8.8V5.8L12 3Z"/><path d="M12 8.5v4M12 15.8v.2"/></svg>安全与免责声明</h4>
+          <p>本手册图片与数据来自公开渠道，版权归各自的原作者及权利方所有，仅供个人学习与角色创作参考；请勿用于违法违规、侵权或生成涉及未成年人的不当内容，涉及真人肖像、商标或受版权保护的形象须先取得授权。安全模式（SFW）默认开启，关闭后可能出现成人向参考素材，未成年人请勿关闭。使用本库在第三方 AI 平台生成的内容，其合规性与后果由使用者自行承担。</p>
+          <p>完整条款见「使用须知」页面；如认为内容侵权，请联系本页维护者处理。</p>
+        </div>
+        <div class="foot-meta">
+          <span>形衣颜手册 · 动作 1,439 / 服饰 3,224 / 面孔 1,499</span>
+          <span>个人整理 · 仅供学习与创作参考</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<!-- ================= COMPOSE BAR ================= -->
+<div class="compose-bar" role="region" aria-label="角色组合槽">
+  <button class="slot" id="slotPortrait">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg>
+    <span><span class="s-lbl">面孔</span><span class="s-val" data-val>未选择</span></span>
+  </button>
+  <button class="slot" id="slotCostume">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4 4 7l2 3 2-1v11h8V9l2 1 2-3-5-3a3 3 0 0 1-6 0Z"/></svg>
+    <span><span class="s-lbl">服饰</span><span class="s-val" data-val>未选择</span></span>
+  </button>
+  <button class="slot" id="slotPose">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13" cy="4.5" r="1.8"/><path d="M13 7v5l3.5 3M13 12l-3 2.5L8 21M13 8.5 9 11M13 8.5l4 1.5 2.5-1"/></svg>
+    <span><span class="s-lbl">动作</span><span class="s-val" data-val>未选择</span></span>
+  </button>
+  <div class="compose-actions">
+    <button class="btn-light" id="randomBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>随机</button>
+    <button class="btn-black" id="composeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.7 4.6L18 9.2l-4.3 1.6L12 15.4l-1.7-4.6L6 9.2l4.3-1.6L12 3Z"/></svg><span id="composeLbl">生成组合（0）</span></button>
+  </div>
+</div>
+
+<!-- ================= DETAIL MODAL ================= -->
+<div class="modal-back" id="detailBack">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <h3 id="detailTitle"></h3>
+    <p class="sub" id="detailSub"></p>
+    <div id="detailBody"></div>
+    <div class="modal-actions" id="detailActions"></div>
+  </div>
+</div>
+
+<!-- ================= RECIPE MODAL ================= -->
+<div class="modal-back" id="recipeBack">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="recipeTitle">
+    <h3 id="recipeTitle">你的角色组合</h3>
+    <p class="sub">面孔 + 服饰 + 动作，拼成一条组合提示词。</p>
+    <div class="recipe-list" id="recipeList"></div>
+    <div class="prompt-box" id="promptBox"></div>
+    <div class="modal-actions">
+      <button class="btn-black" id="copyBtn">复制提示词</button>
+      <button class="btn-light" id="downloadBtn">下载提示词（.txt）</button>
+      <button class="btn-light" id="closeRecipeBtn">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==================== 基础工具 ==================== */
+var IMG_HOST = "https://ai-pose-gallery.anhao.app/";
+function imgURL(path){
+  if(!path) return "";
+  if(path.indexOf("mirror/") === 0) return "https://" + path.slice(7);
+  if(path.indexOf("http") === 0) return path;
+  return IMG_HOST + path;
+}
+function depthThumb(id){ return IMG_HOST + "thumbs/depth/" + id + ".webp"; }
+function depthFull(id){ return IMG_HOST + "img/depth/" + id + ".webp"; }
+function displayId(id){ return String(id == null ? "" : id).replace(/^(charadb|gia-anime|shisei)-/i, ""); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function $(id){ return document.getElementById(id); }
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+
+/* ==================== 数据加载 ==================== */
+var jsonCache = {};
+function loadJSON(name){
+  if(!jsonCache[name]){
+    jsonCache[name] = fetch("assets/data/" + name).then(function(r){
+      if(!r.ok) throw new Error(name + " " + r.status);
+      return r.json();
+    });
+  }
+  return jsonCache[name];
+}
+
+/* ==================== 状态 ==================== */
+var SFW_SYSTEMS = ["全身单人・标准系", "上半身单人"];
+var ALL_SYSTEMS = ["全身单人・标准系", "全身单人・性感系", "上半身单人", "双人缠绵"];
+var VIEW_ORDER = ["正面", "俯视", "仰视", "侧面", "斜侧"];
+var state = {
+  page: "poses",
+  safe: true,
+  poseSys: "all", poseMode: "mannequin", poseLayout: "grouped",
+  poseCat: "all", poseView: "all", poseQuery: "", poseShown: 30,
+  cardView: {},
+  costumeSrc: "all", costumeCat: "all", costumeQuery: "", costumeShown: 40,
+  portraitZone: "all", portraitLen: "all", portraitQuery: "", portraitShown: 40,
+  recipe: { portrait: null, costume: null, pose: null }
+};
+var PAGE_MORE_POSE = 30, PAGE_MORE = 40;
+
+/* ==================== 姿势数据 ==================== */
+var poseRows = null, poseGroups = null;
+function buildPoseGroups(rows){
+  var map = {}, order = [];
+  rows.forEach(function(r){
+    var key = r.id.replace(/_(front|high|low|side|diag)$/, "");
+    if(!map[key]){ map[key] = { key: key, views: {}, meta: r }; order.push(map[key]); }
+    map[key].views[r["角度"]] = r;
+  });
+  return order;
+}
+function poseRowThumb(r){ return state.poseMode === "depth" ? depthThumb(r.id) : imgURL(r["缩略图"]); }
+function visiblePoseRows(){
+  if(!poseRows) return [];
+  return poseRows.filter(function(r){
+    if(state.safe && SFW_SYSTEMS.indexOf(r["体系"]) === -1) return false;
+    if(state.poseSys !== "all" && r["体系"] !== state.poseSys) return false;
+    return true;
+  });
+}
+function filteredPoseGroups(){
+  var rows = visiblePoseRows();
+  var keys = {}, list = [];
+  rows.forEach(function(r){
+    var key = r.id.replace(/_(front|high|low|side|diag)$/, "");
+    keys[key] = true;
+  });
+  poseGroups.forEach(function(g){ if(keys[g.key]) list.push(g); });
+  return list.filter(function(g){
+    var m = g.meta;
+    if(state.poseCat !== "all" && m["分类"] !== state.poseCat) return false;
+    if(state.poseQuery){
+      var q = state.poseQuery.toLowerCase(), hit = false;
+      Object.keys(g.views).forEach(function(v){
+        if(g.views[v]["检索"].toLowerCase().indexOf(q) !== -1) hit = true;
+      });
+      if(!hit) return false;
+    }
+    return true;
+  });
+}
+function filteredPoseRows(){
+  return visiblePoseRows().filter(function(r){
+    if(state.poseCat !== "all" && r["分类"] !== state.poseCat) return false;
+    if(state.poseView !== "all" && r["角度"] !== state.poseView) return false;
+    if(state.poseQuery && r["检索"].toLowerCase().indexOf(state.poseQuery.toLowerCase()) === -1) return false;
+    return true;
+  });
+}
+function groupMainView(g){
+  if(state.poseView !== "all" && g.views[state.poseView]) return state.poseView;
+  return state.cardView[g.key] || "正面";
+}
+function renderPoseSysTabs(){
+  var counts = {};
+  (poseRows || []).forEach(function(r){ counts[r["体系"]] = (counts[r["体系"]] || 0) + 1; });
+  var html = "";
+  if(state.safe){
+    var sfwTotal = SFW_SYSTEMS.reduce(function(s, k){ return s + (counts[k] || 0); }, 0);
+    html += '<button class="type-pill' + (state.poseSys === "all" ? " sel" : "") + '" data-sys="all">全部（' + sfwTotal + '）</button>';
+    SFW_SYSTEMS.forEach(function(k){
+      html += '<button class="type-pill' + (state.poseSys === k ? " sel" : "") + '" data-sys="' + esc(k) + '">' + esc(k) + '（' + (counts[k] || 0) + '）</button>';
+    });
+    var locked = ALL_SYSTEMS.filter(function(k){ return SFW_SYSTEMS.indexOf(k) === -1; })
+      .reduce(function(s, k){ return s + (counts[k] || 0); }, 0);
+    html += '<button class="type-pill unlock" id="unlockBtn">🔒 解锁 18+ 性感 / 双人姿势（' + locked + '）</button>';
+  } else {
+    html += '<button class="type-pill' + (state.poseSys === "all" ? " sel" : "") + '" data-sys="all">全部（' + (poseRows ? poseRows.length : 0) + '）</button>';
+    ALL_SYSTEMS.forEach(function(k){
+      html += '<button class="type-pill' + (state.poseSys === k ? " sel" : "") + '" data-sys="' + esc(k) + '">' + esc(k) + '（' + (counts[k] || 0) + '）</button>';
+    });
+  }
+  $("typeRow").innerHTML = html;
+  Array.prototype.forEach.call($("typeRow").querySelectorAll("[data-sys]"), function(b){
+    b.addEventListener("click", function(){
+      state.poseSys = b.getAttribute("data-sys");
+      state.poseCat = "all"; state.poseShown = PAGE_MORE_POSE;
+      renderPoseSysTabs(); renderPoseCats(); renderPoses();
+    });
+  });
+  var ub = $("unlockBtn");
+  if(ub) ub.addEventListener("click", function(){ setSafe(false); toast("已关闭安全模式，显示全部 1,439 条动作"); });
+}
+function renderPoseCats(){
+  var rows = visiblePoseRows(), cats = [], seen = {};
+  rows.forEach(function(r){ if(!seen[r["分类"]]){ seen[r["分类"]] = true; cats.push(r["分类"]); } });
+  var sel = $("poseCat");
+  sel.innerHTML = '<option value="all">全部动作分类</option>' + cats.map(function(c){
+    return '<option value="' + esc(c) + '"' + (state.poseCat === c ? " selected" : "") + '>' + esc(c) + '</option>';
+  }).join("");
+  if(state.poseCat !== "all" && !seen[state.poseCat]){ state.poseCat = "all"; sel.value = "all"; }
+}
+function poseCardGrouped(g){
+  var view = groupMainView(g), row = g.views[view] || g.views["正面"], m = g.meta;
+  var inRecipe = state.recipe.pose && state.recipe.pose.key === g.key;
+  var thumbs = VIEW_ORDER.filter(function(v){ return g.views[v]; }).map(function(v){
+    var r = g.views[v];
+    return '<button class="thumb' + (v === view ? " sel" : "") + '" data-thumb="' + esc(g.key) + '" data-view="' + esc(v) + '">' +
+      '<img loading="lazy" decoding="async" src="' + esc(poseRowThumb(r)) + '" alt="' + esc(m["姿势名称"] + " · " + v) + '"/><span>' + esc(v) + '</span></button>';
+  }).join("");
+  return '<article class="card' + (state.poseLayout === "single" ? " single" : "") + '">' +
+    '<div class="img-wrap' + (state.poseMode === "depth" ? " depth" : "") + '" data-detail-pose="' + esc(g.key) + '" role="button" tabindex="0">' +
+      '<span class="badge-id">' + esc(m["姿势编号"]) + '</span><span class="badge-view">' + esc(view) + '</span>' +
+      '<img class="main" loading="lazy" decoding="async" src="' + esc(poseRowThumb(row)) + '" alt="' + esc(m["姿势名称"] + " · " + view) + '"/>' +
+      '<button class="add-btn' + (inRecipe ? " added" : "") + '" data-add-pose="' + esc(g.key) + '">' + (inRecipe ? "✓ 已加入组合" : "＋ 加入组合") + '</button>' +
+    '</div>' +
+    '<h3>' + esc(m["姿势名称"]) + '</h3>' +
+    '<div class="meta-row"><span class="l">' + esc(m["体系"]) + '</span><span class="r">' + esc(m["分类"]) + '</span></div>' +
+    '<div class="thumb-row">' + thumbs + '</div>' +
+  '</article>';
+}
+function poseCardSingle(r){
+  var key = r.id.replace(/_(front|high|low|side|diag)$/, "");
+  var inRecipe = state.recipe.pose && state.recipe.pose.key === key;
+  return '<article class="card single">' +
+    '<div class="img-wrap' + (state.poseMode === "depth" ? " depth" : "") + '" data-detail-pose="' + esc(key) + '" data-detail-view="' + esc(r["角度"]) + '" role="button" tabindex="0">' +
+      '<span class="badge-id">' + esc(r["姿势编号"]) + '</span><span class="badge-view">' + esc(r["角度"]) + '</span>' +
+      '<img class="main" loading="lazy" decoding="async" src="' + esc(poseRowThumb(r)) + '" alt="' + esc(r["姿势名称"] + " · " + r["角度"]) + '"/>' +
+      '<button class="add-btn' + (inRecipe ? " added" : "") + '" data-add-pose="' + esc(key) + '">' + (inRecipe ? "✓ 已加入组合" : "＋ 加入组合") + '</button>' +
+    '</div>' +
+    '<h3>' + esc(r["姿势名称"]) + '</h3>' +
+    '<div class="meta-row"><span class="l">' + esc(r["体系"]) + '</span><span class="r">' + esc(r["分类"]) + '</span></div>' +
+  '</article>';
+}
+function renderPoses(){
+  var grid = $("poseGrid");
+  if(!poseRows){ grid.innerHTML = '<p class="loading-line">正在加载动作数据…</p>'; return; }
+  var grouped = state.poseLayout === "grouped";
+  var list = grouped ? filteredPoseGroups() : filteredPoseRows();
+  var visible = list.slice(0, state.poseShown);
+  $("poseResult").innerHTML = "显示 <b>" + visible.length + "</b> / <b>" + list.length + "</b> " +
+    (grouped ? "组动作（每组 5 视角）" : "张动作图") +
+    " · " + (state.poseMode === "depth" ? "深度图" : "白模图") +
+    (state.safe ? " · 安全模式开启" : " · 全部内容");
+  if(!list.length){
+    grid.innerHTML = '<div class="empty-state"><b>没有符合条件的动作</b>换个关键词、分类或视角试试，或点「重置」。</div>';
+    return;
+  }
+  grid.innerHTML = visible.map(grouped ? poseCardGrouped : poseCardSingle).join("") +
+    (list.length > visible.length ? '<div class="more-row"><button class="more-btn" id="poseMore">加载更多（剩余 ' + (list.length - visible.length) + '）</button></div>' : "");
+  var mb = $("poseMore");
+  if(mb) mb.addEventListener("click", function(){ state.poseShown += PAGE_MORE_POSE; renderPoses(); });
+}
+function ensurePoses(){
+  if(poseRows) return Promise.resolve();
+  return loadJSON("pose-zh.json").then(function(rows){
+    poseRows = rows; poseGroups = buildPoseGroups(rows);
+    renderPoseSysTabs(); renderPoseCats(); renderPoses();
+  }).catch(function(){ $("poseGrid").innerHTML = '<div class="empty-state"><b>姿势数据加载失败</b>请检查网络后刷新页面。</div>'; });
+}
+</script>
+
+<script>
+/* ==================== 服装数据 ==================== */
+var COSTUME_SOURCES = [
+  { key: "real",    label: "日常穿搭",       file: "costume-zh.json",           count: 1407 },
+  { key: "charadb", label: "动漫风 · 校园日常", file: "costume-anime-zh.json",   count: 440 },
+  { key: "gia",     label: "动漫风 · 四季穿搭",   file: "costume-gia-anime-zh.json", count: 1320 },
+  { key: "shisei",  label: "历代服饰", file: "costume-shisei-zh.json", count: 57 }
+];
+var costumeAll = null;
+function ensureCostumes(){
+  if(costumeAll) return Promise.resolve();
+  return Promise.all(COSTUME_SOURCES.map(function(s){
+    return loadJSON(s.file).then(function(rows){
+      rows.forEach(function(r){ r._src = s.key; r._srcLabel = s.label; });
+      return rows;
+    });
+  })).then(function(parts){
+    costumeAll = [].concat.apply([], parts);
+    renderCostumeSrcTabs(); renderCostumeCats(); renderCostumes();
+  }).catch(function(){ $("costumeGrid").innerHTML = '<div class="empty-state"><b>服装数据加载失败</b>请检查网络后刷新页面。</div>'; });
+}
+function visibleCostumes(){
+  if(!costumeAll) return [];
+  return costumeAll.filter(function(r){
+    if(state.safe && r["敏感"] === true) return false;
+    if(state.costumeSrc !== "all" && r._src !== state.costumeSrc) return false;
+    if(state.costumeCat !== "all" && r["分类"] !== state.costumeCat) return false;
+    if(state.costumeQuery && r["检索"].toLowerCase().indexOf(state.costumeQuery.toLowerCase()) === -1) return false;
+    return true;
+  });
+}
+function renderCostumeSrcTabs(){
+  var total = costumeAll ? costumeAll.length : 3224;
+  var html = '<button class="type-pill' + (state.costumeSrc === "all" ? " sel" : "") + '" data-csrc="all">全部（' + total + '）</button>';
+  COSTUME_SOURCES.forEach(function(s){
+    html += '<button class="type-pill' + (state.costumeSrc === s.key ? " sel" : "") + '" data-csrc="' + s.key + '">' + esc(s.label) + '（' + s.count + '）</button>';
+  });
+  $("costumeSrcRow").innerHTML = html;
+  Array.prototype.forEach.call($("costumeSrcRow").querySelectorAll("[data-csrc]"), function(b){
+    b.addEventListener("click", function(){
+      state.costumeSrc = b.getAttribute("data-csrc");
+      state.costumeCat = "all"; state.costumeShown = PAGE_MORE;
+      renderCostumeSrcTabs(); renderCostumeCats(); renderCostumes();
+    });
+  });
+}
+function renderCostumeCats(){
+  var base = (costumeAll || []).filter(function(r){
+    if(state.safe && r["敏感"] === true) return false;
+    return state.costumeSrc === "all" || r._src === state.costumeSrc;
+  });
+  var cats = [], seen = {};
+  base.forEach(function(r){ if(!seen[r["分类"]]){ seen[r["分类"]] = true; cats.push(r["分类"]); } });
+  $("costumeCat").innerHTML = '<option value="all">全部服饰分类</option>' + cats.map(function(c){
+    return '<option value="' + esc(c) + '"' + (state.costumeCat === c ? " selected" : "") + '>' + esc(c) + '</option>';
+  }).join("");
+  if(state.costumeCat !== "all" && !seen[state.costumeCat]) state.costumeCat = "all";
+}
+function costumeCard(r){
+  var inRecipe = state.recipe.costume && state.recipe.costume.id === r.id;
+  var tags = (r["标签"] || []).slice(0, 3).map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join("");
+  return '<article class="card">' +
+    '<div class="img-wrap" data-detail-costume="' + esc(r.id) + '" role="button" tabindex="0">' +
+      '<span class="badge-id">' + esc(displayId(r.id)) + '</span>' +
+      '<img class="main cover" loading="lazy" decoding="async" src="' + esc(imgURL(r["缩略图"])) + '" alt="' + esc(r["服装名称"]) + '"/>' +
+      '<button class="add-btn' + (inRecipe ? " added" : "") + '" data-add-costume="' + esc(r.id) + '">' + (inRecipe ? "✓ 已加入组合" : "＋ 加入组合") + '</button>' +
+    '</div>' +
+    '<h3>' + esc(r["服装名称"]) + '</h3>' +
+    '<div class="meta-row"><span class="l">' + esc(r._srcLabel) + '</span><span class="r">' + esc(r["分类"]) + '</span></div>' +
+    (tags ? '<div class="tag-row">' + tags + '</div>' : "") +
+  '</article>';
+}
+function renderCostumes(){
+  var grid = $("costumeGrid");
+  if(!costumeAll){ grid.innerHTML = '<p class="loading-line">正在加载服饰数据…</p>'; return; }
+  var list = visibleCostumes(), visible = list.slice(0, state.costumeShown);
+  $("costumeResult").innerHTML = "显示 <b>" + visible.length + "</b> / <b>" + list.length + "</b> 套服装";
+  if(!list.length){
+    grid.innerHTML = '<div class="empty-state"><b>没有符合条件的服饰</b>换个关键词或分类试试，或点「重置」。</div>';
+    return;
+  }
+  grid.innerHTML = visible.map(costumeCard).join("") +
+    (list.length > visible.length ? '<div class="more-row"><button class="more-btn" id="costumeMore">加载更多（剩余 ' + (list.length - visible.length) + '）</button></div>' : "");
+  var mb = $("costumeMore");
+  if(mb) mb.addEventListener("click", function(){ state.costumeShown += PAGE_MORE; renderCostumes(); });
+}
+function findCostume(id){ return (costumeAll || []).filter(function(r){ return r.id === id; })[0]; }
+
+/* ==================== 人像数据 ==================== */
+var portraitAll = null;
+function ensurePortraits(){
+  if(portraitAll) return Promise.resolve();
+  return loadJSON("portrait-zh.json").then(function(rows){
+    portraitAll = rows; renderPortraits();
+  }).catch(function(){ $("portraitGrid").innerHTML = '<div class="empty-state"><b>人像数据加载失败</b>请检查网络后刷新页面。</div>'; });
+}
+function visiblePortraits(){
+  if(!portraitAll) return [];
+  return portraitAll.filter(function(r){
+    if(state.portraitZone !== "all" && r["分区"] !== state.portraitZone) return false;
+    if(state.portraitLen !== "all" && r["发长"] !== state.portraitLen) return false;
+    if(state.portraitQuery && r["检索"].toLowerCase().indexOf(state.portraitQuery.toLowerCase()) === -1) return false;
+    return true;
+  });
+}
+function portraitCard(r){
+  var inRecipe = state.recipe.portrait && state.recipe.portrait.id === r.id;
+  return '<article class="card">' +
+    '<div class="img-wrap" data-detail-portrait="' + esc(r.id) + '" role="button" tabindex="0">' +
+      (r["热门"] ? '<span class="badge-hot">热门</span>' : "") +
+      '<img class="main cover" loading="lazy" decoding="async" src="' + esc(imgURL(r["缩略图"])) + '" alt="' + esc(r["标题"]) + '"/>' +
+      '<button class="add-btn' + (inRecipe ? " added" : "") + '" data-add-portrait="' + esc(r.id) + '">' + (inRecipe ? "✓ 已加入组合" : "＋ 加入组合") + '</button>' +
+    '</div>' +
+    '<h3>' + esc(r["标题"]) + '</h3>' +
+    '<div class="meta-row"><span class="l">' + esc(r["分区"]) + '</span><span class="r">' + esc(r["发型名称"]) + ' · ' + esc(r["发长"]) + '</span></div>' +
+  '</article>';
+}
+function renderPortraits(){
+  var grid = $("portraitGrid");
+  if(!portraitAll){ grid.innerHTML = '<p class="loading-line">正在加载面孔数据…</p>'; return; }
+  var list = visiblePortraits(), visible = list.slice(0, state.portraitShown);
+  $("portraitResult").innerHTML = "显示 <b>" + visible.length + "</b> / <b>" + list.length + "</b> 张人像";
+  if(!list.length){
+    grid.innerHTML = '<div class="empty-state"><b>没有符合条件的面孔</b>换个关键词、分区或发长试试，或点「重置」。</div>';
+    return;
+  }
+  grid.innerHTML = visible.map(portraitCard).join("") +
+    (list.length > visible.length ? '<div class="more-row"><button class="more-btn" id="portraitMore">加载更多（剩余 ' + (list.length - visible.length) + '）</button></div>' : "");
+  var mb = $("portraitMore");
+  if(mb) mb.addEventListener("click", function(){ state.portraitShown += PAGE_MORE; renderPortraits(); });
+}
+function findPortrait(id){ return (portraitAll || []).filter(function(r){ return r.id === id; })[0]; }
+function findPoseGroup(key){ return (poseGroups || []).filter(function(g){ return g.key === key; })[0]; }
+
+/* ==================== 组合 ==================== */
+function recipeCount(){
+  return (state.recipe.portrait ? 1 : 0) + (state.recipe.costume ? 1 : 0) + (state.recipe.pose ? 1 : 0);
+}
+function recipeLabel(kind, item){
+  if(!item) return "未选择";
+  if(kind === "portrait") return item["标题"];
+  if(kind === "costume") return displayId(item.id) + " · " + item["服装名称"];
+  var m = item.meta;
+  return m["姿势编号"] + " · " + m["姿势名称"];
+}
+function recipeThumb(kind, item){
+  if(!item) return "";
+  if(kind === "portrait") return imgURL(item["缩略图"]);
+  if(kind === "costume") return imgURL(item["缩略图"]);
+  var row = item.views["正面"] || item.views[Object.keys(item.views)[0]];
+  return imgURL(row["缩略图"]);
+}
+function syncRecipeUI(){
+  var map = [["portrait", "slotPortrait"], ["costume", "slotCostume"], ["pose", "slotPose"]];
+  map.forEach(function(pair){
+    var item = state.recipe[pair[0]], slot = $(pair[1]);
+    slot.querySelector("[data-val]").textContent = recipeLabel(pair[0], item);
+    slot.classList.toggle("filled", !!item);
+  });
+  $("composeLbl").textContent = "生成组合（" + recipeCount() + "）";
+  $("sideRecipeTitle").textContent = "角色组合（" + recipeCount() + "/3）";
+  $("sideRecipeSub").textContent = recipeCount() ? "点击查看组合提示词" : "尚未选择 · 点击查看";
+}
+function setRecipe(kind, item, label){
+  var cur = state.recipe[kind];
+  var same = cur && (kind === "pose" ? cur.key === item.key : cur.id === item.id);
+  state.recipe[kind] = same ? null : item;
+  syncRecipeUI();
+  if(kind === "pose") renderPoses();
+  if(kind === "costume" && costumeAll) renderCostumes();
+  if(kind === "portrait" && portraitAll) renderPortraits();
+  toast(same ? "已从组合移除：" + label : "已加入组合：" + label + "（" + recipeCount() + "/3）");
+}
+function buildPrompt(){
+  var p = state.recipe.portrait, c = state.recipe.costume, po = state.recipe.pose;
+  var lines = ["【角色组合 · 形衣颜手册】"];
+  if(p) lines.push("面孔：" + p["标题"] + "（发型：" + p["发型名称"] + " / " + p["发长"] + " / " + p["分区"] + "）");
+  if(c){
+    lines.push("服饰：" + c["服装名称"] + "（" + c["分类"] + (c["日文名称"] ? " / " + c["日文名称"] : "") + "）");
+    if(c["关键词"]) lines.push("服饰关键词：" + c["关键词"]);
+  }
+  if(po){
+    var m = po.meta;
+    lines.push("动作：" + m["姿势名称"] + "（编号 " + m["姿势编号"] + " / " + m["分类"] + " / " + m["体系"] + "，参考视角：正面）");
+  }
+  lines.push("");
+  lines.push("Generation prompt:");
+  var en = [];
+  if(p) en.push("face and hairstyle reference: " + p["发型名称"] + ", " + p["发长"] + ", " + p["标题"]);
+  if(c) en.push("outfit: " + (c["关键词"] || c["服装名称"]));
+  if(po) en.push("pose: " + po.meta["姿势名称"] + " (" + po.meta["分类"] + ", front view)");
+  en.push("full character reference, clean background, high quality");
+  lines.push(en.join("; "));
+  return lines.join("\n");
+}
+function openRecipe(){
+  var list = $("recipeList"), html = "";
+  [["portrait", "面孔"], ["costume", "服饰"], ["pose", "动作"]].forEach(function(pair){
+    var item = state.recipe[pair[0]];
+    if(item){
+      html += '<div class="recipe-item"><img src="' + esc(recipeThumb(pair[0], item)) + '" alt=""/>' +
+        '<span><b>' + esc(recipeLabel(pair[0], item)) + '</b><span>' + pair[1] + '</span></span>' +
+        '<button data-remove="' + pair[0] + '" aria-label="移除">✕</button></div>';
+    } else {
+      html += '<div class="recipe-item"><span><b>' + pair[1] + '未选择</b><span>去' + pair[1] + '参考挑选，或点「随机」</span></span></div>';
+    }
+  });
+  list.innerHTML = html;
+  Array.prototype.forEach.call(list.querySelectorAll("[data-remove]"), function(b){
+    b.addEventListener("click", function(){
+      state.recipe[b.getAttribute("data-remove")] = null;
+      syncRecipeUI(); renderPoses();
+      if(costumeAll) renderCostumes();
+      if(portraitAll) renderPortraits();
+      openRecipe();
+    });
+  });
+  $("promptBox").textContent = recipeCount() ? buildPrompt() : "组合还是空的：从三册各选一项加入组合，或点底部「随机」一次填满。";
+  $("recipeBack").classList.add("open");
+}
+function closeRecipe(){ $("recipeBack").classList.remove("open"); }
+function randomRecipe(){
+  Promise.all([ensurePoses(), ensureCostumes(), ensurePortraits()]).then(function(){
+    var pool = state.safe ? poseGroups.filter(function(g){ return SFW_SYSTEMS.indexOf(g.meta["体系"]) !== -1; }) : poseGroups;
+    var cPool = state.safe ? costumeAll.filter(function(r){ return r["敏感"] !== true; }) : costumeAll;
+    state.recipe.pose = pool[Math.floor(Math.random() * pool.length)];
+    state.recipe.costume = cPool[Math.floor(Math.random() * cPool.length)];
+    state.recipe.portrait = portraitAll[Math.floor(Math.random() * portraitAll.length)];
+    syncRecipeUI(); renderPoses();
+    if(state.page === "costumes") renderCostumes();
+    if(state.page === "portraits") renderPortraits();
+    toast("已随机填满组合（3/3），点「生成组合」查看");
+  });
+}
+
+/* ==================== 详情弹窗 ==================== */
+var detailCtx = null;
+function kvRow(k, v){ return v ? '<div class="row"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span></div>' : ""; }
+function openPoseDetail(key, view){
+  var g = findPoseGroup(key);
+  if(!g) return;
+  var m = g.meta;
+  detailCtx = { kind: "pose", group: g, view: view || groupMainView(g) };
+  $("detailTitle").textContent = m["姿势名称"];
+  $("detailSub").textContent = "编号 " + m["姿势编号"] + " · " + m["体系"] + " · " + m["分类"];
+  renderPoseDetail();
+  $("detailBack").classList.add("open");
+}
+function renderPoseDetail(){
+  var g = detailCtx.group, view = detailCtx.view, row = g.views[view] || g.views["正面"];
+  var isDepth = state.poseMode === "depth";
+  var big = isDepth ? depthFull(row.id) : imgURL(row["原图"]);
+  var views = VIEW_ORDER.filter(function(v){ return g.views[v]; }).map(function(v){
+    var r = g.views[v];
+    return '<button data-dview="' + esc(v) + '" class="' + (v === view ? "sel" : "") + '">' +
+      '<img loading="lazy" src="' + esc(isDepth ? depthThumb(r.id) : imgURL(r["缩略图"])) + '" alt="' + esc(v) + '"/><span>' + esc(v) + '</span></button>';
+  }).join("");
+  var inRecipe = state.recipe.pose && state.recipe.pose.key === g.key;
+  $("detailBody").innerHTML =
+    '<div class="detail-img tall"><img src="' + esc(big) + '" alt="' + esc(g.meta["姿势名称"] + " · " + view) + '"/></div>' +
+    '<div class="detail-views">' + views + '</div>' +
+    '<div class="kv">' +
+      kvRow("编号", g.meta["姿势编号"]) + kvRow("体系", g.meta["体系"]) +
+      kvRow("分类", g.meta["分类"]) + kvRow("当前视角", view) +
+      kvRow("显示模式", isDepth ? "深度图 Depth" : "白模图") +
+    '</div>';
+  $("detailActions").innerHTML =
+    '<button class="btn-black" id="dAddPose">' + (inRecipe ? "从组合移除" : "＋ 加入组合") + '</button>' +
+    '<a class="btn-light" href="' + esc(big) + '" target="_blank" rel="noopener">打开原图</a>' +
+    '<button class="btn-light" id="dClose">关闭</button>';
+  Array.prototype.forEach.call($("detailBody").querySelectorAll("[data-dview]"), function(b){
+    b.addEventListener("click", function(){ detailCtx.view = b.getAttribute("data-dview"); renderPoseDetail(); });
+  });
+  $("dAddPose").addEventListener("click", function(){
+    setRecipe("pose", g, g.meta["姿势编号"] + " " + g.meta["姿势名称"]);
+    renderPoseDetail();
+  });
+  $("dClose").addEventListener("click", closeDetail);
+}
+function openCostumeDetail(id){
+  var r = findCostume(id);
+  if(!r) return;
+  detailCtx = { kind: "costume", item: r };
+  $("detailTitle").textContent = r["服装名称"];
+  $("detailSub").textContent = displayId(r.id) + " · " + r._srcLabel + " · " + r["分类"];
+  var tags = (r["标签"] || []).map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join("");
+  var inRecipe = state.recipe.costume && state.recipe.costume.id === r.id;
+  var viewBtns = "";
+  if(r.views && r.views.length > 1){
+    viewBtns = '<div class="detail-views">' + r.views.map(function(v){
+      return '<button data-cview="' + esc(v["预览图"]) + '"><img loading="lazy" src="' + esc(imgURL(v["缩略图"])) + '" alt="' + esc(v.label || "") + '"/><span>' + esc(v.label || "") + '</span></button>';
+    }).join("") + '</div>';
+  }
+  $("detailBody").innerHTML =
+    '<div class="detail-img"><img id="costumeBig" src="' + esc(imgURL(r["预览图"])) + '" alt="' + esc(r["服装名称"]) + '"/></div>' +
+    viewBtns +
+    (tags ? '<div class="tag-row" style="margin:0 0 10px">' + tags + '</div>' : "") +
+    '<div class="kv">' +
+      kvRow("编号", displayId(r.id)) + kvRow("分类", r["分类"]) +
+      (r["日文名称"] ? kvRow("日文名称", r["日文名称"]) : "") +
+      kvRow("关键词", r["关键词"]) +
+    '</div>';
+  $("detailActions").innerHTML =
+    '<button class="btn-black" id="dAddCostume">' + (inRecipe ? "从组合移除" : "＋ 加入组合") + '</button>' +
+    '<a class="btn-light" href="' + esc(imgURL(r["原图"])) + '" target="_blank" rel="noopener">打开原图</a>' +
+    '<button class="btn-light" id="dClose">关闭</button>';
+  Array.prototype.forEach.call($("detailBody").querySelectorAll("[data-cview]"), function(b){
+    b.addEventListener("click", function(){ $("costumeBig").src = imgURL(b.getAttribute("data-cview")); });
+  });
+  $("dAddCostume").addEventListener("click", function(){
+    setRecipe("costume", r, displayId(r.id) + " " + r["服装名称"]);
+    openCostumeDetail(r.id);
+  });
+  $("dClose").addEventListener("click", closeDetail);
+}
+function openPortraitDetail(id){
+  var r = findPortrait(id);
+  if(!r) return;
+  detailCtx = { kind: "portrait", item: r };
+  $("detailTitle").textContent = r["标题"];
+  $("detailSub").textContent = r["分区"] + " · " + r["发型名称"] + " · " + r["发长"];
+  var inRecipe = state.recipe.portrait && state.recipe.portrait.id === r.id;
+  $("detailBody").innerHTML =
+    '<div class="detail-img tall"><img src="' + esc(imgURL(r["原图"])) + '" alt="' + esc(r["标题"]) + '"/></div>' +
+    '<div class="kv">' +
+      kvRow("分区", r["分区"]) + kvRow("发型", r["发型名称"]) + kvRow("发长", r["发长"]) +
+      kvRow("尺寸", (r["宽"] && r["高"]) ? r["宽"] + " × " + r["高"] : "") +
+      (r["热门"] ? kvRow("标记", "热门") : "") + (r["精选"] ? kvRow("标记", "精选") : "") +
+    '</div>';
+  $("detailActions").innerHTML =
+    '<button class="btn-black" id="dAddPortrait">' + (inRecipe ? "从组合移除" : "＋ 加入组合") + '</button>' +
+    '<a class="btn-light" href="' + esc(imgURL(r["原图"])) + '" target="_blank" rel="noopener">打开原图</a>' +
+    '<button class="btn-light" id="dClose">关闭</button>';
+  $("dAddPortrait").addEventListener("click", function(){
+    setRecipe("portrait", r, r["标题"]);
+    openPortraitDetail(r.id);
+  });
+  $("dClose").addEventListener("click", closeDetail);
+}
+function closeDetail(){ $("detailBack").classList.remove("open"); detailCtx = null; }
+
+/* ==================== 导航 ==================== */
+var PAGES = { poses: "动作参考", costumes: "服饰参考", portraits: "面孔参考", overview: "手册概览", studio: "组合工坊", api: "接口设置", usage: "使用须知" };
+function go(page){
+  state.page = page;
+  if(page === "poses") ensurePoses();
+  if(page === "costumes") ensureCostumes();
+  if(page === "portraits") ensurePortraits();
+  Object.keys(PAGES).forEach(function(k){
+    var el = $("page-" + k);
+    if(el) el.classList.toggle("hidden", k !== page);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".nav-item"), function(n){
+    n.classList.toggle("active", n.getAttribute("data-nav") === page);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#mobileNav button"), function(n){
+    n.classList.toggle("active", n.getAttribute("data-nav") === page);
+  });
+  $("crumb").textContent = PAGES[page];
+  window.scrollTo(0, 0);
+}
+
+/* ==================== 安全模式 ==================== */
+function setSafe(on){
+  state.safe = on;
+  var btn = $("safeBtn");
+  btn.classList.toggle("off", !on);
+  btn.querySelector(".lbl-long").textContent = on ? "安全模式（SFW）" : "安全模式已关闭";
+  state.poseSys = "all"; state.poseCat = "all"; state.poseShown = PAGE_MORE_POSE;
+  state.costumeShown = PAGE_MORE;
+  if(poseRows){ renderPoseSysTabs(); renderPoseCats(); renderPoses(); }
+  if(costumeAll){ renderCostumeCats(); renderCostumes(); }
+}
+
+/* ==================== 事件绑定 ==================== */
+document.addEventListener("click", function(e){
+  var t = e.target;
+  var nav = t.closest("[data-nav]");
+  if(nav){ go(nav.getAttribute("data-nav")); return; }
+  var gotoBtn = t.closest("[data-goto]");
+  if(gotoBtn){ go(gotoBtn.getAttribute("data-goto")); return; }
+  var thumb = t.closest("[data-thumb]");
+  if(thumb){
+    state.cardView[thumb.getAttribute("data-thumb")] = thumb.getAttribute("data-view");
+    renderPoses(); return;
+  }
+  var addPose = t.closest("[data-add-pose]");
+  if(addPose){
+    e.stopPropagation();
+    var g = findPoseGroup(addPose.getAttribute("data-add-pose"));
+    if(g) setRecipe("pose", g, g.meta["姿势编号"] + " " + g.meta["姿势名称"]);
+    return;
+  }
+  var addCostume = t.closest("[data-add-costume]");
+  if(addCostume){
+    e.stopPropagation();
+    var c = findCostume(addCostume.getAttribute("data-add-costume"));
+    if(c) setRecipe("costume", c, displayId(c.id) + " " + c["服装名称"]);
+    return;
+  }
+  var addPortrait = t.closest("[data-add-portrait]");
+  if(addPortrait){
+    e.stopPropagation();
+    var p = findPortrait(addPortrait.getAttribute("data-add-portrait"));
+    if(p) setRecipe("portrait", p, p["标题"]);
+    return;
+  }
+  var dPose = t.closest("[data-detail-pose]");
+  if(dPose){ openPoseDetail(dPose.getAttribute("data-detail-pose"), dPose.getAttribute("data-detail-view") || null); return; }
+  var dCostume = t.closest("[data-detail-costume]");
+  if(dCostume){ openCostumeDetail(dCostume.getAttribute("data-detail-costume")); return; }
+  var dPortrait = t.closest("[data-detail-portrait]");
+  if(dPortrait){ openPortraitDetail(dPortrait.getAttribute("data-detail-portrait")); return; }
+});
+$("modeSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-mode]"); if(!b) return;
+  state.poseMode = b.getAttribute("data-mode");
+  Array.prototype.forEach.call($("modeSeg").querySelectorAll("button"), function(x){ x.classList.toggle("sel", x === b); });
+  renderPoses();
+});
+$("layoutSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-layout]"); if(!b) return;
+  state.poseLayout = b.getAttribute("data-layout");
+  state.poseShown = PAGE_MORE_POSE;
+  Array.prototype.forEach.call($("layoutSeg").querySelectorAll("button"), function(x){ x.classList.toggle("sel", x === b); });
+  renderPoses();
+});
+$("poseViewSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-view]"); if(!b) return;
+  state.poseView = b.getAttribute("data-view");
+  state.poseShown = PAGE_MORE_POSE;
+  Array.prototype.forEach.call($("poseViewSeg").querySelectorAll("button"), function(x){ x.classList.toggle("sel", x === b); });
+  renderPoses();
+});
+$("poseCat").addEventListener("change", function(){
+  state.poseCat = this.value; state.poseShown = PAGE_MORE_POSE; renderPoses();
+});
+var searchTimer = null;
+$("poseSearch").addEventListener("input", function(){
+  var v = this.value;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(function(){ state.poseQuery = v.trim(); state.poseShown = PAGE_MORE_POSE; renderPoses(); }, 180);
+});
+$("poseReset").addEventListener("click", function(){
+  state.poseCat = "all"; state.poseView = "all"; state.poseQuery = ""; state.poseShown = PAGE_MORE_POSE;
+  $("poseSearch").value = ""; $("poseCat").value = "all";
+  Array.prototype.forEach.call($("poseViewSeg").querySelectorAll("button"), function(x){ x.classList.toggle("sel", x.getAttribute("data-view") === "all"); });
+  renderPoses(); toast("动作筛选已重置");
+});
+$("costumeCat").addEventListener("change", function(){
+  state.costumeCat = this.value; state.costumeShown = PAGE_MORE; renderCostumes();
+});
+$("costumeSearch").addEventListener("input", function(){
+  var v = this.value;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(function(){ state.costumeQuery = v.trim(); state.costumeShown = PAGE_MORE; renderCostumes(); }, 180);
+});
+$("costumeReset").addEventListener("click", function(){
+  state.costumeSrc = "all"; state.costumeCat = "all"; state.costumeQuery = ""; state.costumeShown = PAGE_MORE;
+  $("costumeSearch").value = "";
+  renderCostumeSrcTabs(); renderCostumeCats(); renderCostumes(); toast("服饰筛选已重置");
+});
+$("portraitZone").addEventListener("change", function(){
+  state.portraitZone = this.value; state.portraitShown = PAGE_MORE; renderPortraits();
+});
+$("portraitLenSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-len]"); if(!b) return;
+  state.portraitLen = b.getAttribute("data-len"); state.portraitShown = PAGE_MORE;
+  Array.prototype.forEach.call($("portraitLenSeg").querySelectorAll("button"), function(x){ x.classList.toggle("sel", x === b); });
+  renderPortraits();
+});
+$("portraitSearch").addEventListener("input", function(){
+  var v = this.value;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(function(){ state.portraitQuery = v.trim(); state.portraitShown = PAGE_MORE; renderPortraits(); }, 180);
+});
+$("portraitReset").addEventListener("click", function(){
+  state.portraitZone = "all"; state.portraitLen = "all"; state.portraitQuery = ""; state.portraitShown = PAGE_MORE;
+  $("portraitSearch").value = ""; $("portraitZone").value = "all";
+  Array.prototype.forEach.call($("portraitLenSeg").querySelectorAll("button"), function(x){ x.classList.toggle("sel", x.getAttribute("data-len") === "all"); });
+  renderPortraits(); toast("面孔筛选已重置");
+});
+$("safeBtn").addEventListener("click", function(){
+  setSafe(!state.safe);
+  toast(state.safe ? "安全模式已开启" : "安全模式已关闭，显示全部内容");
+});
+$("randomBtn").addEventListener("click", randomRecipe);
+$("randomCharBtn").addEventListener("click", randomRecipe);
+$("composeBtn").addEventListener("click", openRecipe);
+$("sideRecipe").addEventListener("click", openRecipe);
+$("slotPortrait").addEventListener("click", function(){ state.recipe.portrait ? openRecipe() : go("portraits"); });
+$("slotCostume").addEventListener("click", function(){ state.recipe.costume ? openRecipe() : go("costumes"); });
+$("slotPose").addEventListener("click", function(){ state.recipe.pose ? openRecipe() : go("poses"); });
+$("aiStudioBtn").addEventListener("click", function(){ go("studio"); });
+$("closeRecipeBtn").addEventListener("click", closeRecipe);
+$("recipeBack").addEventListener("click", function(e){ if(e.target === this) closeRecipe(); });
+$("detailBack").addEventListener("click", function(e){ if(e.target === this) closeDetail(); });
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape"){ closeRecipe(); closeDetail(); }
+});
+$("copyBtn").addEventListener("click", function(){
+  var text = $("promptBox").textContent;
+  function done(){ toast("提示词已复制"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+});
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch(err){}
+  document.body.removeChild(ta);
+}
+$("downloadBtn").addEventListener("click", function(){
+  var blob = new Blob([$("promptBox").textContent], { type: "text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "character-combo.txt";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  toast("提示词已下载");
+});
+Array.prototype.forEach.call(document.querySelectorAll(".flag-btn"), function(b){
+  b.addEventListener("click", function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".flag-btn"), function(x){ x.classList.toggle("sel", x === b); });
+    if(b.getAttribute("data-lang") !== "zh") toast("当前为中文界面 · 数据为中文版");
+  });
+});
+$("themeBtn").addEventListener("click", function(){ toast("主题跟随系统深浅色设置"); });
+
+/* ==================== 密码门（仅本工具） ==================== */
+/* 源码里不保存密码明文，只保存 10000 轮迭代 SHA-256 的结果，提高离线穷举成本。
+   注意：这是纯前端的简易门，只能防随手点开的人，不构成真正的访问控制。 */
+var GATE_HASH = "c3c13e3c51f252c6af05a9c775df803e1272218b10e75c68719d2d9f477099d2";
+var GATE_ROUNDS = 10000;
+function gateDigest(v){
+  var h = v;
+  for(var i = 0; i < GATE_ROUNDS; i++) h = sha256hex(h);
+  return h;
+}
+function sha256hex(ascii){
+  function rr(v,a){ return (v>>>a)|(v<<(32-a)); }
+  var maxWord = Math.pow(2,32), i, j, result = "";
+  var words = [], asciiBitLength = ascii.length * 8;
+  var hash = sha256hex.h = sha256hex.h || [], k = sha256hex.k = sha256hex.k || [];
+  var primeCounter = k.length, isComposite = {};
+  for(var candidate = 2; primeCounter < 64; candidate++){
+    if(!isComposite[candidate]){
+      for(i = 0; i < 313; i += candidate){ isComposite[i] = candidate; }
+      hash[primeCounter] = (Math.pow(candidate,.5)*maxWord)|0;
+      k[primeCounter++] = (Math.pow(candidate,1/3)*maxWord)|0;
+    }
+  }
+  ascii += "\x80";
+  while(ascii.length % 64 - 56) ascii += "\x00";
+  for(i = 0; i < ascii.length; i++){
+    j = ascii.charCodeAt(i);
+    if(j >> 8) return sha256hex(unescape(encodeURIComponent(ascii)));
+    words[i>>2] |= j << ((3-i)%4)*8;
+  }
+  words[words.length] = (asciiBitLength/maxWord)|0;
+  words[words.length] = asciiBitLength;
+  for(j = 0; j < words.length;){
+    var w = words.slice(j, j += 16), oldHash = hash;
+    hash = hash.slice(0,8);
+    for(i = 0; i < 64; i++){
+      var w15 = w[i-15], w2 = w[i-2];
+      var a = hash[0], e = hash[4];
+      var temp1 = hash[7]
+        + (rr(e,6)^rr(e,11)^rr(e,25))
+        + ((e&hash[5])^((~e)&hash[6]))
+        + k[i]
+        + (w[i] = (i<16) ? w[i] : (
+            w[i-16]
+            + (rr(w15,7)^rr(w15,18)^(w15>>>3))
+            + w[i-7]
+            + (rr(w2,17)^rr(w2,19)^(w2>>>10))
+          )|0);
+      var temp2 = (rr(a,2)^rr(a,13)^rr(a,22)) + ((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash = [(temp1+temp2)|0].concat(hash);
+      hash[4] = (hash[4]+temp1)|0;
+    }
+    for(i = 0; i < 8; i++){ hash[i] = (hash[i]+oldHash[i])|0; }
+  }
+  for(i = 0; i < 8; i++){
+    for(j = 3; j + 1; j--){
+      var b = (hash[i]>>(j*8))&255;
+      result += ((b<16)?0:"") + b.toString(16);
+    }
+  }
+  return result;
+}
+var GATE_KEY = "xyyGateOk";
+function gateUnlocked(){
+  try { return sessionStorage.getItem(GATE_KEY) === "1"; } catch(e){ return false; }
+}
+function unlockGate(){
+  document.body.classList.remove("locked");
+  var g = $("gate"); if(g) g.style.display = "none";
+  syncRecipeUI();
+  ensurePoses();
+}
+$("gateForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var v = $("gateInput").value.trim();
+  if(gateDigest(v) === GATE_HASH){
+    try { sessionStorage.setItem(GATE_KEY, "1"); } catch(err){}
+    $("gateErr").hidden = true;
+    unlockGate();
+    toast("验证成功，已进入图库");
+  } else {
+    $("gateErr").hidden = false;
+    $("gateInput").value = "";
+    $("gateInput").focus();
+  }
+});
+
+/* ==================== 启动 ==================== */
+if(gateUnlocked()){
+  unlockGate();
+} else {
+  setTimeout(function(){ var gi = $("gateInput"); if(gi) gi.focus(); }, 60);
+}
+</script>
+</body>
+</html>
