@@ -229,6 +229,32 @@ body.locked .app,body.locked .compose-bar,body.locked .modal-back,body.locked .t
 .gate-err{color:var(--pink)!important;font-weight:600;margin:12px 0 0!important}
 .gate-btn{width:100%;justify-content:center;margin-top:16px;min-height:48px}
 
+/* ============ API SETTINGS FORM ============ */
+.api-card{margin-top:16px;max-width:720px}
+.field{margin-top:15px}
+.field:first-of-type{margin-top:6px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.field label .req{color:var(--pink);font-weight:700}
+.field input[type="text"],.field input[type="password"],.field select,.field textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:10px 12px;font-size:14px;outline:none}
+.field textarea{min-height:76px;resize:vertical;line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.field .hint{font-size:12px;color:var(--muted);line-height:1.6;margin:6px 0 0}
+.field .hint a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.key-row{display:flex;gap:8px}
+.key-row input{flex:1;min-width:0}
+.key-toggle{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px;font-size:13px;font-weight:600;color:var(--ink);min-height:44px}
+.api-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.api-actions .btn-black,.api-actions .btn-light{min-height:44px}
+.api-status{margin-top:16px;border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.6;display:none}
+.api-status.show{display:block}
+.api-status.ok{background:var(--accent-bg);color:var(--ink)}
+.api-status.err{background:var(--pink-bg);color:var(--ink)}
+.api-status.info{background:var(--chip);color:var(--ink)}
+.studio-result{margin-top:16px}
+.studio-result img{width:100%;border-radius:12px;background:var(--imgbg)}
+.studio-refs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.studio-refs img{width:64px;height:76px;object-fit:cover;border-radius:8px;background:var(--imgbg);border:1px solid var(--line2)}
+
 /* ============ RESPONSIVE ============ */
 @media(max-width:1280px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
@@ -425,11 +451,79 @@ body.locked .app,body.locked .compose-bar,body.locked .modal-back,body.locked .t
       <!-- ===== STUDIO / API / USAGE ===== -->
       <section id="page-studio" class="hidden">
         <div class="title-row"><h2>组合工坊</h2></div>
-        <div class="ov-card" style="margin-top:16px;max-width:640px"><div class="lbl" style="font-size:13px;font-weight:700;color:var(--ink)">拼一组角色设定</div><p>先在动作、服饰、面孔三册里各选一项加入组合（或点底部「随机」一次填满），再点「生成组合」得到组合提示词，复制到你自己的绘图工具中使用。</p><button class="btn-black" data-goto="poses" style="min-height:44px">从动作参考开始</button></div>
+        <div class="ov-card api-card">
+          <div class="lbl" style="font-size:13px;font-weight:700;color:var(--ink)">用已选组合生成一张图</div>
+          <p id="studioApiStatus" style="margin-bottom:0">正在读取接口配置…</p>
+          <div class="studio-refs" id="studioRefs"></div>
+          <div class="field">
+            <label for="studioExtra">补充描述（场景 / 光线 / 镜头，可留空）</label>
+            <textarea id="studioExtra" placeholder="例如：夜晚的摄影棚，柔光，半身构图，电影感"></textarea>
+          </div>
+          <div class="field">
+            <label for="studioMode">参考图用法</label>
+            <select id="studioMode">
+              <option value="reference">垫图参考：参考脸、服饰与姿势重新生成</option>
+              <option value="strict">垫图生成：尽量贴近参考图改图</option>
+            </select>
+          </div>
+          <div class="api-actions">
+            <button class="btn-black" id="studioGenerateBtn">生成图片</button>
+            <button class="btn-light" data-goto="api">去接口设置填 Key</button>
+            <button class="btn-light" data-goto="poses">去挑选组合</button>
+          </div>
+          <div class="api-status" id="studioStatus" role="status"></div>
+          <div class="studio-result" id="studioResult"></div>
+        </div>
       </section>
       <section id="page-api" class="hidden">
         <div class="title-row"><h2>接口设置</h2></div>
-        <div class="ov-card" style="margin-top:16px;max-width:640px"><div class="lbl" style="font-size:13px;font-weight:700;color:var(--ink)">关于密钥</div><p>如需在本页之外调用图像模型，请使用你自己配置的密钥。浏览、搜索、筛选与组合拼装不需要任何密钥，密钥也不会随本手册的数据一同分发。</p></div>
+        <div class="ov-card api-card">
+          <div class="lbl" style="font-size:13px;font-weight:700;color:var(--ink)">填写你的 API（组合工坊生图用）</div>
+          <p style="margin-bottom:4px">在这里填入你自己的 Key 才能在「组合工坊」里生成图片。Key 只保存在这台设备的浏览器里，不会上传到本页服务器，也不要把 Key 发到聊天里。浏览、搜索和拼组合提示词不需要 Key。</p>
+          <form id="apiForm" autocomplete="off">
+            <div class="field">
+              <label for="apiProvider">提供商 <span class="req">*</span></label>
+              <select id="apiProvider">
+                <option value="gemini">Gemini（Google）</option>
+                <option value="openai">OpenAI / OpenAI 兼容接口</option>
+                <option value="qwen">通义千问 Qwen</option>
+                <option value="doubao">豆包 Doubao（火山方舟）</option>
+                <option value="pixai">PixAI</option>
+                <option value="comfyui">ComfyUI（本地，不用 Key）</option>
+              </select>
+              <p class="hint" id="apiProviderHint"></p>
+            </div>
+            <div class="field">
+              <label for="apiBase">Base URL（接口地址） <span class="req">*</span></label>
+              <input type="text" id="apiBase" placeholder="https://generativelanguage.googleapis.com" spellcheck="false"/>
+              <p class="hint">选提供商后会自动填入默认地址，一般不用改；用中转或兼容接口时改成对方给你的地址。</p>
+            </div>
+            <div class="field" id="apiKeyField">
+              <label for="apiKey">API Key <span class="req">*</span></label>
+              <div class="key-row">
+                <input type="password" id="apiKey" placeholder="粘贴你的 Key，例如 AIza…" spellcheck="false"/>
+                <button type="button" class="key-toggle" id="apiKeyToggle">显示</button>
+              </div>
+              <p class="hint" id="apiKeyHint">Gemini 的 Key 在 <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a> 免费申请，是一串 AIza 开头的字符。</p>
+            </div>
+            <div class="field">
+              <label for="apiModel">模型 <span class="req">*</span></label>
+              <input type="text" id="apiModel" list="apiModelList" placeholder="gemini-3.1-flash-image-preview" spellcheck="false"/>
+              <datalist id="apiModelList"></datalist>
+              <p class="hint">可从下拉建议里选，也可以直接输入接口给你的真实模型名。生图要选图生图 / 图片生成模型，纯文字模型生不了图。</p>
+            </div>
+            <div class="api-actions">
+              <button type="submit" class="btn-black">保存配置</button>
+              <button type="button" class="btn-light" id="apiTestBtn">测试连接</button>
+              <button type="button" class="btn-light" id="apiClearBtn">清除配置</button>
+            </div>
+            <div class="api-status" id="apiStatus" role="status"></div>
+          </form>
+        </div>
+        <div class="ov-card api-card">
+          <div class="lbl" style="font-size:13px;font-weight:700;color:var(--ink)">Gemini 填法（照着填就行）</div>
+          <p style="margin-bottom:0">1）提供商选 Gemini；2）Base URL 保持默认 <b>https://generativelanguage.googleapis.com</b>；3）API Key 粘贴 AI Studio 里复制的 AIza… 那串；4）模型填 <b>gemini-3.1-flash-image-preview</b>；5）点「保存配置」，再点「测试连接」，显示连接成功就可以回组合工坊生成了。测试不通先查：Key 有没有复制全、有没有多空格、模型名有没有打错。</p>
+        </div>
       </section>
       <section id="page-usage" class="hidden">
         <div class="title-row"><h2>使用须知</h2></div>
@@ -1073,6 +1167,7 @@ function go(page){
     n.classList.toggle("active", n.getAttribute("data-nav") === page);
   });
   $("crumb").textContent = PAGES[page];
+  if(page === "studio" && typeof refreshStudioUI === "function") refreshStudioUI();
   window.scrollTo(0, 0);
 }
 
@@ -1244,6 +1339,268 @@ Array.prototype.forEach.call(document.querySelectorAll(".flag-btn"), function(b)
   });
 });
 $("themeBtn").addEventListener("click", function(){ toast("主题跟随系统深浅色设置"); });
+
+/* ==================== 接口设置（API 配置） ==================== */
+var API_STORE_KEY = "xyyApiConfigV1";
+var PROVIDERS = {
+  gemini: { base: "https://generativelanguage.googleapis.com", model: "gemini-3.1-flash-image-preview",
+    models: ["gemini-3.1-flash-image-preview", "gemini-2.5-flash-image", "gemini-2.5-flash-image-preview", "gemini-2.0-flash-preview-image-generation"],
+    hint: "浏览器可直连，不用代理。Key 在 Google AI Studio 免费申请。",
+    keyHint: "Gemini 的 Key 在 Google AI Studio 申请，是一串 AIza 开头的字符。", needKey: true },
+  openai: { base: "https://api.openai.com/v1", model: "gpt-image-1",
+    models: ["gpt-image-1", "dall-e-3"],
+    hint: "OpenAI 官方或任何 OpenAI 兼容的中转接口，把 Base URL 换成对方地址即可。",
+    keyHint: "一般是 sk- 开头的一串字符。", needKey: true },
+  qwen: { base: "https://dashscope.aliyuncs.com/compatible-mode/v1", model: "wanx2.1-t2i-turbo",
+    models: ["wanx2.1-t2i-turbo", "wanx2.1-t2i-plus"],
+    hint: "通义千问 / 万相，Key 在阿里云百炼控制台获取。",
+    keyHint: "百炼控制台里创建的 API Key。", needKey: true },
+  doubao: { base: "https://ark.cn-beijing.volces.com/api/v3", model: "doubao-seedream-4-0-250828",
+    models: ["doubao-seedream-4-0-250828"],
+    hint: "豆包 Seedream，Key 在火山方舟控制台获取。",
+    keyHint: "火山方舟控制台里创建的 API Key。", needKey: true },
+  pixai: { base: "https://api.pixai.art", model: "",
+    models: [],
+    hint: "PixAI 接口，地址和模型名以 PixAI 官方文档为准，可直接修改下方两项。",
+    keyHint: "PixAI 账号里生成的 Token / Key。", needKey: true },
+  comfyui: { base: "http://127.0.0.1:8188", model: "",
+    models: [],
+    hint: "本机或局域网里运行的 ComfyUI，不用 Key，只填地址。生成走你本地的工作流。",
+    keyHint: "", needKey: false }
+};
+function readApiConfig(){
+  try {
+    var raw = localStorage.getItem(API_STORE_KEY);
+    if(!raw) return null;
+    var c = JSON.parse(raw);
+    if(!c || !c.provider) return null;
+    return c;
+  } catch(e){ return null; }
+}
+function currentFormConfig(){
+  return {
+    provider: $("apiProvider").value,
+    base: $("apiBase").value.trim().replace(/\/+$/, ""),
+    key: $("apiKey").value.trim(),
+    model: $("apiModel").value.trim()
+  };
+}
+function setApiStatus(kind, msg){
+  var el = $("apiStatus");
+  el.className = "api-status show " + kind;
+  el.textContent = msg;
+}
+function setStudioStatus(kind, msg){
+  var el = $("studioStatus");
+  if(!el) return;
+  el.className = "api-status show " + kind;
+  el.textContent = msg;
+}
+function applyProviderDefaults(force){
+  var p = PROVIDERS[$("apiProvider").value] || PROVIDERS.gemini;
+  if(force || !$("apiBase").value.trim()) $("apiBase").value = p.base;
+  if(force || !$("apiModel").value.trim()) $("apiModel").value = p.model;
+  $("apiProviderHint").textContent = p.hint;
+  $("apiKeyHint").textContent = p.keyHint || "";
+  $("apiKeyField").style.display = p.needKey ? "" : "none";
+  $("apiModelList").innerHTML = p.models.map(function(m){ return '<option value="' + esc(m) + '"></option>'; }).join("");
+}
+function fillApiForm(){
+  var c = readApiConfig();
+  if(c){
+    $("apiProvider").value = PROVIDERS[c.provider] ? c.provider : "gemini";
+    applyProviderDefaults(false);
+    $("apiBase").value = c.base || "";
+    $("apiKey").value = c.key || "";
+    $("apiModel").value = c.model || "";
+    setApiStatus("ok", "已读取本机保存的配置：" + $("apiProvider").selectedOptions[0].textContent + " · " + (c.model || "未填模型") + "。改完记得点「保存配置」。");
+  } else {
+    applyProviderDefaults(true);
+    setApiStatus("info", "还没有保存过配置：选好提供商、粘贴 Key、选好模型后点「保存配置」，再点「测试连接」验证。");
+  }
+}
+function validateApiConfig(c, forTest){
+  var p = PROVIDERS[c.provider] || PROVIDERS.gemini;
+  if(!c.base) return "Base URL 还没填。";
+  if(p.needKey && !c.key) return "API Key 还没填：把你的 Key 粘贴到「API Key」那一栏再保存。";
+  if(c.provider !== "comfyui" && !c.model) return "模型还没填。";
+  return "";
+}
+$("apiProvider").addEventListener("change", function(){ applyProviderDefaults(true); });
+$("apiKeyToggle").addEventListener("click", function(){
+  var inp = $("apiKey");
+  var show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  this.textContent = show ? "隐藏" : "显示";
+});
+$("apiForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var c = currentFormConfig();
+  var err = validateApiConfig(c, false);
+  if(err){ setApiStatus("err", err); return; }
+  try { localStorage.setItem(API_STORE_KEY, JSON.stringify(c)); }
+  catch(err2){ setApiStatus("err", "保存失败：浏览器不允许本地保存，请检查隐私设置后重试。"); return; }
+  setApiStatus("ok", "已保存到本机浏览器。现在点「测试连接」验证能不能通，通了就可以去「组合工坊」生成图片。");
+  toast("接口配置已保存");
+});
+$("apiClearBtn").addEventListener("click", function(){
+  try { localStorage.removeItem(API_STORE_KEY); } catch(e){}
+  $("apiKey").value = ""; applyProviderDefaults(true);
+  setApiStatus("info", "已清除本机保存的配置。");
+  toast("接口配置已清除");
+});
+function testApiConnection(){
+  var c = currentFormConfig();
+  var err = validateApiConfig(c, true);
+  if(err){ setApiStatus("err", err); return; }
+  setApiStatus("info", "正在测试连接…");
+  var done = function(ok, msg){ setApiStatus(ok ? "ok" : "err", msg); };
+  if(c.provider === "gemini"){
+    fetch(c.base + "/v1beta/models/" + encodeURIComponent(c.model), { headers: { "x-goog-api-key": c.key } })
+      .then(function(r){
+        if(r.ok) return r.json().then(function(){ done(true, "连接成功：Gemini 接口可达，Key 和模型「" + c.model + "」都有效，可以去组合工坊生成了。"); });
+        return r.text().then(function(t){
+          if(r.status === 400 || r.status === 404) done(false, "连接失败（" + r.status + "）：模型名可能不对，或这个 Key 没有该模型的权限。检查模型名是否为图生图模型。详情：" + t.slice(0, 180));
+          else if(r.status === 400 || r.status === 403) done(false, "连接失败（" + r.status + "）：Key 可能无效或没有权限。详情：" + t.slice(0, 180));
+          else done(false, "连接失败（" + r.status + "）：" + t.slice(0, 180));
+        });
+      })
+      .catch(function(e){ done(false, "连接失败：浏览器没能连上 Gemini 接口（网络问题或被拦截）。" + e.message); });
+    return;
+  }
+  if(c.provider === "comfyui"){
+    fetch(c.base + "/system_stats")
+      .then(function(r){
+        if(r.ok) done(true, "连接成功：ComfyUI 在线（" + c.base + "）。");
+        else done(false, "连接失败（" + r.status + "）：ComfyUI 地址能打开但返回异常，确认服务已启动。");
+      })
+      .catch(function(e){ done(false, "连接失败：连不上 ComfyUI（" + c.base + "），确认它已启动且地址正确。" + e.message); });
+    return;
+  }
+  fetch(c.base + "/models", { headers: { "Authorization": "Bearer " + c.key } })
+    .then(function(r){
+      if(r.ok) done(true, "连接成功：接口可达，Key 有效。注意：模型列表能通不等于生图模型一定可用，生成时报错再核对模型名。");
+      else if(r.status === 401 || r.status === 403) done(false, "连接失败（" + r.status + "）：Key 无效或没有权限，检查 Key 是否复制完整。");
+      else done(false, "连接返回 " + r.status + "：接口地址可能不对，或该提供商不支持 /models 检测。可以先保存配置，去组合工坊实际生成一次验证。");
+    })
+    .catch(function(e){ done(false, "连接失败：浏览器直连被拦截（跨域限制）或地址不对。" + e.message + "。这类提供商可能需要中转代理才能在网页里直连。"); });
+}
+$("apiTestBtn").addEventListener("click", testApiConnection);
+
+/* ==================== 组合工坊生图 ==================== */
+function recipeRefURLs(){
+  var urls = [];
+  var p = state.recipe.portrait, c = state.recipe.costume, po = state.recipe.pose;
+  if(p && p["原图"]) urls.push({ label: "面孔", url: imgURL(p["原图"]) });
+  if(c && (c["原图"] || c["预览图"])) urls.push({ label: "服饰", url: imgURL(c["原图"] || c["预览图"]) });
+  if(po){ var row = po.views["正面"] || po.views[Object.keys(po.views)[0]]; if(row && row["原图"]) urls.push({ label: "动作", url: imgURL(row["原图"]) }); }
+  return urls;
+}
+function refreshStudioUI(){
+  var cfg = readApiConfig();
+  var statusEl = $("studioApiStatus");
+  if(!statusEl) return;
+  if(cfg){
+    var pName = PROVIDERS[cfg.provider] ? $("apiProvider").querySelector('option[value="' + cfg.provider + '"]').textContent : cfg.provider;
+    statusEl.innerHTML = "当前接口：<b>" + esc(pName) + "</b> · 模型 <b>" + esc(cfg.model || "—") + "</b> · Key " + (cfg.key ? "已保存（本机）" : "未填") + "。选好组合后点下方「生成图片」。";
+  } else {
+    statusEl.innerHTML = "还没有填 API：先点下方「去接口设置填 Key」，选 Gemini、粘贴 Key 并保存、测试成功后，再回来生成。没填 Key 时只能拼组合提示词，不能直接生图。";
+  }
+  var refs = recipeRefURLs();
+  $("studioRefs").innerHTML = refs.map(function(r){
+    return '<img src="' + esc(r.url) + '" alt="' + esc(r.label) + '参考图" title="' + esc(r.label) + '"/>';
+  }).join("");
+  if(!refs.length) $("studioRefs").innerHTML = '<span style="font-size:12.5px;color:var(--muted)">尚未选择组合：先去动作 / 服饰 / 面孔各选一项，或点底部「随机」。</span>';
+}
+function blobToBase64(blob){
+  return new Promise(function(resolve, reject){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var s = String(fr.result || "");
+      resolve({ mime: blob.type || "image/jpeg", data: s.slice(s.indexOf(",") + 1) });
+    };
+    fr.onerror = reject;
+    fr.readAsDataURL(blob);
+  });
+}
+function generateInStudio(){
+  var cfg = readApiConfig();
+  if(!cfg){ setStudioStatus("err", "还没有保存 API 配置：先去「接口设置」选 Gemini、粘贴 Key、保存并测试连接，再回来生成。"); go("api"); return; }
+  var err = validateApiConfig(cfg, true);
+  if(err){ setStudioStatus("err", "配置不完整：" + err + " 请去接口设置补全。"); return; }
+  if(cfg.provider === "comfyui"){ setStudioStatus("info", "ComfyUI 需要在你本地的工作流里生成：本页已能帮你拼好组合提示词（点底部「生成组合」复制），把提示词和三张参考图导入你的 ComfyUI 工作流即可。"); return; }
+  var extra = $("studioExtra").value.trim();
+  var mode = $("studioMode").value;
+  var prompt = (recipeCount() ? buildPrompt() : "Generate a full character reference image, clean background, high quality.") +
+    (extra ? "\n补充要求：" + extra : "") +
+    (mode === "strict" ? "\nKeep the face, outfit and pose as close to the reference images as possible." : "\nUse the reference images for face, outfit and pose, and compose a new character image.");
+  var btn = $("studioGenerateBtn");
+  btn.disabled = true; btn.textContent = "生成中…";
+  setStudioStatus("info", "正在准备参考图并调用接口生成，通常需要几十秒，请不要关页面…");
+  $("studioResult").innerHTML = "";
+  function finish(){ btn.disabled = false; btn.textContent = "生成图片"; }
+  if(cfg.provider === "gemini"){
+    var refs = recipeRefURLs();
+    var parts = [{ text: prompt }];
+    var jobs = refs.map(function(r){
+      return fetch(r.url).then(function(res){ if(!res.ok) throw new Error(r.label); return res.blob(); })
+        .then(blobToBase64)
+        .then(function(b){ parts.push({ inlineData: { mimeType: b.mime, data: b.data } }); return true; })
+        .catch(function(){ return false; });
+    });
+    Promise.all(jobs).then(function(results){
+      var okCount = results.filter(Boolean).length;
+      if(refs.length && !okCount) setStudioStatus("info", "参考图读取失败（图片站跨域限制），改为只用文字提示词生成…");
+      return fetch(cfg.base + "/v1beta/models/" + encodeURIComponent(cfg.model) + ":generateContent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": cfg.key },
+        body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { responseModalities: ["TEXT", "IMAGE"] } })
+      });
+    }).then(function(r){
+      return r.text().then(function(t){
+        if(!r.ok) throw new Error("接口返回 " + r.status + "：" + t.slice(0, 220));
+        return JSON.parse(t);
+      });
+    }).then(function(data){
+      var cand = data && data.candidates && data.candidates[0];
+      var ps = (cand && cand.content && cand.content.parts) || [];
+      var imgPart = null, txt = "";
+      ps.forEach(function(pt){ if(pt.inlineData && pt.inlineData.data) imgPart = pt.inlineData; if(pt.text) txt += pt.text; });
+      if(!imgPart) throw new Error("接口没有返回图片" + (txt ? "，它返回的文字是：" + txt.slice(0, 160) : "。请确认模型是图生图模型。"));
+      var src = "data:" + (imgPart.mimeType || "image/png") + ";base64," + imgPart.data;
+      $("studioResult").innerHTML = '<img src="' + src + '" alt="生成结果"/><div class="api-actions"><a class="btn-black" href="' + src + '" download="generated-character.png">下载这张图</a></div>';
+      setStudioStatus("ok", "生成成功。用的是模型「" + cfg.model + "」，结果图在下方，可直接下载。");
+      finish();
+    }).catch(function(e){
+      setStudioStatus("err", "生成失败：" + e.message + "。先去接口设置点「测试连接」确认 Key 和模型可用。");
+      finish();
+    });
+    return;
+  }
+  /* OpenAI 兼容接口：文生图 */
+  fetch(cfg.base + "/images/generations", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cfg.key },
+    body: JSON.stringify({ model: cfg.model, prompt: prompt, size: "1024x1024" })
+  }).then(function(r){
+    return r.text().then(function(t){
+      if(!r.ok) throw new Error("接口返回 " + r.status + "：" + t.slice(0, 220));
+      return JSON.parse(t);
+    });
+  }).then(function(data){
+    var d0 = data && data.data && data.data[0];
+    if(!d0) throw new Error("接口没有返回图片数据。");
+    var src = d0.b64_json ? ("data:image/png;base64," + d0.b64_json) : d0.url;
+    $("studioResult").innerHTML = '<img src="' + esc(src) + '" alt="生成结果"/><div class="api-actions"><a class="btn-black" href="' + esc(src) + '" download="generated-character.png">下载这张图</a></div>';
+    setStudioStatus("ok", "生成成功（文生图，未带参考图）。结果图在下方。");
+    finish();
+  }).catch(function(e){
+    setStudioStatus("err", "生成失败：" + e.message + "。该提供商可能不支持浏览器直连生图，或模型名不对。");
+    finish();
+  });
+}
+$("studioGenerateBtn").addEventListener("click", generateInStudio);
+fillApiForm();
 
 /* ==================== 密码门（仅本工具） ==================== */
 /* 源码里不保存密码明文，只保存 10000 轮迭代 SHA-256 的结果，提高离线穷举成本。
