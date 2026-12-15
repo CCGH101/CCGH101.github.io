@@ -1042,8 +1042,11 @@ function amdAnalyzeOnce(cfg, item, model) {
       { role: "user", content: content }
     ]
   };
-  return amdFetch(cfg, "/chat/completions", payload, 95000).then(function(r) {
-    if (!r.ok) throw new Error(amdErrorText(r) + "（HTTP " + r.status + "）");
+  return amdFetch(cfg, "/chat/completions", payload, 220000).then(function(r) {
+    if (!r.ok) {
+      var hint = (r.status === 502 || r.status === 503 || r.status === 504) ? "AMD 网关或中转上游暂时不可用" : amdErrorText(r);
+      var e = new Error(hint + "（HTTP " + r.status + "）"); e.status = r.status; throw e;
+    }
     var txt = r.body && r.body.choices && r.body.choices[0] && r.body.choices[0].message ? r.body.choices[0].message.content : "";
     var obj = normalizeAnalysis(extractJson(txt));
     if (!obj) throw new Error("模型返回的不是可解析的拆解结果");
@@ -1069,9 +1072,14 @@ function analyzeAsset(id, opts) {
   render(); if (state.selectedId != null) renderDetail();
   var chain = [cfg.model || "Qwen4-35B-A3B"].concat(AMD_FALLBACKS.filter(function(m) { return m !== cfg.model; }));
   if (cfg.vision || !a.snapshot.prompt) chain = ["Qwen3.8-27B"];
-  var attempt = function(i) {
+  var attempt = function(i, retried) {
     return amdAnalyzeOnce(cfg, a.snapshot, chain[i]).catch(function(err) {
-      if (i + 1 < chain.length) return attempt(i + 1);
+      var st = err && err.status;
+      var transient = st === 502 || st === 503 || st === 504 || !st;
+      if (transient && !retried) {
+        return new Promise(function(res) { setTimeout(res, 3000); }).then(function() { return attempt(i, true); });
+      }
+      if (i + 1 < chain.length) return attempt(i + 1, false);
       throw err;
     });
   };
