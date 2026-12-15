@@ -299,17 +299,16 @@
   <body>
     <div class="wrap">
       <header class="top">
-        <h1>提示词生成工具<span class="en">Krea2 Prompt Builder</span><span class="ver">版本 v17</span></h1>
+        <h1>提示词生成工具<span class="en">Krea2 Prompt Builder</span><span class="ver">版本 v18</span></h1>
       </header>
 
       <section class="card top-controls" aria-label="操作">
         <div class="action-row">
           <button class="btn primary" id="randomAllBtn" type="button">🎲 智能随机一组（不打架）</button>
           <button class="btn" id="fillMissingBtn" type="button">🧩 智能补齐未选类别</button>
-          <button class="btn" id="fixAllBtn" type="button">🛡 一键修复冲突</button>
           <button class="btn" id="clearAllBtn" type="button">清空全部选择</button>
         </div>
-        <p class="fill-hint">随机和补齐现在是<b>冲突感知</b>的：按 媒介→风格→时代地域→主体→身份→非人特征→服装→节日→场景→光线→构图→镜头 的顺序逐类生成，每挑一条都先过冲突检查，绝不挑会和已选内容打架的词条。「智能补齐」以你已选的内容为锚（已选类别保持不动），只给未选类别挑兼容的；「避雷项」不参与随机，需要时手动勾选。手动点选造成的冲突会在下方「匹配检查」里标出来，并给出可一键执行的修复。</p>
+        <p class="fill-hint">随机和补齐都是<b>冲突感知</b>的：逐类挑不和已选内容打架的词条，已选类别保持不动，「避雷项」不参与随机。手动点选的冲突会在下方「匹配检查」里标出并可一键修复。</p>
         <div class="search-row">
           <input type="search" id="searchInput" placeholder="搜索词条（中文或英文关键词，如：逆光 / backlight / 樱花）" aria-label="搜索词条" />
         </div>
@@ -325,7 +324,6 @@
           <h2>生成的提示词</h2>
           <div class="out-meta" id="outMeta">已选 0 项</div>
           <div class="fill-row" id="fillRow" style="display:none">
-            <button class="btn" id="fillMissingBtnOut" type="button">🧩 智能补齐未选类别</button>
             <span class="fill-note" id="fillNote"></span>
           </div>
 
@@ -338,7 +336,7 @@
             </div>
             <p class="conflict-ok-line" id="conflictOkLine">先选几项，这里会实时检查场景、光线、视角、服装、质感和 LoRA 之间有没有互相打架。</p>
             <ul class="conflict-list" id="conflictList" style="display:none"></ul>
-            <p class="conflict-note">检查范围：新增类别同样受检 — 时代地域与背景/服装的世界观是否一致、节日活动的季节与天气是否对得上、非人特征与帽子/鞋袜/主体自带特征是否冲突、镜头器材与构图/氛围是否打架（鱼眼✕严肃、深景深✕浅景深等）；以及原有范围：光线时段与场景是否对得上（正午✕月光、水下光纹✕陆地场景等）、天气与季节是否和场景/光线对得上（飘雪✕夏日海滩、下雨✕室内、星夜✕白天光线）、氛围情绪是否和风格基调打架、道具是否合场景、视角是否自洽（自拍✕第一人称✕双手捧书等）、发型/服装/鞋袜/配饰是否互相矛盾（发圈✕披散长发、腰带✕浴衣腰封、运动鞋✕浴衣、瞳色重复、袜/鞋重复）、取景是否裁掉已选内容（特写✕鞋袜）、质感是否堆叠过量，以及下方 LoRA 组合与提示词、LoRA 彼此之间是否冲突。<b>硬冲突</b>是逻辑上不可能同时成立的，建议先修；<b>提醒</b>多半能出图，但容易糊脸、洗色或跳戏。</p>
+            <p class="conflict-note"><b>硬冲突</b>是逻辑上不可能同时成立的，先修再出图；<b>提醒</b>多半能出图，但容易糊脸、洗色或跳戏。</p>
           </div>
 
           <div class="out-grid">
@@ -367,37 +365,33 @@
           <div class="lora-section" id="loraSection" aria-label="LoRA 配套推荐">
             <div class="lora-head">
               <h3>LoRA 配套推荐</h3>
-              <span class="lora-sub">主组合只用 <b>155 个已核实的真实 Krea2 LoRA</b>（9 个本地实下载校验＋146 个经 Civitai 官方 API 核对模型 ID / 版本 ID / 真实文件名，其中 98 个是从全量 12,260 个 Krea2 LoRA 里按下载量与相关性筛出、并逐条剔除成人/真人条目后的扩容批；卡片上有真实文件名＋Civitai 下载链接，照着就能找到）· 库里其余条目是<b>效果概念名，不是可下载的模型</b> — 按显示名在 Civitai 搜不到是正常的，它们已单独放到下方「效果词」区，绝不进 LoRA 复制 / 导出 · 每个 LoRA 都是<b>可选的</b>：点卡片（或卡上的「✓ 已加入 · 点击取消」）就能取消，取消的不计入复制 / 导出，再点一次恢复 · 同类其他已验证 LoRA 列在下方可替换</span>
+              <span class="lora-sub">主组合只用 <b>155 个已核实的真实 LoRA</b>（卡片带真实文件名＋Civitai 下载链接）· 点卡片可取消 / 恢复，取消的不进复制和导出 · 搜不到的「效果概念名」在下方「效果词」区，不用找文件</span>
               <span class="spacer"></span>
               <span class="lora-count" id="loraCount"></span>
             </div>
-            <div class="lora-empty" id="loraEmpty">还没有提示词，先在上面选几项（至少选媒介或主体），这里会自动按匹配度排出最适合挂的<b>已验证真实 LoRA</b>（带真实文件名和 Civitai 下载链接）、权重和触发词（Trigger Word，触发词）；对不上的效果会以「效果词」形式单独给出，不会再让你拿着概念名去 Civitai 找不存在的模型。</div>
+            <div class="lora-empty" id="loraEmpty">还没有提示词，先在上面选几项（至少选媒介或主体），这里会自动排出最适合挂的已验证 LoRA、权重和触发词。</div>
             <div id="loraBody" style="display:none">
-              <p class="lora-stack-note"><b>为什么以前复制出去的名字找不到？</b>库里多数条目（厚涂绘画风、图书馆书架场景、月光清冷、哥特吸血鬼系…）是<b>效果概念名，Civitai 上根本没有这个模型</b>，按名字当然搜不到。现在主组合<b>只从 155 个已核实的真实 LoRA 里选</b>（9 个本地实下载校验＋146 个经 Civitai 官方 API 核对，含从全量 12,260 个 Krea2 LoRA 筛出的 98 条扩容批；八类都有真实文件，服装质感类现有新中式唐装、牙套配饰 2 个已核实的），每类取匹配度最高的 1 个；卡片上的<b>文件名就是要挂的 .safetensors 文件</b>，点卡上的「Civitai 下载」可直接下到对应版本，复制 / 导出也会带上文件名和下载链接。概念名统一放在下方<b>「效果词 · 写进提示词」</b>区：想要那个效果，把英文效果词写进提示词即可，不用找文件。<b>不需要的 LoRA 直接点卡片取消</b>（变灰划线），取消的不进复制 / 导出，也不参与冲突和总权重计算；再点一次恢复。带触发词的卡点「填入触发词」会自动写到上方触发词框并拼进提示词最前面。</p>
               <div class="lora-grid" id="loraGrid"></div>
               <div class="lora-picked-bar" id="loraPickedBar"></div>
               <div class="lora-more">
-                <button class="btn primary" id="copyLoraNamesBtn" type="button">复制已选 LoRA（文件名＋下载链接）</button>
                 <button class="btn" id="exportLoraBtn" type="button">导出已选清单 (.txt)</button>
-                <button class="btn ghost" id="copyLoraBtn" type="button">复制完整配置</button>
-                <span class="lora-count" id="loraHint">复制 / 导出只包含已加入的已验证 LoRA，每条带真实文件名＋Civitai 下载链接；效果词不在其中</span>
+                <button class="btn primary" id="copyLoraBtn" type="button">复制已选 LoRA（完整配置）</button>
+                <span class="lora-count" id="loraHint">只含已加入的已验证 LoRA</span>
               </div>
               <div class="lora-alt-wrap" id="loraAltWrap">
-                <div class="lora-alt-title">可替换备选 <span>— 同一类里其他也匹配的<b>已验证真实</b> LoRA，按匹配度排在后面，点「换上」替换主组合里同类的那一个</span></div>
+                <div class="lora-alt-title">可替换备选 <span>— 同类其他匹配的已验证 LoRA，点「换上」替换主组合</span></div>
                 <div id="loraAltList"></div>
               </div>
               <div class="lora-fx-wrap" id="loraFxWrap" style="display:none">
-                <div class="lora-alt-title">效果词 · 写进提示词 <span>— 下面这些是和你所选内容匹配的<b>效果概念，不是可下载的 LoRA</b>：Civitai 上没有同名模型，按名字搜不到是正常的，不用去找文件。想要这个效果，点「复制效果词」把英文词写进提示词即可；它们不会出现在上面的 LoRA 复制 / 导出里。</span></div>
+                <div class="lora-alt-title">效果词 · 写进提示词 <span>— 效果概念，不是可下载的 LoRA；点「复制效果词」把英文词写进提示词即可</span></div>
                 <div class="fx-list" id="loraFxList"></div>
               </div>
             </div>
           </div>
-
-          <p class="tip"><b>用法提醒：</b>媒介只选一个、风格只选一个，两个打架画风会乱；光线可以叠两种（如逆光＋体积光），第三种起「匹配检查」会提醒；服装要精确到底：整套服装选一套、鞋袜选一双袜＋一双鞋、配饰逐件选并写清佩戴位置（左腕 / 右手 / 颈间），只写衣服类别名模型必然乱配；多人主体容易串色，发色和服装差异越大越稳，实在要区分左右站位时，把触发词框留空、直接改英文提示词文本再复制。出图前先看一眼上方「匹配检查」：硬冲突清零再复制，翻车率会低很多。</p>
         </aside>
       </div>
 
-      <footer class="note">词条库按 Krea 官方提示词指南与社区创作经验整理 · 英文短语均为可直接喂给 Krea2 的自然语言描述 · 当前页面版本 v17 · 提示词词条共 852 条（23 类）</footer>
+      <footer class="note">词条库按 Krea 官方提示词指南与社区创作经验整理 · 英文短语均为可直接喂给 Krea2 的自然语言描述 · 当前页面版本 v18 · 提示词词条共 811 条（22 类）</footer>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
 
@@ -447,7 +441,7 @@
           ["etching","铜版蚀刻画","a copperplate etching with fine engraved cross-hatching"]
         ]},
       { id:"style", title:"风格基调", en:"Style & Mood", mode:"single",
-        desc:"做成什么味 — 只选一个主风格，和媒介叠加，别贪多。",
+        desc:"做成什么味、什么情绪 — 只选一个主风格，和媒介叠加，别贪多。",
         options:[
           ["niji","Niji 风（唯美梦幻）","with a dreamy Niji-style aesthetic, soft and luminous"],
           ["retro-90s","90 年代复古动画","with a nostalgic 1990s anime look"],
@@ -478,62 +472,72 @@
           ["idol-pop","偶像流行","with a bright idol-pop aesthetic, glossy and energetic"],
           ["zen","禅意空灵","with a serene Zen aesthetic, quiet and spacious"],
           ["baroque-dark","暗黑巴洛克","with a dark baroque aesthetic of ornate gold and deep shadow"],
-          ["cottagecore","田园森系","with a cottagecore aesthetic of gardens, linen and handmade warmth"]
+          ["cottagecore","田园森系","with a cottagecore aesthetic of gardens, linen and handmade warmth"],
+          ["mood-serene","宁静安详","with a serene, quietly content mood"],
+          ["mood-melancholy","淡淡忧伤","with a wistful, bittersweet melancholy"],
+          ["mood-joyful","欢快明朗","with a bright, joyful mood"],
+          ["mood-romantic","浪漫旖旎","with a tender, romantic mood"],
+          ["mood-mysterious","神秘悬疑","with a mysterious mood of unspoken secrets"],
+          ["mood-nostalgic","怀旧思绪","with a nostalgic mood, like remembering a distant summer"],
+          ["mood-lonely","孤寂清冷","with a quiet, lonely mood, beautiful and a little cold"],
+          ["mood-festive","节庆热闹","with a festive, bustling mood full of celebration"],
+          ["mood-dreamlike","梦境朦胧","with a dreamlike mood where reality feels slightly unreal"],
+          ["mood-tense","紧张压迫","with a tense, oppressive mood on the edge of danger"]
         ]},
       { id:"era", title:"时代与地域", en:"Era & Region", mode:"single",
-        desc:"这张图属于哪个时代、哪片土地 — 建筑、服饰小物和色调的时代特征一起写死，只选一个。和风格基调区分：风格管味道，时代地域管世界观；选了和风却配赛博背景，匹配检查会拦。",
+        desc:"这张图属于哪个时代、哪片土地 — 只定世界观（建筑与器物特征），服装、背景、配色在各自类别里选，只选一个。",
         options:[
-          ["era-wa-classical","和风古典（神社·庭院）","set in classical Japan, with vermilion-lacquered shrine woodwork, moss-covered stone lanterns and tatami rooms in muted indigo and pine green"],
-          ["era-taisho","大正浪漫（和洋折衷）","set in Taisho-era Japan, mixing kimono patterns with Western stained-glass windows, brass lamps and brick facades in sepia and burgundy"],
-          ["era-showa","昭和复古（战后日常）","set in Showa-era Japan, with enamel signboards, wooden shopfronts, glass milk bottles and warm tungsten light in faded cream and rust red"],
-          ["era-heian","平安贵族（十二单·帘帐）","set in Heian-period Japan, with layered silk court robes, bamboo blinds, lacquered writing boxes and pale gold folding screens"],
-          ["era-edo","江户町人（木格町屋）","set in Edo-period Japan, with dark wooden machiya lattice fronts, noren curtains, paper umbrellas and indigo-dyed workwear"],
-          ["era-meiji","明治洋馆（红砖·煤气灯）","set in Meiji-era Japan, with red-brick Western mansions, gas lamps, rickshaws and high-collar dresses beside kimono in deep green and wine"],
-          ["era-chinese-classical","中华古典（庭院·水榭）","set in classical China, with whitewashed courtyard walls, gray tile roofs, carved wooden lattice windows and lotus ponds in ink gray and celadon"],
-          ["era-new-chinese","新中式当代（留白·原木）","set in contemporary New-Chinese style, with pale oak furniture, ink-wash wall panels, a single plum branch in a ceramic vase and warm neutral tones"],
-          ["era-tang","唐风盛世（华丽·金饰）","set in Tang-dynasty China, with high-waisted ruqun skirts, gold hairpins, painted palace pillars and saturated peony red and lapis blue"],
-          ["era-song","宋式雅致（清淡·瓷器）","set in Song-dynasty China, with plain silk robes in moon white and tea green, celadon porcelain, hanging scrolls and restrained empty space"],
-          ["era-ming","明制华贵（马面·织金）","set in Ming-dynasty China, with stand-collar robes, gold-woven mamian skirts, dark rosewood furniture and vermilion palace walls"],
-          ["era-republican","民国风情（旗袍·老上海）","set in Republican-era Shanghai, with fitted qipao dresses, art-deco hotel lobbies, jazz posters and green-shaded banker's lamps"],
-          ["era-european-court","欧洲宫廷（水晶·大理石）","set in a European royal court, with marble columns, crystal chandeliers, gold-framed mirrors and gowns in ivory and royal blue"],
-          ["era-baroque","巴洛克（繁复·金饰）","set in the Baroque era, with swirling gold ornament, deep crimson velvet drapes, dramatic candlelight and ornate carved ceilings"],
-          ["era-victorian","维多利亚（蕾丝·煤气灯）","set in Victorian England, with lace-trimmed high collars, dark mahogany furniture, gas lamps and fog-gray streets in burgundy and bottle green"],
-          ["era-regency","摄政时代（帝国腰线）","set in Regency England, with empire-waist muslin dresses, pale drawing rooms, silver candelabra and soft powder-blue and cream tones"],
-          ["era-medieval","中世纪（城堡·挂毯）","set in medieval Europe, with stone castle walls, woven tapestries, iron torch sconces and wool cloaks in russet and forest green"],
-          ["era-renaissance","文艺复兴（壁画·拱廊）","set in Renaissance Italy, with frescoed arches, marble statues, velvet doublets and warm ochre and ultramarine pigments"],
-          ["era-french-rococo","法式洛可可（粉彩·曲线）","set in French Rococo style, with pastel pink and mint salons, curved gold moldings, porcelain figurines and silk ribbon bows everywhere"],
-          ["era-western","美国西部（木屋·皮革）","set in the American Old West, with dusty wooden saloons, worn brown leather, brass spurs and a low orange sun over desert mesas"],
+          ["era-wa-classical","和风古典（神社·庭院）","set in classical Japan, with vermilion-lacquered shrine woodwork, moss-covered stone lanterns and tatami rooms"],
+          ["era-taisho","大正浪漫（和洋折衷）","set in Taisho-era Japan, with Western stained-glass windows, brass lamps and brick facades"],
+          ["era-showa","昭和复古（战后日常）","set in Showa-era Japan, with enamel signboards, wooden shopfronts and glass milk bottles"],
+          ["era-heian","平安贵族（十二单·帘帐）","set in Heian-period Japan, with bamboo blinds, lacquered writing boxes and pale gold folding screens"],
+          ["era-edo","江户町人（木格町屋）","set in Edo-period Japan, with dark wooden machiya lattice fronts, noren curtains and paper umbrellas"],
+          ["era-meiji","明治洋馆（红砖·煤气灯）","set in Meiji-era Japan, with red-brick Western mansions, gas lamps and rickshaws"],
+          ["era-chinese-classical","中华古典（庭院·水榭）","set in classical China, with whitewashed courtyard walls, gray tile roofs, carved wooden lattice windows and lotus ponds"],
+          ["era-new-chinese","新中式当代（留白·原木）","set in contemporary New-Chinese style, with pale oak furniture, ink-wash wall panels and a single plum branch in a ceramic vase"],
+          ["era-tang","唐风盛世（华丽·金饰）","set in Tang-dynasty China, with painted palace pillars, peony-patterned screens and gold ornaments"],
+          ["era-song","宋式雅致（清淡·瓷器）","set in Song-dynasty China, with celadon porcelain, hanging scrolls and restrained empty space"],
+          ["era-ming","明制华贵（马面·织金）","set in Ming-dynasty China, with dark rosewood furniture and vermilion palace walls"],
+          ["era-republican","民国风情（旗袍·老上海）","set in Republican-era Shanghai, with art-deco hotel lobbies, jazz posters and green-shaded banker's lamps"],
+          ["era-european-court","欧洲宫廷（水晶·大理石）","set in a European royal court, with marble columns, crystal chandeliers and gold-framed mirrors"],
+          ["era-baroque","巴洛克（繁复·金饰）","set in the Baroque era, with swirling gold ornament, deep crimson velvet drapes and ornate carved ceilings"],
+          ["era-victorian","维多利亚（蕾丝·煤气灯）","set in Victorian England, with dark mahogany furniture, gas lamps and fog-gray streets"],
+          ["era-regency","摄政时代（帝国腰线）","set in Regency England, with pale drawing rooms and silver candelabra"],
+          ["era-medieval","中世纪（城堡·挂毯）","set in medieval Europe, with stone castle walls, woven tapestries and iron torch sconces"],
+          ["era-renaissance","文艺复兴（壁画·拱廊）","set in Renaissance Italy, with frescoed arches and marble statues"],
+          ["era-french-rococo","法式洛可可（粉彩·曲线）","set in French Rococo style, with pastel salons, curved gold moldings and porcelain figurines"],
+          ["era-western","美国西部（木屋·皮革）","set in the American Old West, with dusty wooden saloons and desert mesas"],
           ["era-steampunk-city","蒸汽朋克都市（黄铜·齿轮）","set in a steampunk city, with exposed brass gears, riveted copper pipes, steam vents and airships over soot-brick rooftops"],
-          ["era-cyber-city","赛博都市（霓虹·全息）","set in a cyberpunk metropolis, with holographic billboards, chrome-and-glass towers, neon kanji signs and rain-slick streets in cyan and magenta"],
-          ["era-future-space","未来太空（星舰·失重）","set in a future space age, with white modular starship cabins, round viewport windows, floating holographic panels and silver-blue light"],
-          ["era-wasteland","废土末世（锈铁·残垣）","set in a post-apocalyptic wasteland, with rusted car wrecks, cracked concrete, patched canvas clothing and a dust-yellow sky"],
-          ["era-dieselpunk","柴油朋克（铆钉·装甲）","set in a dieselpunk world, with riveted steel armor plates, round goggles, olive-drab machinery and smoky amber factory light"],
-          ["era-solarpunk","太阳朋克绿都（垂直花园）","set in a solarpunk city, with terraced vertical gardens, solar-glass domes, white ceramic buildings and bright leaf-green and sky-blue tones"],
-          ["era-ancient-egypt","古埃及（金· lapis）","set in ancient Egypt, with sandstone columns carved with hieroglyphs, gold collars, lapis-blue eyeliner and white linen in desert sunlight"],
-          ["era-ancient-greece","古希腊（白柱·橄榄）","set in ancient Greece, with white marble temples, draped linen chitons fastened by bronze pins, olive branches and Aegean-blue sea light"],
-          ["era-norse","北欧维京（木雕·毛皮）","set in a Norse Viking age world, with carved wooden longhouses, fur-trimmed wool cloaks, iron brooches and cold gray-blue fjord light"],
-          ["era-arabian","阿拉伯夜话（拱门·铜灯）","set in an Arabian Nights world, with horseshoe arches, pierced brass lanterns, turquoise tiles and silk cushions in saffron and deep teal"],
-          ["era-indian","印度华彩（纱丽·金线）","set in classical India, with gold-threaded silk saris, henna-patterned hands, marigold garlands and palace walls in magenta and turmeric yellow"],
-          ["era-korean-classical","朝鲜古典（韩服·青瓷）","set in Joseon-era Korea, with white-and-pastel hanbok skirts, curved tile roofs, celadon vases and quiet ink-gray mountain backdrops"],
-          ["era-dunhuang","敦煌石窟（壁画·飞天）","set in a Dunhuang grotto world, with mineral-pigment murals in ochre and malachite, flowing ribbon scarves and candle-lit cave niches"],
-          ["era-byzantine","拜占庭（金底·马赛克）","set in Byzantine style, with gold-leaf mosaic walls, jewel-toned glass tesserae, domed ceilings and deep purple silk robes"],
-          ["era-ottoman","奥斯曼（瓷砖·拱顶）","set in an Ottoman palace, with Iznik blue floral tiles, pointed domes, embroidered kaftans and brass trays of tea glasses"],
-          ["era-persian","波斯古典（花园·细密画）","set in classical Persia, with miniature-painting gardens, turquoise domes, rose bushes and robes patterned with tiny gold flowers"],
-          ["era-celtic","凯尔特（结纹·苔原）","set in a Celtic world, with knotted bronze torcs, mossy standing stones, plaid wool cloaks and misty emerald hills"],
-          ["era-1980s","80 年代复古（撞色·录像）","set in the 1980s, with bold primary-color windbreakers, chrome diners, cassette tapes and slightly faded warm photo tones"],
-          ["era-1990s","90 年代日常（格纹·随身听）","set in the 1990s, with plaid flannel shirts, chunky sneakers, wired earphones and sun-faded film colors in denim blue and cream"],
-          ["era-y2k","千禧 Y2K（银色·透明塑料）","set in Y2K style around the year 2000, with silver metallic fabrics, translucent colored plastic, tiny tinted sunglasses and bubblegum pink accents"],
-          ["era-atomic-50s","50 年代原子时代（粉彩·铬）","set in 1950s Americana, with pastel diners, chrome-trimmed cars, polka-dot dresses and turquoise-and-cream color blocking"],
-          ["era-fairy-kingdom","童话王国（糖果·花园）","set in a storybook fairy kingdom, with candy-striped market stalls, rose-covered cottages, gold-trimmed carriages and soft pastel light"],
-          ["era-magic-academy","魔法学院世界（尖塔·长袍）","set in a magic academy world, with pointed stone towers, floating candles, house-color scarves and old wooden desks carved with runes"],
-          ["era-xianxia","仙侠修真（云海·白衣）","set in a xianxia cultivation world, with white flowing robes, jade pendants, cloud seas around mountain peaks and pale gold sword light"],
-          ["era-wuxia","江湖武侠（竹林·客栈）","set in a wuxia jianghu world, with bamboo forests, wooden inns, cloth banners, swordsmen's wide-sleeved robes in ink blue and gray"],
-          ["era-future-tokyo","近未来东京（全息·电车）","set in near-future Tokyo, with holographic station signs, transparent umbrellas, white-and-glass trains and clean blue-white city light"],
-          ["era-undersea-city","海底都市（穹顶·珊瑚）","set in an undersea city, with glass dome tunnels, coral-shaped lamps, pearl-white suits and deep blue water light filtering from above"],
-          ["era-prehistoric","史前部落（兽皮·岩画）","set in a prehistoric tribal world, with stitched hide clothing, bone ornaments, cave-wall paintings and firelight in ochre and charcoal tones"]
+          ["era-cyber-city","赛博都市（霓虹·全息）","set in a cyberpunk metropolis, with holographic billboards, chrome-and-glass towers and neon signs"],
+          ["era-future-space","未来太空（星舰·失重）","set in a future space age, with white modular starship cabins, round viewport windows and floating holographic panels"],
+          ["era-wasteland","废土末世（锈铁·残垣）","set in a post-apocalyptic wasteland, with rusted car wrecks and cracked concrete"],
+          ["era-dieselpunk","柴油朋克（铆钉·装甲）","set in a dieselpunk world, with riveted steel machinery and smoky factory halls"],
+          ["era-solarpunk","太阳朋克绿都（垂直花园）","set in a solarpunk city, with terraced vertical gardens, solar-glass domes and white ceramic buildings"],
+          ["era-ancient-egypt","古埃及（金· lapis）","set in ancient Egypt, with sandstone columns carved with hieroglyphs"],
+          ["era-ancient-greece","古希腊（白柱·橄榄）","set in ancient Greece, with white marble temples and olive branches"],
+          ["era-norse","北欧维京（木雕·毛皮）","set in a Norse Viking age world, with carved wooden longhouses and cold fjords"],
+          ["era-arabian","阿拉伯夜话（拱门·铜灯）","set in an Arabian Nights world, with horseshoe arches, pierced brass lanterns and turquoise tiles"],
+          ["era-indian","印度华彩（纱丽·金线）","set in classical India, with marigold garlands, carved palace arches and brass lamps"],
+          ["era-korean-classical","朝鲜古典（韩服·青瓷）","set in Joseon-era Korea, with curved tile roofs, celadon vases and ink-gray mountain backdrops"],
+          ["era-dunhuang","敦煌石窟（壁画·飞天）","set in a Dunhuang grotto world, with mineral-pigment murals in candle-lit cave niches"],
+          ["era-byzantine","拜占庭（金底·马赛克）","set in Byzantine style, with gold-leaf mosaic walls and domed ceilings"],
+          ["era-ottoman","奥斯曼（瓷砖·拱顶）","set in an Ottoman palace, with Iznik blue floral tiles and pointed domes"],
+          ["era-persian","波斯古典（花园·细密画）","set in classical Persia, with miniature-painting gardens, turquoise domes and rose bushes"],
+          ["era-celtic","凯尔特（结纹·苔原）","set in a Celtic world, with mossy standing stones and misty emerald hills"],
+          ["era-1980s","80 年代复古（撞色·录像）","set in the 1980s, with chrome diners and cassette tapes"],
+          ["era-1990s","90 年代日常（格纹·随身听）","set in the 1990s, with cassette players and phone booths on quiet streets"],
+          ["era-y2k","千禧 Y2K（银色·透明塑料）","set in Y2K style around the year 2000, with translucent colored plastic and silver metallic surfaces"],
+          ["era-atomic-50s","50 年代原子时代（粉彩·铬）","set in 1950s Americana, with pastel diners and chrome-trimmed cars"],
+          ["era-fairy-kingdom","童话王国（糖果·花园）","set in a storybook fairy kingdom, with candy-striped market stalls and rose-covered cottages"],
+          ["era-magic-academy","魔法学院世界（尖塔·长袍）","set in a magic academy world, with pointed stone towers, floating candles and old wooden desks carved with runes"],
+          ["era-xianxia","仙侠修真（云海·白衣）","set in a xianxia cultivation world, with cloud seas around mountain peaks and jade ornaments"],
+          ["era-wuxia","江湖武侠（竹林·客栈）","set in a wuxia jianghu world, with bamboo forests, wooden inns and cloth banners"],
+          ["era-future-tokyo","近未来东京（全息·电车）","set in near-future Tokyo, with holographic station signs and white-and-glass trains"],
+          ["era-undersea-city","海底都市（穹顶·珊瑚）","set in an undersea city, with glass dome tunnels and coral-shaped lamps"],
+          ["era-prehistoric","史前部落（兽皮·岩画）","set in a prehistoric tribal world, with cave-wall paintings and bone ornaments"]
         ]},
       { id:"subject", title:"主体角色", en:"Subject", mode:"single",
-        desc:"画谁 — 先定角色身份，细节（发型、服装、动作）在下面几类里补。",
+        desc:"画谁 — 先定角色本身，职业在下一类、非人特征在幻想类、发型服装动作在后面几类补。",
         options:[
           ["girl","少女（泛用）","a young anime girl"],
           ["woman","成熟女性","an elegant young anime woman"],
@@ -543,9 +547,6 @@
           ["foxgirl","狐耳少女","a fox-girl with fluffy fox ears and a large fluffy tail"],
           ["bunnygirl","兔耳少女","a bunny-girl with long upright rabbit ears"],
           ["wolfgirl","狼耳少女","a wolf-girl with wolf ears and a bushy tail"],
-          ["maid","女仆","an anime maid girl"],
-          ["shrine-maiden","巫女","a shrine maiden (miko)"],
-          ["magical-girl","魔法少女","a magical girl holding a star-tipped wand"],
           ["witch","魔女","a young witch with a tall pointed hat"],
           ["elf","精灵少女","an elf girl with long pointed ears"],
           ["vampire","吸血鬼少女","a vampire girl with small fangs"],
@@ -553,25 +554,13 @@
           ["demon","恶魔少女","a demon girl with small horns and bat-like wings"],
           ["android","机娘（机器人少女）","an android girl with subtle mechanical joints"],
           ["cyborg","赛博改造少女","a cyborg girl with sleek mechanical limbs"],
-          ["knight","女骑士","a female knight"],
-          ["samurai","武士少女","a female samurai carrying a katana"],
-          ["ninja","忍者少女（女忍）","a kunoichi ninja girl"],
-          ["pirate","海盗船长","a pirate captain girl with a tricorn hat"],
-          ["idol","偶像歌手","an idol singer holding a microphone"],
-          ["diva","歌姬","a diva singer"],
           ["student","女学生","a high-school student girl"],
           ["office-woman","职业女性","a young office woman"],
-          ["nun","修女","a gentle nun girl"],
           ["bride","新娘","a bride"],
           ["princess","公主","a princess"],
           ["mermaid","人鱼","a mermaid with a shimmering scaled tail"],
           ["fairy","花仙子","a tiny fairy with translucent wings"],
           ["dragon-girl","龙娘","a dragon girl with horns, small wings and a scaled tail"],
-          ["artist","画家少女","an artist girl with a paint-stained apron"],
-          ["detective","侦探少女","a detective girl with a magnifying glass"],
-          ["librarian","图书管理员","a librarian girl with a stack of books"],
-          ["astronaut","宇航员少女","an astronaut girl in a white spacesuit"],
-          ["chef-girl","厨师少女","a chef girl"],
           ["twins","双子姐妹（双人）","twin sisters standing side by side"],
           ["duo","少女二人组（双人）","two anime girls standing together"],
           ["trio","三人小队（三人）","a trio of anime girls on an adventure"],
@@ -579,19 +568,15 @@
           ["kitsune","九尾狐仙","a kitsune fox-spirit girl with nine flowing white tails"],
           ["oni","鬼族少女","an oni girl with a single curved horn and tiger-stripe accents"],
           ["valkyrie","女武神","a valkyrie warrior with a winged circlet and a tall spear"],
-          ["alchemist","炼金术士少女","an alchemist girl carrying glass flasks of glowing liquid"],
           ["puppeteer","人偶师少女","a puppeteer girl holding a jointed doll on fine strings"],
           ["ghost","幽灵少女","a translucent ghost girl with a faint ethereal glow"],
           ["snow-woman","雪女","a yuki-onna snow woman with frost patterns on her sleeves"],
-          ["gardener","园艺少女","a gardener girl with a watering can and a woven basket of flowers"],
-          ["photographer","摄影师少女","a photographer girl holding a vintage film camera"],
-          ["baker","面包师少女","a baker girl with a flour-dusted apron holding a tray of croissants"],
           ["violinist","小提琴手少女","a violinist girl holding a violin under her chin"],
           ["skater","滑板少女","a skateboarder girl with a board tucked under one arm"],
           ["gamer","电竞少女","a gamer girl wearing a cat-ear headset"]
         ]},
       { id:"occupation", title:"职业与身份", en:"Role & Occupation", mode:"single",
-        desc:"她是谁、做什么的 — 只给身份标志元素（标志服装部件＋标志道具＋发型倾向），具体服装款式仍在服装类里选。只选一个，和主体联动：主体定人，身份定行当。",
+        desc:"她做什么的 — 只给身份标志（标志道具＋发型倾向），服装款式在服装类里选，只选一个。主体先定人，身份再定行当。",
         options:[
           ["occ-miko","巫女（绯袴·神乐铃）","in the role of a shrine maiden, marked by a vermilion sash cord over a white top, a brass kagura bell held in the right hand and a low ponytail tied with a white washi-paper ribbon"],
           ["occ-maid","女仆（围裙·头饰）","in the role of a maid, marked by a white frilled apron over a dark dress, a lace headdress on the hair and a feather duster held lightly in one hand"],
@@ -643,7 +628,7 @@
           ["occ-shaman","萨满（羽饰·手鼓）","in the role of a shaman, marked by a feathered headdress, a round frame drum held in one hand and bone-and-bead necklaces layered at the chest"]
         ]},
       { id:"fantasy", title:"幻想 / 非人特征", en:"Fantasy Traits", mode:"multi",
-        desc:"非人特征逐项写清形状、材质和位置（角长在哪、翼是什么膜、尾巴什么形）— 可多选 1–3 项，堆太多会互相抢。主体已自带的特征（猫耳少女的猫耳）不用在这里重复选，匹配检查会提醒。",
+        desc:"非人特征逐项写清形状、材质和位置 — 可多选 1–3 项。主体自带的特征（如猫耳少女的猫耳）会自动去重，不用重复选。",
         options:[
           ["fantasy-cat-ears","猫耳（粉内耳·会动）","with triangular cat ears on top of the head, pink inner ears and fine white fur edging, twitching slightly"],
           ["fantasy-fox-ears","狐耳（大而蓬松）","with large upright fox ears, orange fur fading to white tips and thick fluffy fur at the base"],
@@ -775,7 +760,7 @@
           ["sleepy-smile","困倦微笑","a sleepy smile with drooping eyelids"]
         ]},
       { id:"outfit", title:"服装", en:"Outfit", mode:"single",
-        desc:"精确写法：每套都写清层次（外套→内搭→下装）、材质、颜色、版型和细节（领口 / 袖型 / 纽扣 / 下摆长度），不要只写衣服类别名 — 只写类别，Krea2 必然自己乱配。鞋袜和配饰在紧接着的「鞋袜」「配饰」两类里单独补齐。",
+        desc:"每套写清层次、材质、颜色和细节，不要只写类别名。鞋袜、配饰在下面两类里补。",
         options:[
           ["school-uniform","学院制服（西装外套＋百褶裙）","a navy-blue school blazer with gold buttons worn over a crisp white button-up blouse and a red ribbon tie, paired with a knee-length navy-and-gray plaid pleated skirt"],
           ["sailor","水手服（海军领＋红领巾）","a white sailor school uniform with a navy sailor collar edged in twin white stripes, a knotted red scarf at the chest, long sleeves with buttoned cuffs, and a navy pleated skirt ending just above the knees"],
@@ -820,7 +805,7 @@
           ["tuxedo","女性燕尾服（缎面驳领＋领结）","an elegant black tailcoat tuxedo with satin lapels, a crisp white dress shirt, and a black bow tie"]
         ]},
       { id:"footwear", title:"鞋袜", en:"Footwear & Socks", mode:"multi",
-        desc:"袜子选 1 双、鞋选 1 双，分开写清 — 袜长（短袜 / 及膝 / 过膝）、袜材质和鞋的款式、材质、鞋跟、系带都要落字，只写「鞋子」等于没写。",
+        desc:"袜子选 1 双、鞋选 1 双，写清袜长、材质、鞋型和系带。",
         options:[
           ["white-ankle-socks","白色蕾丝边短袜","white ankle socks with a delicate lace trim"],
           ["white-knee-socks","白色及膝袜","plain white knee-high socks with a ribbed top band"],
@@ -851,7 +836,7 @@
           ["clear-heels","透明果冻凉鞋","clear jelly sandals with a slight heel"]
         ]},
       { id:"accessories", title:"配饰", en:"Accessories", mode:"multi",
-        desc:"配饰是以前最容易漏的一层 — 逐件选，每件都写清材质、颜色、大小和戴在哪儿（左腕 / 右手无名指 / 颈间 / 发侧）。建议选 2–4 件，堆太多会抢主体。",
+        desc:"逐件选，每件写清材质、颜色和戴在哪儿（左腕 / 颈间 / 发侧）。建议 2–4 件。",
         options:[
           ["red-bow","红色缎面蝴蝶结（发侧）","a large red satin ribbon bow clipped at the side of the head"],
           ["pearl-hairpin","珍珠发夹（耳上方）","a gold hairpin set with three small pearls, tucked into the hair above one ear"],
@@ -895,7 +880,7 @@
           ["lantern-acc","纸灯笼（手提）","a round paper lantern held by its handle, glowing softly"]
         ]},
       { id:"props", title:"道具与伴随物", en:"Props & Companions", mode:"multi",
-        desc:"场景里陪着主体的小东西 — 每件都写清材质、位置和状态（摆在哪 / 谁陪着），只写类别名模型会乱摆。可多选 1–3 件，堆太多会抢主体。",
+        desc:"陪着主体的小东西 — 写清材质、位置和状态。可多选 1–3 件。",
         options:[
           ["prop-book-stack","一摞旧书（身旁）","a small stack of old hardcover books with worn spines beside her"],
           ["prop-teapot","茶壶茶杯组（桌上）","a porcelain teapot with matching cups on a small wooden tray"],
@@ -992,7 +977,7 @@
           ["sword-draw","拔刀姿势","drawing a katana halfway from its scabbard, eyes sharp"]
         ]},
       { id:"festival", title:"节日与活动", en:"Festival & Event", mode:"single",
-        desc:"正在过什么节、办什么活动 — 每条是成套的场景＋装饰＋活动组合，只选一个。季节必须和天气对得上：圣诞配不了盛夏，烟花大会配不了飘雪，选错会被匹配检查拦。",
+        desc:"正在过什么节、办什么活动 — 成套的装饰＋活动组合，只选一个。季节要和天气对得上。",
         options:[
           ["fest-summer-matsuri","夏日祭（屋台·灯笼）","during a summer festival, with rows of food stalls under red-and-white striped awnings, paper lanterns strung overhead and a happi-coated crowd blurred behind"],
           ["fest-fireworks","烟花大会（河岸·浴衣人群）","during a fireworks display, with huge chrysanthemum fireworks blooming overhead, crowds in yukata along the riverbank and colored light reflecting on the water"],
@@ -1034,13 +1019,13 @@
           ["fest-qixi","七夕乞巧（牛郎织女·瓜果）","during Qixi, with a table of melons and fruits set under the stars, needle-and-thread offerings on a red cloth and the Milky Way bright overhead"]
         ]},
       { id:"background", title:"背景场景", en:"Background & Setting", mode:"single",
-        desc:"背景独立成段写 — 地点＋时间＋细节，只写「好看的背景」是最常见的翻车点。",
+        desc:"背景独立成段写 — 地点＋细节，只写「好看的背景」是最常见的翻车点。",
         options:[
-          ["cafe","咖啡馆","a quiet café interior with wooden tables, warm pendant lights and a plant blurred in the foreground corner"],
-          ["library","大图书馆","a grand old library with towering bookshelves and wooden ladders"],
-          ["classroom","黄昏教室","an empty classroom at sunset with desks in neat rows and chalk dust in the air"],
+          ["cafe","咖啡馆","a café corner with a small round marble table, a bentwood chair, a cup of coffee on a saucer and a menu board chalked on the wall behind"],
+          ["library","大图书馆","a floor-to-ceiling bookshelf wall packed with clothbound books, a rolling wooden ladder and a green-shaded reading lamp in the foreground"],
+          ["classroom","黄昏教室","a classroom seen close, with rows of wooden desks, a chalkboard covered in faint erased writing and a vase of seasonal flowers on the teacher's desk"],
           ["bedroom","温馨卧室","a cozy bedroom with soft bedding, plush toys and a warm desk lamp"],
-          ["kitchen","阳光厨房","a sunlit home kitchen with hanging herbs and copper pans"],
+          ["kitchen","阳光厨房","a kitchen with open wooden shelves of labeled glass jars, hanging copper pans and a row of ceramic bowls above a butcher-block counter"],
           ["bookstore","旧书店","a cramped secondhand bookstore with stacks of old books"],
           ["shrine","神社庭院","a Shinto shrine courtyard with vermilion torii gates and stone lanterns"],
           ["temple","寺庙庭院","a serene temple garden with moss, maple trees and a still pond"],
@@ -1051,7 +1036,7 @@
           ["lavender","薰衣草田","endless lavender fields rolling toward distant hills"],
           ["beach","海边沙滩","a sandy beach with gentle waves and a distant lighthouse"],
           ["lighthouse","灯塔礁石","rocky cliffs beside a white lighthouse overlooking the sea"],
-          ["aquarium","水族馆","inside an aquarium, a giant tank with a whale shark and rays behind the glass"],
+          ["aquarium","水族馆","an aquarium hall with a huge curved tank wall, silhouettes of visitors below and blue caustic light rippling across the floor"],
           ["station","雨夜车站月台","a rain-wet train station platform at dusk with blurred platform lights and a distant train"],
           ["city-night","都市夜景街道","a neon-lit city street at night with wet pavement reflections"],
           ["alley","老城小巷","a narrow old alley with hanging laundry and potted plants"],
@@ -1064,7 +1049,7 @@
           ["desert","沙漠绿洲","a desert oasis with palm trees and a clear blue pond"],
           ["starry-hill","星空草原","a grassy hill under a brilliant starry sky and the Milky Way"],
           ["moon-lake","月夜湖畔","a calm lake at night reflecting a full moon"],
-          ["greenhouse","温室花房","a glass greenhouse filled with tropical plants and butterflies"],
+          ["greenhouse","温室花房","inside a glass greenhouse, with rows of potted tropical plants on iron tables, mist in the air and a gravel path between the beds"],
           ["amusement","黄昏游乐园","an amusement park with a Ferris wheel glowing at twilight"],
           ["concert","演唱会舞台","a concert stage with spotlights and a silhouetted cheering crowd"],
           ["spaceship","太空舱","inside a futuristic spaceship cabin with Earth visible through the window"],
@@ -1074,15 +1059,15 @@
           ["winter-street","冬日雪街","a snowy street with warm shop windows and falling snowflakes"],
           ["rice-terrace","清晨梯田","terraced rice fields at dawn with mist in the valley"],
           ["garden-party","花园茶会","an elegant garden tea party with roses and porcelain teaware"],
-          ["laboratory","炼金实验室","a whimsical alchemy laboratory with glowing flasks and old books"],
-                    ["observatory","天文台","an observatory with its dome open to a sky full of stars"],
+          ["laboratory","炼金实验室","a laboratory bench with glass flasks, a brass microscope, labeled reagent bottles in a wooden rack and a slate chalkboard of formulas behind"],
+                    ["observatory","天文台","an observatory interior with a large brass telescope angled through the open dome slit, star charts pinned to the wall and a red lamp glowing dimly"],
           ["onsen","露天温泉","an open-air hot spring with steam rising over milky water and bamboo fencing"],
-          ["train-interior","列车车厢","inside a moving train carriage with rows of seats and scenery blurring past the windows"],
+          ["train-interior","列车车厢","a train carriage interior with rows of blue fabric seats, luggage racks overhead, a folded newspaper on one seat and scenery blurring past the windows"],
           ["convenience","深夜便利店","a convenience store at night with bright fluorescent shelves seen through glass doors"],
           ["arcade","游戏厅","a retro arcade with glowing game cabinets and a colorful patterned carpet"],
           ["planetarium","天文馆","a planetarium dome projecting a star field overhead"],
-          ["flower-shop","花店","a small flower shop crowded with buckets of fresh blooms"],
-          ["bakery","面包房","a cozy bakery with wooden shelves of bread and a glass display case"],
+          ["flower-shop","花店","a flower shop corner with metal buckets of fresh roses and lilies, a wooden work table with ribbon spools and wrapped bouquets in kraft paper"],
+          ["bakery","面包房","a bakery interior with a glass counter of croissants and loaves, wooden shelves of bread behind, paper bags stacked by the register and warm hanging bulbs"],
           ["rooftop-garden","屋顶花园","a rooftop garden with planters, string lights and a city skyline beyond"],
           ["harbor","黄昏港口","a harbor at dusk with moored boats and cranes silhouetted against the sky"],
           ["vineyard","葡萄园","rows of grapevines on a sunny hillside with a stone farmhouse"],
@@ -1090,49 +1075,38 @@
           ["meadow-stream","溪边草甸","a green meadow with a clear stream winding through wildflowers"],
           ["snow-forest","雪林","a quiet snow-covered pine forest with soft falling snow"],
           ["desert-night","沙漠夜空","a desert at night with dunes under a dense star field"],
-          ["int-bookshelf-wall","整墙书架（室内陈设）","a floor-to-ceiling bookshelf wall packed with clothbound books, a rolling wooden ladder and a green-shaded reading lamp in the foreground"],
-          ["int-window-curtains","窗台窗帘（室内陈设）","a tall window dressed with sheer white curtains and heavy indigo drapes tied back with brass hooks, potted herbs lined on the sill"],
-          ["int-desk-clutter","书桌摆件（室内陈设）","a wooden desk crowded with an ink bottle, a brass desk lamp, stacked letters tied with string and a small potted succulent at the corner"],
-          ["int-bed-canopy","床品帷幔（室内陈设）","a bed dressed with layered white and dusty-rose linen, a sheer canopy curtain gathered at the posts and a knitted throw folded at the foot"],
-          ["int-sofa-living","客厅沙发（室内陈设）","a living room with a linen sofa in warm gray, plaid cushions, a low oak coffee table holding a teapot and a woven rug underfoot"],
-          ["int-kitchen-shelves","厨房开放架（室内陈设）","a kitchen with open wooden shelves of labeled glass jars, hanging copper pans and a row of ceramic bowls above a butcher-block counter"],
-          ["int-dining-table","餐桌吊灯（室内陈设）","a dining room with a long oak table set with linen napkins, two brass pendant lamps overhead and a bowl of lemons at the center"],
-          ["int-vanity","化妆台（室内陈设）","a vanity table with a round mirror ringed by small bulbs, glass perfume bottles, a silver hairbrush and a velvet stool in dusty pink"],
-          ["int-bathroom-tub","浴室浴缸（室内陈设）","a bright bathroom with a white clawfoot tub, folded cream towels on a wooden stool, a eucalyptus bunch hanging by the shower head and frosted window light"],
-          ["int-entryway","玄关（室内陈设）","a home entryway with a wooden shoe cabinet, a round woven mat, umbrellas in a ceramic stand and a small mirror with a brass frame"],
-          ["int-staircase","旋转楼梯（室内陈设）","a spiral staircase with dark wooden steps, a wrought-iron railing curving upward and framed pictures climbing the wall beside it"],
-          ["int-fireplace-room","壁炉客厅（室内陈设）","a living room centered on a stone fireplace with a low fire, a mantel lined with candles and framed photos and armchairs angled toward the warmth"],
-          ["int-tatami-room","和室榻榻米（室内陈设）","a Japanese tatami room with a low wooden table, two legless floor chairs, a hanging scroll in the alcove and a single plum branch in a black vase"],
-          ["int-tea-room","茶室陈设（室内陈设）","a small tea room with a bamboo water ladle, an iron kettle on a brazier, ceramic cups on a dark wooden tray and a reed blind filtering the light"],
-          ["int-study-lamp","书房一角（室内陈设）","a study corner with a green banker's lamp glowing over an open book, wooden shelves of reference volumes and a leather chair worn soft at the arms"],
-          ["int-music-room","琴房（室内陈设）","a music room with a black upright piano, sheet music open on the stand, a metronome on top and a violin case leaning against the wall"],
-          ["int-art-studio","画室（室内陈设）","an art studio with a wooden easel holding a half-finished canvas, jars of brushes on a stool, paint tubes scattered on a cloth and north-facing window light"],
-          ["int-cafe-corner","咖啡角（室内陈设）","a café corner with a small round marble table, a bentwood chair, a cup of coffee on a saucer and a menu board chalked on the wall behind"],
-          ["int-library-desks","阅览桌长廊（室内陈设）","a library reading room with long oak tables in a row, green-shaded lamps at every seat and tall arched windows along one wall"],
-          ["int-classroom-desks","教室课桌（室内陈设）","a classroom seen close, with rows of wooden desks, a chalkboard covered in faint erased writing and a vase of seasonal flowers on the teacher's desk"],
-          ["int-lab-bench","实验室台面（室内陈设）","a laboratory bench with glass flasks, a brass microscope, labeled reagent bottles in a wooden rack and a slate chalkboard of formulas behind"],
-          ["int-train-seats","列车座椅（室内陈设）","a train carriage interior with rows of blue fabric seats, luggage racks overhead, a folded newspaper on one seat and scenery blurring past the windows"],
-          ["int-hotel-room","酒店房间（室内陈设）","a hotel room with a neatly made bed in white linen, a brass luggage rack, heavy curtains half drawn and a small writing desk by the window"],
-          ["int-wardrobe","衣帽间（室内陈设）","a dressing room with open wardrobe rails of sorted dresses, a velvet ottoman in the center and shelves of hat boxes and folded knitwear"],
-          ["int-balcony-plants","阳台花架（室内陈设）","a small balcony crowded with terracotta pots of herbs and trailing ivy, a folding chair, a watering can and laundry swaying on a line above"],
-          ["int-attic","阁楼（室内陈设）","an attic room under slanted beams, with a round window, stacked trunks, a rocking chair and dust motes drifting in a shaft of light"],
-          ["int-cellar","酒窖（室内陈设）","a wine cellar with arched brick walls, wooden barrels stacked in rows, bottles resting in stone niches and a single hanging bulb"],
-          ["int-plant-corner","室内植物角（室内陈设）","an indoor plant corner with a tall monstera, hanging pothos in macramé holders, a rattan chair and sunlight striping through the leaves"],
-          ["int-aquarium-room","室内水族箱（室内陈设）","a room with a large built-in aquarium wall, blue water light rippling across a sofa and shelves, tropical fish drifting behind the glass"],
-          ["int-shrine-interior","神社内殿（室内陈设）","a shrine interior with a lacquered offering table, two white ceramic sake flasks, a sacred rope with paper streamers and soft light through lattice doors"],
-          ["int-castle-hall","城堡大厅（室内陈设）","a castle hall with a long banquet table, tall candelabra, woven tapestries on stone walls and a high window spilling a shaft of light"],
-          ["int-ballroom","舞会厅（室内陈设）","a ballroom with a polished parquet floor, crystal chandeliers, gold chairs lined along mirrored walls and tall windows with cream drapes"],
-          ["int-onsen-interior","温泉室内（室内陈设）","an indoor hot spring bath with a cypress wood tub, bamboo ladles on the rim, frosted windows steamed white and a stone lantern by the door"],
-          ["int-ryokan-room","旅馆和室（室内陈设）","a ryokan room with tatami floors, a low table holding a tea set, folded futon bedding in the corner and a garden visible through open sliding doors"],
-          ["int-workshop","工坊（室内陈设）","a crafts workshop with a heavy wooden bench, tools hung in rows on a pegboard, spools of thread and leather pieces stacked on shelves"],
-          ["int-bakery-counter","面包柜台（室内陈设）","a bakery interior with a glass counter of croissants and loaves, wooden shelves of bread behind, paper bags stacked by the register and warm hanging bulbs"],
-          ["int-florist-corner","花店一角（室内陈设）","a flower shop corner with metal buckets of fresh roses and lilies, a wooden work table with ribbon spools and wrapped bouquets in kraft paper"],
-          ["int-observatory-int","天文台室内（室内陈设）","an observatory interior with a large brass telescope angled through the open dome slit, star charts pinned to the wall and a red lamp glowing dimly"],
-          ["int-greenhouse-int","温室内景（室内陈设）","inside a glass greenhouse, with rows of potted tropical plants on iron tables, mist in the air and a gravel path between the beds"],
-          ["int-aquarium-hall","水族馆大厅（室内陈设）","an aquarium hall with a huge curved tank wall, silhouettes of visitors below and blue caustic light rippling across the floor"]
+          ["int-window-curtains","窗台窗帘","a tall window dressed with sheer white curtains and heavy indigo drapes tied back with brass hooks, potted herbs lined on the sill"],
+          ["int-desk-clutter","书桌摆件","a wooden desk crowded with an ink bottle, a brass desk lamp, stacked letters tied with string and a small potted succulent at the corner"],
+          ["int-bed-canopy","床品帷幔","a bed dressed with layered white and dusty-rose linen, a sheer canopy curtain gathered at the posts and a knitted throw folded at the foot"],
+          ["int-sofa-living","客厅沙发","a living room with a linen sofa in warm gray, plaid cushions, a low oak coffee table holding a teapot and a woven rug underfoot"],
+          ["int-dining-table","餐桌吊灯","a dining room with a long oak table set with linen napkins, two brass pendant lamps overhead and a bowl of lemons at the center"],
+          ["int-vanity","化妆台","a vanity table with a round mirror ringed by small bulbs, glass perfume bottles, a silver hairbrush and a velvet stool in dusty pink"],
+          ["int-bathroom-tub","浴室浴缸","a bright bathroom with a white clawfoot tub, folded cream towels on a wooden stool, a eucalyptus bunch hanging by the shower head and frosted window light"],
+          ["int-entryway","玄关","a home entryway with a wooden shoe cabinet, a round woven mat, umbrellas in a ceramic stand and a small mirror with a brass frame"],
+          ["int-staircase","旋转楼梯","a spiral staircase with dark wooden steps, a wrought-iron railing curving upward and framed pictures climbing the wall beside it"],
+          ["int-fireplace-room","壁炉客厅","a living room centered on a stone fireplace with a low fire, a mantel lined with candles and framed photos and armchairs angled toward the warmth"],
+          ["int-tatami-room","和室榻榻米","a Japanese tatami room with a low wooden table, two legless floor chairs, a hanging scroll in the alcove and a single plum branch in a black vase"],
+          ["int-tea-room","茶室陈设","a small tea room with a bamboo water ladle, an iron kettle on a brazier, ceramic cups on a dark wooden tray and a reed blind filtering the light"],
+          ["int-study-lamp","书房一角","a study corner with a green banker's lamp glowing over an open book, wooden shelves of reference volumes and a leather chair worn soft at the arms"],
+          ["int-music-room","琴房","a music room with a black upright piano, sheet music open on the stand, a metronome on top and a violin case leaning against the wall"],
+          ["int-art-studio","画室","an art studio with a wooden easel holding a half-finished canvas, jars of brushes on a stool, paint tubes scattered on a cloth and north-facing window light"],
+          ["int-library-desks","阅览桌长廊","a library reading room with long oak tables in a row, green-shaded lamps at every seat and tall arched windows along one wall"],
+          ["int-hotel-room","酒店房间","a hotel room with a neatly made bed in white linen, a brass luggage rack, heavy curtains half drawn and a small writing desk by the window"],
+          ["int-wardrobe","衣帽间","a dressing room with open wardrobe rails of sorted dresses, a velvet ottoman in the center and shelves of hat boxes and folded knitwear"],
+          ["int-balcony-plants","阳台花架","a small balcony crowded with terracotta pots of herbs and trailing ivy, a folding chair, a watering can and laundry swaying on a line above"],
+          ["int-attic","阁楼","an attic room under slanted beams, with a round window, stacked trunks, a rocking chair and dust motes drifting in a shaft of light"],
+          ["int-cellar","酒窖","a wine cellar with arched brick walls, wooden barrels stacked in rows, bottles resting in stone niches and a single hanging bulb"],
+          ["int-plant-corner","室内植物角","an indoor plant corner with a tall monstera, hanging pothos in macramé holders, a rattan chair and sunlight striping through the leaves"],
+          ["int-aquarium-room","室内水族箱","a room with a large built-in aquarium wall, blue water light rippling across a sofa and shelves, tropical fish drifting behind the glass"],
+          ["int-shrine-interior","神社内殿","a shrine interior with a lacquered offering table, two white ceramic sake flasks, a sacred rope with paper streamers and soft light through lattice doors"],
+          ["int-castle-hall","城堡大厅","a castle hall with a long banquet table, tall candelabra, woven tapestries on stone walls and a high window spilling a shaft of light"],
+          ["int-ballroom","舞会厅","a ballroom with a polished parquet floor, crystal chandeliers, gold chairs lined along mirrored walls and tall windows with cream drapes"],
+          ["int-onsen-interior","温泉室内","an indoor hot spring bath with a cypress wood tub, bamboo ladles on the rim, frosted windows steamed white and a stone lantern by the door"],
+          ["int-ryokan-room","旅馆和室","a ryokan room with tatami floors, a low table holding a tea set, folded futon bedding in the corner and a garden visible through open sliding doors"],
+          ["int-workshop","工坊","a crafts workshop with a heavy wooden bench, tools hung in rows on a pegboard, spools of thread and leather pieces stacked on shelves"],
         ]},
       { id:"weather", title:"天气与季节", en:"Weather & Season", mode:"single",
-        desc:"天气和季节是场景的第二层时间信息 — 和背景、光线必须对得上：下雨配不了室内、飘雪配不了夏日海滩，选错会被下方匹配检查拦下来。只选一个。",
+        desc:"天气和季节 — 和背景、光线必须对得上，只选一个。",
         options:[
           ["clear-sky-w","晴空万里","The weather is clear and sunny, with a few small white clouds drifting high above."],
           ["light-rain","蒙蒙细雨","A fine drizzle falls, beading on leaves and strands of hair."],
@@ -1198,7 +1172,7 @@
         options:[
           ["warm-muted","低饱和暖色（米·琥珀·棕）","A muted warm palette of cream, amber and soft brown."],
           ["cool-blue","冷蓝银调","A cool palette of deep blue, cyan and silver highlights."],
-          ["pastel","粉彩马卡龙","A pastel palette of baby pink, mint and lavender."],
+          ["pastel-palette","粉彩马卡龙","A pastel palette of baby pink, mint and lavender."],
           ["vivid","鲜艳高饱和","A vivid, highly saturated palette with bold contrasts."],
           ["monochrome","黑白灰","A monochrome palette of black, white and layered grays."],
           ["retro-film","复古胶片","A retro film palette of faded greens, warm yellows and grainy reds."],
@@ -1224,22 +1198,8 @@
           ["rose-gold","玫瑰金调","A palette of rose gold, blush pink and warm ivory."],
           ["midnight-gold","午夜蓝金","A palette of midnight blue, antique gold and black."]
         ]},
-      { id:"mood", title:"氛围情绪", en:"Mood & Atmosphere", mode:"single",
-        desc:"整张图想让人有什么感觉 — 只选一个，和风格基调是两回事：风格管长相，氛围管情绪。选了和风格打架的氛围（如治愈风配压迫感），匹配检查会提醒。",
-        options:[
-          ["mood-serene","宁静安详","An atmosphere of deep serenity and quiet contentment."],
-          ["mood-melancholy","淡淡忧伤","A wistful, bittersweet melancholy hangs over the scene."],
-          ["mood-joyful","欢快明朗","An atmosphere of bright, infectious joy."],
-          ["mood-romantic","浪漫旖旎","A tender romantic atmosphere, soft and intimate."],
-          ["mood-mysterious","神秘悬疑","An air of mystery, with unspoken secrets in the shadows."],
-          ["mood-nostalgic","怀旧思绪","A nostalgic atmosphere, like remembering a distant summer."],
-          ["mood-lonely","孤寂清冷","A quiet loneliness, beautiful and a little cold."],
-          ["mood-festive","节庆热闹","A festive, bustling atmosphere full of celebration."],
-          ["mood-dreamlike","梦境朦胧","A dreamlike atmosphere where reality feels slightly unreal."],
-          ["mood-tense","紧张压迫","A tense, oppressive atmosphere on the edge of danger."]
-        ]},
       { id:"framing", title:"构图取景", en:"Framing & Lens", mode:"single",
-        desc:"把取景说出名字 — 近景 / 全身 / 俯仰角 / 景深，模型才知道镜头在哪。",
+        desc:"把取景说出名字 — 近景 / 全身 / 俯仰角，模型才知道镜头在哪。景深、鱼眼等光学效果在镜头类里选。",
         options:[
           ["close-up","面部特写","Extreme close-up framing on the face, every detail in sharp focus."],
           ["portrait-close","近景（胸部以上）","Close-up portrait framing from the chest up."],
@@ -1257,17 +1217,11 @@
           ["silhouette","剪影构图","Silhouette framing against a bright background."],
           ["centered","对称中心构图","A symmetrical, centered composition."],
           ["rule-thirds","三分法构图","Rule-of-thirds composition with the subject off-center and breathing room ahead."],
-          ["shallow-dof","浅景深虚化","Shallow depth of field with the background melted into soft bokeh."],
-                    ["foreground-bokeh","前景虚化框景","Blurred foreground elements at the frame edges framing the subject."],
-          ["fisheye","鱼眼广角","A fisheye wide-angle framing with playful curved distortion at the edges."],
-          ["aerial","航拍俯瞰","An aerial drone framing looking down at the scene from high above."],
           ["mirror","镜面倒影","A composition using a mirror-like reflection doubling the subject."],
           ["frame-in-frame","框中框","A frame-within-frame composition seen through a doorway opening."],
-          ["long-lens","长焦压缩","A telephoto framing compressing the background layers close behind the subject."],
-          ["tilt-shift","移轴微缩","A tilt-shift miniature effect with only a thin band of the scene in focus."]
         ]},
       { id:"lens", title:"镜头与器材", en:"Lens & Camera", mode:"multi",
-        desc:"用什么镜头、什么机器拍的 — 管光学和器材（焦距 / 景深 / 胶片机型 / 镜头效果），和构图区分：构图管景别和视角，本类管成像质感。可多选 1–2 个，鱼眼配严肃氛围会被提醒。",
+        desc:"用什么镜头拍的 — 管焦距、景深和成像质感；景别和视角在构图类里选。可多选 1–2 个。",
         options:[
           ["lens-wide-24","广角 24mm（空间张力）","Shot on a 24mm wide-angle lens, with expanded spatial depth and slight perspective stretch at the frame edges."],
           ["lens-standard-50","标准 50mm（自然视角）","Shot on a 50mm standard lens, with natural perspective close to human vision and no visible distortion."],
@@ -1281,9 +1235,7 @@
           ["lens-deep-focus","深景深（全场清晰）","Shot with deep focus, everything from the foreground flowers to the distant mountains rendered tack sharp."],
           ["lens-swirl-bokeh","旋涡焦外（老镜头）","Shot on a vintage swirl-bokeh lens, the out-of-focus background curling in a gentle spiral around the subject."],
           ["lens-soft-focus","柔焦（梦幻雾感）","Shot with a soft-focus effect, highlights blooming gently and edges wrapped in a dreamy haze."],
-          ["lens-polaroid","拍立得（即时成像）","Shot on instant film, with faded pastel colors, a soft white frame border and slightly washed-out highlights."],
           ["lens-ccd","CCD 数码（千禧直出）","Shot on an early-2000s CCD compact camera, with crisp flash-lit colors, slight digital noise and a nostalgic snapshot feel."],
-          ["lens-film-35","35mm 胶片（细颗粒）","Shot on 35mm film, with fine grain, gentle halation around highlights and slightly lifted warm shadows."],
           ["lens-film-120","中画幅胶片（细腻过渡）","Shot on medium-format film, with extremely smooth tonal transitions, shallow depth and rich, quiet colors."],
           ["lens-cinema-film","电影胶片机（宽容度）","Shot on cinema film stock, with wide dynamic range, soft highlight roll-off and muted cinematic color."],
           ["lens-dv-cam","家用 DV（录像感）","Shot on a home DV camcorder, with interlaced softness, auto-exposure shifts and a timestamp-video feel."],
@@ -1303,10 +1255,9 @@
           ["lens-drone","航拍镜头（高空俯瞰）","Shot from a drone high above, a clean top-down aerial perspective with long shadows raking across the ground."]
         ]},
       { id:"finish", title:"质感收尾", en:"Texture & Finish", mode:"multi",
-        desc:"最后落在表面质感上 — 笔触、颗粒、光泽，可多选 1–3 个。",
+        desc:"最后落在表面质感上 — 笔触、颗粒、光泽，可多选 1–3 个。胶片颗粒、暗角、色差在镜头类里选。",
         options:[
           ["brushstrokes","可见笔触","visible painterly brushstrokes"],
-          ["film-grain","胶片颗粒","subtle film grain"],
           ["paper-texture","纸纹","delicate paper texture"],
           ["canvas-texture","画布纹","woven canvas texture"],
           ["glossy","光泽质感","glossy, luminous surface rendering"],
@@ -1320,8 +1271,6 @@
           ["stipple","点绘阴影","stippled dot shading"],
           ["cross-hatch","交叉排线","fine cross-hatching in the shadows"],
           ["halftone","网点感","halftone dot texture"],
-          ["vignette","暗角","a soft vignette darkening the corners"],
-          ["chromatic","光学色差","subtle chromatic aberration at the edges"],
                     ["sharp-eyes","眼部锐利焦点","tack-sharp focus on the eyes"],
           ["gold-foil","金箔点缀","gold foil accents glinting on the details"],
           ["pearl-shimmer","珍珠微光","a pearlescent shimmer over the light areas"],
@@ -1532,19 +1481,36 @@
     function pick1(id){ var p = picked(catById(id)); return p.length ? p[0] : null; }
     function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
 
+    /* 主体自带的非人特征：组装英文提示词时跳过幻想类里的重复项 */
+    var SUBJECT_IMPLIES = {
+      "catgirl":["fantasy-cat-ears","fantasy-cat-tail"], "foxgirl":["fantasy-fox-ears"],
+      "bunnygirl":["fantasy-rabbit-ears"], "wolfgirl":["fantasy-wolf-ears","fantasy-wolf-tail"],
+      "elf":["fantasy-elf-ears"], "vampire":["fantasy-vampire-fangs"],
+      "angel":["fantasy-angel-wings","fantasy-halo"], "demon":["fantasy-demon-horns","fantasy-bat-wings"],
+      "mermaid":["fantasy-mermaid-tail"], "fairy":["fantasy-fairy-wings"],
+      "dragon-girl":["fantasy-dragon-horns","fantasy-dragon-wings","fantasy-dragon-tail"],
+      "kitsune":["fantasy-fox-tails"], "oni":["fantasy-oni-horn"], "ghost":["fantasy-ghost-body"],
+      "android":["fantasy-android-seams"]
+    };
+
     /* ============ 组装提示词 ============ */
     function buildEn(){
       var trigger = document.getElementById("triggerInput").value.trim();
       var medium = pick1("medium"), style = pick1("style"), subject = pick1("subject"),
           hair = pick1("hair"), outfit = pick1("outfit"), pose = pick1("pose"),
           bg = pick1("background"), palette = pick1("palette"), framing = pick1("framing");
-      var weather = pick1("weather"), mood = pick1("mood");
+      var weather = pick1("weather");
       var era = pick1("era"), occupation = pick1("occupation"), festival = pick1("festival");
       var face = picked(catById("face")), lighting = picked(catById("lighting")),
           finish = picked(catById("finish")), avoid = picked(catById("avoid"));
       var footwear = picked(catById("footwear")), accessories = picked(catById("accessories")),
           props = picked(catById("props"));
       var fantasy = picked(catById("fantasy")), lens = picked(catById("lens"));
+      /* 主体自带特征去重：主体已写明的耳/翼/尾/角不在幻想句里重复 */
+      if (subject && SUBJECT_IMPLIES[subject[0]]){
+        var implied = SUBJECT_IMPLIES[subject[0]];
+        fantasy = fantasy.filter(function(f){ return implied.indexOf(f[0]) < 0; });
+      }
       var s = [];
       if (medium || subject || style){
         var first = "";
@@ -1573,7 +1539,6 @@
       if (weather) s.push(weather[2]);
       lighting.forEach(function(l){ s.push(l[2]); });
       if (palette) s.push(palette[2]);
-      if (mood) s.push(mood[2]);
       if (framing) s.push(framing[2]);
       lens.forEach(function(l){ s.push(l[2]); });
       if (finish.length) s.push("Finished with " + finish.map(function(f){ return f[2]; }).join(", ") + ".");
@@ -1589,7 +1554,7 @@
       var medium = pick1("medium"), style = pick1("style"), subject = pick1("subject"),
           hair = pick1("hair"), outfit = pick1("outfit"), pose = pick1("pose"),
           bg = pick1("background"), palette = pick1("palette"), framing = pick1("framing");
-      var weather = pick1("weather"), mood = pick1("mood");
+      var weather = pick1("weather");
       var era = pick1("era"), occupation = pick1("occupation"), festival = pick1("festival");
       var face = picked(catById("face")), lighting = picked(catById("lighting")),
           finish = picked(catById("finish")), avoid = picked(catById("avoid"));
@@ -1616,7 +1581,6 @@
       if (weather) seg.push("天气：" + weather[1]);
       if (lighting.length) seg.push("光线：" + lighting.map(function(l){ return l[1]; }).join("、"));
       if (palette) seg.push("配色：" + palette[1]);
-      if (mood) seg.push("氛围：" + mood[1]);
       if (framing) seg.push("构图：" + framing[1]);
       if (lens.length) seg.push("镜头：" + lens.map(function(l){ return l[1]; }).join("、"));
       if (finish.length) seg.push("质感：" + finish.map(function(f){ return f[1]; }).join("、"));
@@ -1637,7 +1601,7 @@
     var FORMAL_OUTFITS = ["gothic-lolita","wedding-dress","ballet","evening-gown"];
     var HANDS_BUSY_POSES = ["reading","cooking","painting","guitar","tea","sword-stance","singing","casting","curtsy","holding-flowers","writing","phone","sword-draw"];
     var MULTI_SUBJECTS = ["twins","duo","trio"];
-    var INDOOR_BGS = ["cafe","library","classroom","bedroom","kitchen","bookstore","tea-house","concert","spaceship","laboratory","aquarium","underwater","planetarium","ice-rink","train-interior","convenience","arcade","flower-shop","bakery"];
+    var INDOOR_BGS = ["cafe","library","classroom","bedroom","kitchen","bookstore","tea-house","concert","spaceship","laboratory","aquarium","underwater","planetarium","ice-rink","train-interior","convenience","arcade","flower-shop","bakery","int-window-curtains","int-desk-clutter","int-bed-canopy","int-sofa-living","int-dining-table","int-vanity","int-bathroom-tub","int-entryway","int-staircase","int-fireplace-room","int-tatami-room","int-tea-room","int-study-lamp","int-music-room","int-art-studio","int-library-desks","int-hotel-room","int-wardrobe","int-balcony-plants","int-attic","int-cellar","int-plant-corner","int-aquarium-room","int-shrine-interior","int-castle-hall","int-ballroom","int-onsen-interior","int-ryokan-room","int-workshop"];
     var NIGHT_BGS = ["starry-hill","moon-lake","observatory","city-night","desert-night"];
     var SNOW_BGS = ["snow-cabin","winter-street","snow-forest"];
     var RAIN_BGS = ["station","city-night","winter-street","alley","market"];
@@ -1653,7 +1617,6 @@
     var HORN_FANTASY = ["fantasy-demon-horns","fantasy-oni-horn","fantasy-dragon-horns","fantasy-unicorn-horn","fantasy-crystal-horns","fantasy-deer-antlers","fantasy-sheep-horns"];
     var FEST_WINTER = ["fest-christmas","fest-hatsumode","fest-snow-festival","fest-winter-lantern"];
     var FEST_SUMMER = ["fest-summer-matsuri","fest-fireworks","fest-beach-party","fest-firefly-night"];
-    var SUBJECT_DUP_FANTASY = { "catgirl":"fantasy-cat-ears", "foxgirl":"fantasy-fox-ears", "bunnygirl":"fantasy-rabbit-ears", "wolfgirl":"fantasy-wolf-ears", "elf":"fantasy-elf-ears", "demon":"fantasy-demon-horns", "angel":"fantasy-angel-wings", "mermaid":"fantasy-mermaid-tail", "vampire":"fantasy-vampire-fangs", "dragon-girl":"fantasy-dragon-horns" };
     function selIds(catId){ return picked(catById(catId)).map(function(o){ return o[0]; }); }
     function sel1(catId){ var p = pick1(catId); return p ? p[0] : null; }
     function nameOf(catId, optId){ var c = catById(catId); var o = c ? optOf(c, optId) : null; return o ? o[1] : optId; }
@@ -1671,7 +1634,7 @@
           bg = sel1("background"), palette = sel1("palette"), framing = sel1("framing");
       var face = selIds("face"), lighting = selIds("lighting"), finish = selIds("finish"),
           avoid = selIds("avoid"), footwear = selIds("footwear"), accessories = selIds("accessories");
-      var weather = sel1("weather"), mood = sel1("mood"), props = selIds("props");
+      var weather = sel1("weather"), props = selIds("props");
       var era = sel1("era"), occupation = sel1("occupation"), festival = sel1("festival"), fantasy = selIds("fantasy"), lens = selIds("lens");
       function has(arr, id){ return arr.indexOf(id) >= 0; }
 
@@ -1716,7 +1679,7 @@
         if (has(lighting, "dappled") && INDOOR_BGS.indexOf(bg) >= 0)
           add("warn", "室内没有树叶漏光的来源", "斑驳树影光需要头顶有树冠，「" + nameOf("background", bg) + "」是室内（靠窗座位勉强成立，但概率低）。换竹林/森林/花园等室外背景，或换窗边自然光。",
             ["background","lighting"], [["background", bg], ["lighting","dappled"]], fixRemove("lighting", "dappled"));
-        if (has(lighting, "fireplace") && ["bedroom","snow-cabin","cafe","tea-house","castle"].indexOf(bg) < 0)
+        if (has(lighting, "fireplace") && ["bedroom","snow-cabin","cafe","tea-house","castle","int-fireplace-room","int-sofa-living"].indexOf(bg) < 0)
           add("warn", "场景里没有壁炉", "「" + nameOf("background", bg) + "」通常没有壁炉，火光会变成无来源的暖光。换卧室/雪山木屋等室内场景，或换烛光。",
             ["background","lighting"], [["background", bg], ["lighting","fireplace"]], fixRemove("lighting", "fireplace"));
         if (has(lighting, "stage-spot") && bg !== "concert" && bg !== "amusement")
@@ -1811,9 +1774,9 @@
       if (subject && MULTI_SUBJECTS.indexOf(subject) >= 0 && has(avoid, "solo"))
         add("hard", "多人主体 ✕ 「只出现一人」", "主体是「" + nameOf("subject", subject) + "」，避雷项却写了只出现一人，正文自相矛盾。去掉「只出现一人」。",
           ["subject","avoid"], [["subject", subject],["avoid","solo"]], fixRemove("avoid", "solo"));
-      if (subject === "astronaut" && outfit)
-        add("warn", "宇航员自带宇航服 ✕ 又选了服装", "主体描述里已经穿着白色宇航服，再叠一套服装会互相覆盖。想画宇航服就清空服装类，想穿这套衣服就换主体。",
-          ["subject","outfit"], [["subject","astronaut"],["outfit", outfit]], fixRemove("outfit", outfit));
+      if (occupation === "occ-astronaut-role" && outfit)
+        add("warn", "宇航员自带宇航服 ✕ 又选了服装", "宇航员身份标志里已经是白色宇航服，再叠一套服装会互相覆盖。想画宇航服就清空服装类，想穿这套衣服就换身份。",
+          ["occupation","outfit"], [["occupation","occ-astronaut-role"],["outfit", outfit]], fixRemove("outfit", outfit));
       /* ---- 媒介 / 质感堆叠 ---- */
       var flatMedia = ["cel-animation","flat-vector","pixel-art","manga-ink","stained-glass","paper-cut","lineart-color","pop-art"];
       if (medium && flatMedia.indexOf(medium) >= 0 && (has(finish, "brushstrokes") || has(finish, "canvas-texture")))
@@ -1823,7 +1786,7 @@
         add("warn", "水性媒介 ✕ 光泽质感", "水彩/水粉/粉彩是哑光纸面质感，光泽渲染会让它变成塑料感。换哑光质感或柔光辉映。",
           ["medium","finish"], [["medium", medium],["finish","glossy"]], fixRemove("finish", "glossy"));
       if (medium === "film-photo" && has(finish, "canvas-texture"))
-        add("warn", "胶片摄影 ✕ 画布纹理", "照片不会有织物画布纹，混在一起像印刷翻拍。换胶片颗粒。",
+        add("warn", "胶片摄影 ✕ 画布纹理", "照片不会有织物画布纹，混在一起像印刷翻拍。去掉画布纹，胶片感去镜头类选胶片机型。",
           ["medium","finish"], [["medium","film-photo"],["finish","canvas-texture"]], fixRemove("finish", "canvas-texture"));
       var textureLayers = 0, textureNames = [];
       if (medium && ["digital-painting","semi-realistic","oil-impasto"].indexOf(medium) >= 0){ textureLayers++; textureNames.push("媒介「" + nameOf("medium", medium) + "」"); }
@@ -1874,16 +1837,10 @@
           add("warn", "飘雪 ✕ 泳装", "下着雪穿连体泳装，除非是温泉场景（露天温泉可豁免），否则非常跳戏。换冬装，或把背景换成露天温泉。",
             ["weather","outfit"], [["weather","snowfall"],["outfit","swimsuit"]], fixRemove("weather", "snowfall"));
       }
-      /* ---- 氛围情绪 ✕ 风格基调 ---- */
-      if (mood === "mood-tense" && style && ["healing","dreamy-pastel","cottagecore"].indexOf(style) >= 0)
-        add("warn", "压迫氛围 ✕ 治愈/梦幻风格", "风格是「" + nameOf("style", style) + "」，氛围却要紧张压迫，两边会互相抵消，最后哪边都不成立。换氛围，或换暗黑系风格。",
-          ["mood","style"], [["mood","mood-tense"],["style", style]], fixRemove("mood", "mood-tense"));
-      if (mood === "mood-joyful" && style === "horror")
-        add("warn", "欢快氛围 ✕ 恐怖风格", "风格基调是诡谲恐怖，氛围却要欢快明朗，画面会变得不伦不类。留一个。",
-          ["mood","style"], [["mood","mood-joyful"],["style","horror"]], fixRemove("mood", "mood-joyful"));
-      if (mood === "mood-festive" && has(avoid, "solo") && subject && MULTI_SUBJECTS.indexOf(subject) < 0)
-        add("warn", "节庆热闹氛围 ✕ 只出现一人", "氛围要的是热闹节庆，避雷项却限定只出现一人、主体也是单人，热闹感撑不起来。去掉「只出现一人」，或换宁静类氛围。",
-          ["mood","avoid"], [["mood","mood-festive"],["avoid","solo"]], fixRemove("mood", "mood-festive"));
+      /* ---- 节庆风格 ✕ 单人限定 ---- */
+      if (style === "mood-festive" && has(avoid, "solo") && subject && MULTI_SUBJECTS.indexOf(subject) < 0)
+        add("warn", "节庆热闹 ✕ 只出现一人", "风格要的是热闹节庆，避雷项却限定只出现一人、主体也是单人，热闹感撑不起来。去掉「只出现一人」，或换宁静类风格。",
+          ["style","avoid"], [["style","mood-festive"],["avoid","solo"]], fixRemove("style", "mood-festive"));
       /* ---- 道具与伴随物 ---- */
       if ((has(props, "prop-cat") || has(props, "prop-dog")) && bg === "underwater")
         add("warn", "宠物陪伴 ✕ 海底场景", "小猫/小狗没法在海底世界里陪着（会被画成溺水或贴纸）。换陆地背景，或去掉宠物道具。",
@@ -1950,9 +1907,6 @@
         if (has(fantasy, "fantasy-ghost-body") && footwear.length)
           add("warn", "幽灵体下半身消散，却选了鞋袜", "幽灵体的下半身是消散的雾气、没有脚，鞋袜会悬空。去掉鞋袜，或换其他非人特征。",
             ["fantasy","footwear"], [["fantasy","fantasy-ghost-body"]].concat(footwear.map(function(id){ return ["footwear", id]; })), fixRemove("footwear", footwear[footwear.length - 1]));
-        if (subject && SUBJECT_DUP_FANTASY[subject] && has(fantasy, SUBJECT_DUP_FANTASY[subject]))
-          add("warn", "非人特征和主体重复了", "主体「" + nameOf("subject", subject) + "」本身已经自带这项特征，幻想类里又选了一遍，模型容易画出双份（比如四只耳朵）。去掉幻想类里的重复项。",
-            ["fantasy","subject"], [["fantasy", SUBJECT_DUP_FANTASY[subject]],["subject", subject]], fixRemove("fantasy", SUBJECT_DUP_FANTASY[subject]));
         if (fantasy.length > 3)
           add("warn", "非人特征选了 " + fantasy.length + " 项", "角、翼、尾、耳同时堆太多会互相抢、还容易画错位置。保留最有辨识度的 1–3 项。",
             ["fantasy"], fantasy.map(function(id){ return ["fantasy", id]; }), fixRemove("fantasy", fantasy[fantasy.length - 1]));
@@ -1963,21 +1917,15 @@
           ["occupation","outfit"], [["occupation", occupation],["outfit", outfit]], fixRemove("outfit", outfit));
       /* ---- 镜头与器材 ---- */
       if (lens.length){
-        if (has(lens, "lens-fisheye") && (mood === "mood-tense" || has(face, "serious")))
+        if (has(lens, "lens-fisheye") && (style === "mood-tense" || has(face, "serious")))
           add("warn", "鱼眼镜头 ✕ 严肃氛围/表情", "鱼眼的球面畸变天生带搞怪感，和严肃表情/压迫氛围正好相反，肖像会变得滑稽。换广角/标准镜头，或换轻松氛围。",
-            ["lens","mood"], [["lens","lens-fisheye"]].concat(mood === "mood-tense" ? [["mood","mood-tense"]] : [["face","serious"]]), fixRemove("lens", "lens-fisheye"));
-        if (has(lens, "lens-deep-focus") && framing === "shallow-dof")
-          add("hard", "深景深 ✕ 浅景深虚化构图", "镜头类要全场清晰，构图类却要背景奶油虚化，同一张图只能成立一个。去掉其中一个。",
-            ["lens","framing"], [["lens","lens-deep-focus"],["framing","shallow-dof"]], fixRemove("lens", "lens-deep-focus"));
-        else if (has(lens, "lens-shallow-dof") && framing === "shallow-dof")
-          add("warn", "浅景深写了两遍", "构图类和镜头类都选了浅景深虚化，重复描写不会更虚，只会挤占提示词权重。去掉镜头类里的这条，保留构图类的即可。",
-            ["lens","framing"], [["lens","lens-shallow-dof"],["framing","shallow-dof"]], fixRemove("lens", "lens-shallow-dof"));
-        if (has(lens, "lens-wide-24") && framing === "long-lens")
-          add("warn", "广角镜头 ✕ 长焦压缩构图", "24mm 广角是拉开空间，长焦压缩是压扁空间，两种透视只能选一个。去掉广角，或换构图。",
-            ["lens","framing"], [["lens","lens-wide-24"],["framing","long-lens"]], fixRemove("lens", "lens-wide-24"));
-        if (has(lens, "lens-fisheye") && framing === "fisheye")
-          add("warn", "鱼眼写了两遍", "构图类和镜头类都选了鱼眼，重复了。去掉镜头类里的鱼眼，保留构图类的即可。",
-            ["lens","framing"], [["lens","lens-fisheye"],["framing","fisheye"]], fixRemove("lens", "lens-fisheye"));
+            ["lens","style"], [["lens","lens-fisheye"]].concat(style === "mood-tense" ? [["style","mood-tense"]] : [["face","serious"]]), fixRemove("lens", "lens-fisheye"));
+        if (has(lens, "lens-deep-focus") && has(lens, "lens-shallow-dof"))
+          add("hard", "深景深 ✕ 浅景深", "镜头类同时要全场清晰和背景奶油虚化，同一张图只能成立一个。去掉其中一个。",
+            ["lens"], [["lens","lens-deep-focus"],["lens","lens-shallow-dof"]], fixRemove("lens", "lens-deep-focus"));
+        if (has(lens, "lens-wide-24") && has(lens, "lens-tele-200"))
+          add("warn", "广角镜头 ✕ 长焦镜头", "24mm 广角是拉开空间，200mm 长焦是压扁空间，两种透视只能选一个。去掉其中一个。",
+            ["lens"], [["lens","lens-wide-24"],["lens","lens-tele-200"]], fixRemove("lens", "lens-wide-24"));
         if (lens.length > 2)
           add("warn", "镜头器材选了 " + lens.length + " 项", "焦距、景深、机型质感同时堆太多会互相抵消（比如胶片感被无反锐利冲掉）。保留最想要的 1–2 项。",
             ["lens"], lens.map(function(id){ return ["lens", id]; }), fixRemove("lens", lens[lens.length - 1]));
@@ -2158,12 +2106,12 @@
     /* 类型：画风 / 光影 / 细节增强 / 背景场景 / 服装质感 / 角色外貌 / 质感媒介 / 构图氛围 */
     var LORA_DB = [
       ["748cm 氛围线条","748cm Style","画风","0.80","@748cm_style","Krea2 / Illustrious 常用打底画风，线条和空气感一起变干净，适合唯美日常和窗边光感图。",["anime-illustration","digital-painting","niji","healing","window-light","dappled"]],
-      ["Niji 唯美风","Niji Style","画风","0.65","@NJSW33T","梦幻柔光、通透肤色，治愈和少女感最稳的一层，权重别开太高否则脸会过甜。",["niji","dreamy-pastel","healing","fairytale","anime-illustration","pastel"]],
+      ["Niji 唯美风","Niji Style","画风","0.65","@NJSW33T","梦幻柔光、通透肤色，治愈和少女感最稳的一层，权重别开太高否则脸会过甜。",["niji","dreamy-pastel","healing","fairytale","anime-illustration","pastel","pastel-palette"]],
       ["SILBRIO 鲜艳赛璐璐","SILBRIO VIVID ANIME","画风","1.00","vividcolorsanimeneon","已实测能把 Krea2 从厚涂拉回平涂赛璐璐（Cel Shading，平涂上色）：粗描边、高饱和、色块干净。",["cel-animation","vivid","anime-illustration","candy","neon-pop"]],
       ["平涂动画风","Flat Cel Anime","画风","0.85","无","强化扁平色块和描边，适合动画截图感、角色立绘和干净背景。",["cel-animation","flat-vector","modern-clean","ink-lines"]],
       ["厚涂绘画风","Thick Paint / Painterly","画风","0.75","无","增加颜料感和笔触厚度，半写实和数字绘画时挂，避免和赛璐璐类同时开。",["digital-painting","semi-realistic","oil-impasto","brushstrokes","canvas-texture"]],
-      ["水彩晕染风","Watercolor Style","画风","0.70","无","透明水彩边缘和纸纹晕开，适合花、雨、回忆感画面。",["watercolor","gouache","pastel","watercolor-bleed","paper-texture","dreamy-pastel"]],
-      ["90 年代复古动画","Retro 90s Anime","画风","0.80","无","老动画的赛璐璐、轻微胶片颗粒和偏暖色调。",["retro-90s","retro-film","film-grain","retro-poster","sepia"]],
+      ["水彩晕染风","Watercolor Style","画风","0.70","无","透明水彩边缘和纸纹晕开，适合花、雨、回忆感画面。",["watercolor","gouache","pastel","pastel-palette","watercolor-bleed","paper-texture","dreamy-pastel"]],
+      ["90 年代复古动画","Retro 90s Anime","画风","0.80","无","老动画的赛璐璐、轻微胶片颗粒和偏暖色调。",["retro-90s","retro-film","lens-heavy-grain","retro-poster","sepia"]],
       ["少女漫画闪光风","Shoujo Sparkle","画风","0.65","无","星星眼、花瓣和闪光背景，少女漫画式浪漫感。",["shoujo","star-eyes","sparkles","dreamy-pastel","french"]],
       ["赛博朋克动漫风","Cyberpunk Anime","画风","0.75","无","霓虹、金属和夜城反光，机娘和都市夜景专用。",["cyberpunk","android","cyborg","city-night","neon","neon-pop","cyber-armor"]],
       ["国风水墨风","Guofeng Ink","画风","0.75","无","新中式配色和水墨留白，汉服、茶馆、竹林题材更稳。",["guofeng","ink-wash","hanfu","cheongsam","tea-house","bamboo","ink-accent"]],
@@ -2179,7 +2127,7 @@
       ["烛光/壁炉暖光","Candlelight Warmth","光影","0.60","无","小范围暖光源和跳动阴影，卧室、茶会、冬夜木屋的亲密感。",["candlelight","fireplace","bedroom","snow-cabin","lantern"]],
       ["斑驳树影光","Dappled Light","光影","0.65","无","树叶漏光打在脸和衣服上的光斑，竹林、花园、午后街道。",["dappled","forest","bamboo","greenhouse","noon-sun","garden-party"]],
       ["雨夜反光","Rainy Night Reflection","光影","0.65","无","湿地面倒影和雨丝高光，车站、夜市、都市雨夜专用。",["rain-glow","station","city-night","neon","winter-street"]],
-      ["影棚柔光","Studio Softlight","光影","0.55","无","干净柔和的商业打光，立绘、偶像舞台和商品感肖像。",["studio","high-key","idol","concert","stage-spot"]],
+      ["影棚柔光","Studio Softlight","光影","0.55","无","干净柔和的商业打光，立绘、偶像舞台和商品感肖像。",["studio","high-key","occ-idol","concert","stage-spot"]],
       ["魔法辉光","Magic Glow","光影","0.60","无","手部和发梢的粒子辉光，施法、精灵、萤火场景。",["magic-glow","casting","fairy","elf","firefly","bioluminescent","sparkles"]],
       ["微细节增强","AddMicroDetails","细节增强","0.50","addmicrodetails","社区最常用的细节层：发丝、蕾丝、刺绣和皮肤小细节一起变细，几乎所有题材可打底。",["detailed-hair","lace-detail","sharp-eyes","lace-boots","kimono","hanfu"]],
       ["Krea2 画质增强","Krea2 Enhancer","细节增强","0.80","无","Krea2 专用综合增强，画面精致度和完成度一起提，厚涂链里常放在最后一层。",["digital-painting","semi-realistic","detailed-hair","glossy"]],
@@ -2189,11 +2137,11 @@
       ["皮肤质感","Skin Texture Detail","细节增强","0.50","无","半写实和近景时皮肤不再塑料，有细腻过渡。",["semi-realistic","film-photo","portrait-close","close-up","glossy"]],
       ["蕾丝刺绣细节","Lace & Embroidery Detail","细节增强","0.55","无","洛丽塔、婚纱、汉服、旗袍的蕾丝和金绣纹样更真。",["lace-detail","gothic-lolita","sweet-lolita","wedding-dress","hanfu","cheongsam","kimono"]],
       ["闪光粒子","Sparkle Particle","细节增强","0.45","无","空气里的细小光点和亮片反光，偶像服、星空、魔法场景。",["sparkles","idol-costume","starry-hill","magic-glow","soft-glow"]],
-      ["锐利焦点","Sharp Focus Enhancer","细节增强","0.50","无","主体边缘和眼睛更锐，背景虚化时防止主体一起糊。",["sharp-eyes","shallow-dof","foreground-bokeh","sharp-subject"]],
+      ["锐利焦点","Sharp Focus Enhancer","细节增强","0.50","无","主体边缘和眼睛更锐，背景虚化时防止主体一起糊。",["sharp-eyes","lens-shallow-dof","lens-shallow-dof","sharp-subject"]],
       ["背景细节增强 ✨","Background Detail Enhancer","背景场景","0.70","zy_background","创作者锁定款，专治背景空洞：书架、街道、房间陈设密度明显变高。",["library","cafe","bedroom","bookstore","laboratory","greenhouse","kitchen"]],
       ["电影镜头感 ✨","Cinematic Shot","背景场景","0.70","zy_cinematic","创作者锁定款，构图和光影一起电影化，叙事感单图最稳的一层。",["teal-orange","framing","wide-shot","low-angle","concept-art","epic"]],
-      ["神社鸟居场景","Shrine & Torii Detail","背景场景","0.65","无","朱红鸟居、石灯笼和巫女服场景的建筑细节。",["shrine","shrine-maiden","miko-outfit","lantern"]],
-      ["图书馆书架场景","Library Interior","背景场景","0.60","无","高书架、木梯和旧书堆的密度，图书管理员和侦探题材。",["library","bookstore","librarian","detective","reading"]],
+      ["神社鸟居场景","Shrine & Torii Detail","背景场景","0.65","无","朱红鸟居、石灯笼和巫女服场景的建筑细节。",["shrine","occ-miko","miko-outfit","lantern"]],
+      ["图书馆书架场景","Library Interior","背景场景","0.60","无","高书架、木梯和旧书堆的密度，图书管理员和侦探题材。",["library","bookstore","occ-librarian","occ-detective","reading"]],
       ["樱花场景","Cherry Blossom Scene","背景场景","0.65","无","樱花树冠、花瓣飘落和粉白配色，毕业季和和服必备。",["cherry","sakura","kimono","yukata","school-uniform","sunflower"]],
       ["海边灯塔场景","Seaside & Lighthouse","背景场景","0.60","无","海浪、礁石和灯塔的远景层次，夏日和旅行感画面。",["beach","lighthouse","ocean","summer-dress","swimsuit"]],
       ["都市夜景场景","Cyber City Night","背景场景","0.65","无","霓虹招牌、湿地面和楼群密度，赛博和雨夜街道。",["city-night","cyberpunk","neon","alley","market"]],
@@ -2202,36 +2150,36 @@
       ["黄昏教室场景","Classroom Sunset","背景场景","0.60","无","课桌、黑板粉尘和夕阳窗光，学生题材最对味。",["classroom","student","school-uniform","sailor","sunset-glow","window-light"]],
       ["星空银河场景","Starry Sky Milky Way","背景场景","0.60","无","银河、星点密度和草地远山，天文台和许愿场景。",["starry-hill","observatory","aurora","moon-lake","clouds"]],
       ["洛丽塔裙装质感","Lolita Dress Detail","服装质感","0.65","无","蓬裙层次、蕾丝边和蝴蝶结更立体，哥特和甜系通用。",["gothic-lolita","sweet-lolita","lace-detail","lace-headband"]],
-      ["和服纹样质感","Kimono Pattern Detail","服装质感","0.60","无","樱花流水纹、腰带太鼓结和丝绸光泽。",["kimono","yukata","shrine-maiden","miko-outfit","flower-comb"]],
+      ["和服纹样质感","Kimono Pattern Detail","服装质感","0.60","无","樱花流水纹、腰带太鼓结和丝绸光泽。",["kimono","yukata","occ-miko","miko-outfit","flower-comb"]],
       ["校服制服质感","School Uniform Detail","服装质感","0.55","无","西装金扣、领巾和百褶的布料层次，学生图防糊专用。",["school-uniform","sailor","student","classroom"]],
-      ["铠甲雕花质感","Armor Engraving","服装质感","0.65","无","胸甲花纹、链甲和披风金属感，骑士和武士题材。",["armor","knight","samurai","sword-stance","military"]],
-      ["女仆装质感","Maid Outfit Detail","服装质感","0.55","无","围裙大蝴蝶结、蕾丝头饰和袖口细节。",["maid-outfit","maid","apron-dress","cafe"]],
+      ["铠甲雕花质感","Armor Engraving","服装质感","0.65","无","胸甲花纹、链甲和披风金属感，骑士和武士题材。",["armor","occ-knight","occ-samurai","sword-stance","military"]],
+      ["女仆装质感","Maid Outfit Detail","服装质感","0.55","无","围裙大蝴蝶结、蕾丝头饰和袖口细节。",["maid-outfit","occ-maid","apron-dress","cafe"]],
       ["婚纱蕾丝质感","Wedding Lace Detail","服装质感","0.60","无","蕾丝胸衣、珍珠和拖尾薄纱，新娘和晚礼服。",["wedding-dress","bride","evening-gown","pearl-necklace","lace-detail"]],
       ["汉服刺绣质感","Hanfu Embroidery","服装质感","0.60","无","交领、马面裙褶和金线刺绣，国风题材必备。",["hanfu","guofeng","tea-house","bamboo"]],
-      ["偶像舞台服闪光","Idol Costume Sparkle","服装质感","0.60","无","亮片、薄纱裙层和大蝴蝶结的舞台闪光。",["idol-costume","idol","magical-costume","magical-girl","concert","singing"]],
+      ["偶像舞台服闪光","Idol Costume Sparkle","服装质感","0.60","无","亮片、薄纱裙层和大蝴蝶结的舞台闪光。",["idol-costume","occ-idol","magical-costume","occ-magical-girl","concert","singing"]],
       ["兽耳角色","Kemonomimi / Catgirl","角色外貌","0.75","无","猫耳、狐尾、兔耳的毛茸质感和摆动感，兽耳娘专用。",["catgirl","foxgirl","bunnygirl","wolfgirl"]],
       ["精灵耳与自然系","Elf Ears","角色外貌","0.60","无","长尖耳、森林系发饰和清透感，精灵和花仙子。",["elf","fairy","forest","green-long"]],
       ["魔女帽与魔法系","Witch & Magic","角色外貌","0.65","无","尖顶帽、星月袍和法阵光效，魔女施法场景。",["witch","witch-robe","casting","magic-glow","laboratory"]],
-      ["魔法少女变身系","Magical Girl","角色外貌","0.70","无","宝石胸针、层叠裙和星杖，变身感和闪光一起拉满。",["magical-girl","magical-costume","star-eyes","sparkles"]],
+      ["魔法少女变身系","Magical Girl","角色外貌","0.70","无","宝石胸针、层叠裙和星杖，变身感和闪光一起拉满。",["occ-magical-girl","magical-costume","star-eyes","sparkles"]],
       ["哥特吸血鬼系","Vampire Gothic","角色外貌","0.65","无","小虎牙、暗色蕾丝和红瞳，哥特和万圣氛围。",["vampire","demon","dark-gothic","crimson-eyes","fang","gothic-lolita"]],
       ["天使羽翼系","Angel Wings","角色外貌","0.65","无","白色羽翼的羽毛层次和柔光光环。",["angel","fairytale","soft-glow","high-key"]],
       ["人鱼幻想系","Mermaid Fantasy","角色外貌","0.65","无","鳞片鱼尾的水光和海底飘发，人鱼题材专用。",["mermaid","underwater","aquarium","ocean"]],
       ["机娘机械系","Mecha Girl / Android","角色外貌","0.70","无","机械关节、装甲分段和发光条，机娘和赛博改造。",["android","cyborg","cyber-armor","spaceship","cyberpunk"]],
       ["油画肌理","Oil Painting Texture","质感媒介","0.70","无","厚重颜料堆叠和画布纹，油画媒介时挂，薄涂时别开。",["oil-impasto","canvas-texture","brushstrokes"]],
-      ["胶片摄影质感","Film Photo Grain","质感媒介","0.60","无","35mm 胶片颗粒和褪色感，写实照片和宝丽来。",["film-photo","polaroid","film-grain","retro-film","flash"]],
-      ["纸纹绘本质感","Paper Texture Illustration","质感媒介","0.55","无","纸纹、彩铅和马克笔的手绘感，绘本和素描。",["paper-texture","colored-pencil","pencil-sketch","marker","picture-book","pastel"]],
+      ["胶片摄影质感","Film Photo Grain","质感媒介","0.60","无","35mm 胶片颗粒和褪色感，写实照片和宝丽来。",["film-photo","polaroid","lens-heavy-grain","retro-film","flash"]],
+      ["纸纹绘本质感","Paper Texture Illustration","质感媒介","0.55","无","纸纹、彩铅和马克笔的手绘感，绘本和素描。",["paper-texture","colored-pencil","pencil-sketch","marker","picture-book","pastel","pastel-palette"]],
       ["黏土定格质感","Clay Render Style","质感媒介","0.80","无","手工黏土的指纹和哑光感，黏土风专用，别和写实叠。",["clay","render-3d","matte"]],
       ["像素画风","Pixel Art Style","质感媒介","0.85","无","清晰像素点和抖动阴影，像素媒介专用。",["pixel-art","halftone"]],
       ["浮世绘木刻质感","Ukiyo-e Woodblock","质感媒介","0.75","无","平色、粗描边和木刻纹理，浮世绘和新浮世绘。",["ukiyoe","ukiyoe-modern","ink-lines"]],
       ["电影构图","Cinematic Composition","构图氛围","0.60","无","宽画幅叙事构图和前后景层次，概念原画和史诗场景。",["concept-art","epic","wide-shot","over-shoulder","teal-orange"]],
       ["自拍视角氛围","Selfie POV Mood","构图氛围","0.55","无","近距离自拍的亲近感和手臂透视，自拍和第一人称专用。",["selfie-angle","pov","selfie","eye-level"]],
       ["全身立绘辅助","Full Body Helper","构图氛围","0.55","无","全身不裁切、鞋袜完整入镜，立绘和服装展示时挂。",["full-body","no-crop","cowboy"]],
-      ["背景虚化光斑","Bokeh Background","构图氛围","0.55","无","浅景深奶油光斑，串灯、夜景和近景肖像的氛围层。",["shallow-dof","foreground-bokeh","fairy-lights","portrait-close"]],
+      ["背景虚化光斑","Bokeh Background","构图氛围","0.55","无","浅景深奶油光斑，串灯、夜景和近景肖像的氛围层。",["lens-shallow-dof","lens-shallow-dof","fairy-lights","portrait-close"]],
       ["治愈日常氛围","Healing Slice of Life","构图氛围","0.55","无","暖光、生活小物和松弛感，咖啡馆、卧室、厨房日常图。",["healing","cafe","bedroom","kitchen","garden-party","lofi"]],
-      ["仰拍英雄感","Low Angle Heroic","构图氛围","0.55","无","仰拍的气势和披风/裙摆动态，骑士、武士和舞台。",["low-angle","knight","samurai","epic","sword-stance"]],
+      ["仰拍英雄感","Low Angle Heroic","构图氛围","0.55","无","仰拍的气势和披风/裙摆动态，骑士、武士和舞台。",["low-angle","occ-knight","occ-samurai","epic","sword-stance"]],
       ["平涂动漫风","Anime Flat Style","画风","0.85","无","干净平涂色块＋利落描边的动漫风，平涂媒介和动画截图感最稳的一层（已核实真实）。",["cel-animation","flat-vector","lineart-color","anime-illustration","ink-lines","modern-clean"]],
       ["ta86 粗描边赛璐璐","ta86_inkriot","画风","0.80","ta86_inkriot","粗描边＋高对比赛璐璐，线条存在感强，适合想要老派动画线感的图。",["cel-animation","anime-illustration","ink-lines","retro-90s"]],
-      ["蔚蓝档案画风","Blue Archive Art Style","画风","0.80","azure youth anime art style","清新明亮的学园系画风，蓝天、白云和制服题材非常对味。",["anime-illustration","student","school-uniform","modern-clean","pastel","clear-sky"]],
+      ["蔚蓝档案画风","Blue Archive Art Style","画风","0.80","azure youth anime art style","清新明亮的学园系画风，蓝天、白云和制服题材非常对味。",["anime-illustration","student","school-uniform","modern-clean","pastel","pastel-palette","clear-sky"]],
       ["平涂插画风","Krea 2 Flat Illustration/Anime","画风","0.85","无","扁平插画色块和简洁造型，绘本、立绘和干净背景专用。",["flat-vector","cel-animation","lineart-color","anime-illustration","picture-book"]],
       ["哥特 Niji 风","MoriiMee Gothic Niji","画风","0.75","无","Niji 的柔光里掺进哥特暗色，梦幻但不甜腻，哥特洛丽塔和吸血鬼题材专用。",["dark-gothic","niji","gothic-lolita","vampire","baroque-dark"]],
       ["精致动漫插画","Illustria Anime 01","画风","0.80","anime style digital painting","完成度高的动漫数字绘画风，通用打底，日常和半厚涂都稳。",["digital-painting","anime-painterly","anime-illustration","semi-realistic"]],
@@ -2239,19 +2187,19 @@
       ["浮世绘水墨","iiyo-sumi","画风","0.80","Ukiyo-e","浮世绘的平色粗线混水墨晕染，和风与新浮世绘题材专用。",["ukiyoe","ukiyoe-modern","ink-wash","sumi-color","ink-lines"]],
       ["90 年代复古科幻","Retro Sci-fi 90's Anime","画风","0.80","retro_scifi_90s","90 年代科幻动画的赛璐璐和机械感，太空舱、机娘和复古科幻专用。",["retro-90s","cyberpunk","spaceship","retro-film","android"]],
       ["暗黑幻想风","Dark Fantasy Style","画风","0.75","无","压暗的幻想世界观，恶魔、骑士和史诗暗色场景专用。",["dark-gothic","horror","epic","demon","dark-fairytale"]],
-      ["碧蓝幻想风","Granblue Fantasy Style","画风","0.80","granblue fantasy","华丽日系幻想 RPG 画风，骑士、天空和冒险题材专用。",["epic","fairytale","knight","concept-art","luxurious"]],
+      ["碧蓝幻想风","Granblue Fantasy Style","画风","0.80","granblue fantasy","华丽日系幻想 RPG 画风，骑士、天空和冒险题材专用。",["epic","fairytale","occ-knight","concept-art","luxurious"]],
       ["复古动画风","Retro Anime Style","画风","0.80","retro anime style","老动画的色调和赛璐璐质感，比 90 年代款更柔和通用。",["retro-90s","cel-animation","retro-film","retro-game-cg"]],
       ["吉卜力风","Ghibli Style","画风","0.80","ghibli style","手绘水彩感的蓝天、云朵和田野，治愈日常和森系场景专用。",["healing","fairytale","picture-book","watercolor","digital-watercolor","forest","greenhouse","cottagecore"]],
       ["弗雷泽塔油画","Frank Frazetta Oil Painting","质感媒介","0.75","frazetta style dark fantasy oil painting","经典幻想油画的肌肉感和戏剧光，油画媒介＋暗黑幻想时挂。",["oil-impasto","canvas-texture","brushstrokes","dark-gothic","epic"]],
-      ["龙与地下城暗黑幻想","DnD Darkest Fantasy","画风","0.75","dnddarkestfantasy","最暗色调的桌游幻想风，地牢、铠甲和冒险者题材专用。",["dark-gothic","epic","horror","armor","knight"]],
+      ["龙与地下城暗黑幻想","DnD Darkest Fantasy","画风","0.75","dnddarkestfantasy","最暗色调的桌游幻想风，地牢、铠甲和冒险者题材专用。",["dark-gothic","epic","horror","armor","occ-knight"]],
       ["风格化插画","Grandline Stylized Illustration","画风","0.80","stylized illustration","造型感强的风格化插画，概念图和角色图通用打底。",["anime-illustration","digital-painting","concept-art","anime-painterly"]],
       ["数字厚涂 velithra","Digital Painting velithra","画风","0.80","velithra","柔和融合的数字厚涂笔意，半写实和唯美肖像专用。",["digital-painting","anime-painterly","semi-realistic","brushstrokes"]],
       ["天野式水彩","Yoshitaka Amano Watercolor","质感媒介","0.75","watercolor illustration in the style of yoshitaka amano","纤细线条＋透明水彩的空灵幻想感，梦幻和精灵题材专用。",["watercolor","digital-watercolor","watercolor-bleed","paper-texture","dreamy-pastel","elf"]],
-      ["90 年代动画美学","90s Anime Aesthetic","画风","0.80","90s_anime_aesthetic","90 年代动画的整体美学：赛璐璐、轻微颗粒和偏暖色调。",["retro-90s","cel-animation","retro-film","film-grain"]],
+      ["90 年代动画美学","90s Anime Aesthetic","画风","0.80","90s_anime_aesthetic","90 年代动画的整体美学：赛璐璐、轻微颗粒和偏暖色调。",["retro-90s","cel-animation","retro-film","lens-heavy-grain"]],
       ["苍白水洗暗黑幻想","Pall Wash Dark Fantasy Anime","画风","0.75","pallwash","苍白水洗色调的暗黑幻想，忧郁和哥特题材专用。",["dark-gothic","watercolor","horror","melancholy","dark-fairytale"]],
       ["半写实 Ninjartist","Ninjartist Semi-Realistic","画风","0.80","ninjartist_style","干净利落的半写实动漫风，成熟角色和近景肖像专用。",["semi-realistic","digital-painting","portrait-close"]],
       ["赛博朋克 2077 风","Cyberpunk 2077 Style","画风","0.75","cyberpunk2077","夜之城式的黄黑霓虹和高科技街景，赛博题材专用。",["cyberpunk","city-night","neon","android","cyborg","neon-pop"]],
-      ["官方柔水彩","Krea 2 Official Soft Watercolor","质感媒介","0.80","Art Deco watercolor style","Krea 官方系柔水彩，透明晕染和装饰感，水彩媒介专用。",["watercolor","gouache","digital-watercolor","watercolor-bleed","pastel"]],
+      ["官方柔水彩","Krea 2 Official Soft Watercolor","质感媒介","0.80","Art Deco watercolor style","Krea 官方系柔水彩，透明晕染和装饰感，水彩媒介专用。",["watercolor","gouache","digital-watercolor","watercolor-bleed","pastel","pastel-palette"]],
       ["空灵哥特","Ethereal Gothic","画风","0.75","Etherial Gothic","轻盈空灵的哥特，白纱、蕾丝和暗色浪漫专用。",["dark-gothic","gothic-lolita","vampire","dreamy-pastel","baroque-dark"]],
       ["哥特暗黑幻想电影感","Gothic Dark Fantasy Movie","画风","0.75","Gothic Dark Fantasy movie still","电影剧照式的哥特暗黑幻想，叙事感和压迫感专用。",["dark-gothic","horror","epic","concept-art","mood-tense"]],
       ["MJ 厚涂风 MTP","Midjourney Thick Painting MTP","画风","0.80","MTP_style","Midjourney 式厚涂质感，颜料感强，厚涂媒介时挂、平涂时别开。",["digital-painting","anime-painterly","semi-realistic","brushstrokes","oil-impasto"]],
@@ -2272,7 +2220,7 @@
       ["光线滑杆","Light Slider Krea2","光影","0.60","无","整体光感强弱的滑杆，光线类微调专用，几乎不挑场景。",["backlight","sidelight","window-light","low-key","moon-window"]],
       ["亮度滑杆","Brightness Slider Krea2","光影","0.60","无","整体明暗的滑杆，高调/低调和曝光微调专用。",["high-key","low-key","overcast","studio"]],
       ["余晖光感 Afterlight","Afterlight","光影","0.65","无","日落后余晖的暖色残光，黄昏和蓝调时刻专用。",["sunset-glow","golden-hour","backlight","warm-muted","blue-hour","twilight-purple"]],
-      ["千禧 VHS 模拟感","2000s Analog Core VHS","质感媒介","0.70","无","2000 年代 VHS 录像的噪点、色偏和扫描线，复古影像和 Lo-fi 专用。",["film-photo","polaroid","retro-film","film-grain","lofi"]],
+      ["千禧 VHS 模拟感","2000s Analog Core VHS","质感媒介","0.70","无","2000 年代 VHS 录像的噪点、色偏和扫描线，复古影像和 Lo-fi 专用。",["film-photo","polaroid","retro-film","lens-heavy-grain","lofi"]],
       ["像素画 Krea 2","Krea 2 Pixel Art","质感媒介","0.85","16-bit pixel art","16-bit 像素画专用层，像素媒介时挂，别和写实/厚涂叠。",["pixel-art","halftone"]],
       ["C64 像素风","Commodore 64 Pixel Art","质感媒介","0.85","c64style","Commodore 64 的有限色板像素风，复古游戏感专用。",["pixel-art","retro-90s"]],
       ["角色设定图辅助","Character Sheet Helper","构图氛围","0.70","FBcs","角色设定图/三视图式排布辅助，立绘和设定稿专用。",["full-body","no-crop","centered"]],
@@ -2287,7 +2235,7 @@
       ["佳能 UltraReal 写实","Canon UltraReal","画风","0.80","c2n0n","佳能相机直出式的写实照片感，色彩和锐度偏相机原片。（Krea2 版 Civitai 下载 8,310 次）",["film-photo","semi-realistic"]],
       ["手机摄影滑杆","Elusarca Smartphone Photography Slider","画风","0.80","无","模拟手机随手拍的视角和质感，自拍和生活记录感专用。（Krea2 版 Civitai 下载 6,421 次）",["film-photo","selfie","selfie-angle","lofi"]],
       ["紫色图形海报","Purple Graphics Poster","画风","0.80","无","紫色调的图形海报风，平面构成和印刷感强。（Krea2 版 Civitai 下载 4,918 次）",["retro-poster","pop-art","flat-vector","purple-night"]],
-      ["JPEG 压缩写实","JPEG_Core RAW Realism","画风","0.80","无","带 JPEG 压缩痕迹的原生写实感，老数码照片味。（Krea2 版 Civitai 下载 4,037 次）",["film-photo","lofi","film-grain","polaroid"]],
+      ["JPEG 压缩写实","JPEG_Core RAW Realism","画风","0.80","无","带 JPEG 压缩痕迹的原生写实感，老数码照片味。（Krea2 版 Civitai 下载 4,037 次）",["film-photo","lofi","lens-heavy-grain","polaroid"]],
       ["复古老照片","Retro Vintage Photo","画风","0.80","无","褪色、泛黄的老照片质感，怀旧题材专用。（Krea2 版 Civitai 下载 3,687 次）",["polaroid","film-photo","retro-film","sepia"]],
       ["日常抓拍写实","Casual Snapshot Realism","画风","0.80","candid_snap","不摆拍的日常抓拍写实，街景和生活场景最自然。（Krea2 版 Civitai 下载 3,496 次）",["film-photo","polaroid","lofi","healing"]],
       ["优雅 Niji","Elegance Niji","画风","0.80","无","偏优雅成熟向的 Niji 风，柔光但不甜腻。（Krea2 版 Civitai 下载 3,378 次）",["niji","dreamy-pastel","semi-realistic","woman"]],
@@ -2318,11 +2266,11 @@
       ["西部插画漫画风","Western Illustration/Comic Style","画风","0.80","Illustration","西部题材的插画/漫画风，粗犷线条和复古印刷感。（Krea2 版 Civitai 下载 1,885 次）",["american-comic","flat-vector","retro-poster"]],
       ["wlop 画风","wlop Style","画风","0.80","w10p","wlop 式的唯美半写实数字绘画，精灵和幻想肖像专用。（Krea2 版 Civitai 下载 1,841 次）",["digital-painting","semi-realistic","anime-painterly","elf"]],
       ["风格化 3D","3D Stylized Style Krea 2","画风","0.80","3dc4r1c4tur3","风格化的 3D 卡通渲染，造型夸张、材质光滑。（Krea2 版 Civitai 下载 1,752 次）",["render-3d","concept-art","low-poly"]],
-      ["D&D 绘画风","D&D Painterly","画风","0.80","D&D Painterly","龙与地下城式的绘画风，冒险者和地牢题材专用。（Krea2 版 Civitai 下载 1,739 次）",["digital-painting","epic","dark-gothic","brushstrokes","knight"]],
+      ["D&D 绘画风","D&D Painterly","画风","0.80","D&D Painterly","龙与地下城式的绘画风，冒险者和地牢题材专用。（Krea2 版 Civitai 下载 1,739 次）",["digital-painting","epic","dark-gothic","brushstrokes","occ-knight"]],
       ["Butch 卡通风","General Butch Style","画风","0.80","无","Butch Hartman 式的美式卡通造型，线条利落、表情夸张。（Krea2 版 Civitai 下载 1,705 次）",["american-comic","flat-vector","chibi"]],
       ["KreaShizuka 画风","KreaShizuka","画风","0.80","Bradhamel art style","Shizuka 系的个人画风层，动漫插画向。（Krea2 版 Civitai 下载 1,682 次）",["anime-illustration","digital-painting"]],
       ["监控摄像头风","CCTV Room","画风","0.80","cctvfootage","监控录像式的广角、低清和时间戳感，悬疑和室内场景专用。（Krea2 版 Civitai 下载 1,675 次）",["film-photo","lofi","screen-glow","horror"]],
-      ["Cosplay 写实风","Cosplay-ANIMA-krea2","画风","0.80","无","把角色往真人 Cosplay 照片方向推的写实层。（Krea2 版 Civitai 下载 1,646 次）",["film-photo","semi-realistic","catgirl","maid"]],
+      ["Cosplay 写实风","Cosplay-ANIMA-krea2","画风","0.80","无","把角色往真人 Cosplay 照片方向推的写实层。（Krea2 版 Civitai 下载 1,646 次）",["film-photo","semi-realistic","catgirl","occ-maid"]],
       ["DC 科幻风","DC Sci-Fi","画风","0.80","DCSC1F1.","DC 式的科幻概念风，太空舱和未来都市专用。（Krea2 版 Civitai 下载 1,640 次）",["cyberpunk","concept-art","epic","spaceship"]],
       ["蓝衣骑兵漫画风","Comic Style Les Tuniques Bleues","画风","0.80","comic style","法式漫画《蓝衣骑兵》的复古漫画风。（Krea2 版 Civitai 下载 1,629 次）",["american-comic","flat-vector","retro-poster"]],
       ["新中式唐装汉服","neo_tangzhuang Style","服装质感","0.60","neo_tangzhuang","新中式唐装/汉服的服装层，盘扣、交领和现代改良款式专用。（Krea2 版 Civitai 下载 1,614 次）",["guofeng","hanfu","cheongsam"]],
@@ -2340,12 +2288,12 @@
       ["哭喊崩溃表情","Sobbing Scream Expression","角色外貌","0.65","agony, sad expression, sobbing scream, frowning, crying","哭喊、崩溃大哭的强表情层，悲伤剧情图专用。（Krea2 版 Civitai 下载 2,184 次）",["teary","melancholy","surprised"]],
       ["嫌弃表情","Disgusted Expression","角色外貌","0.65","disgusted expression, wrinkled nose, narrow eyes, frowning","皱鼻、眯眼的嫌弃表情层，吐槽和喜剧图专用。（Krea2 版 Civitai 下载 2,078 次）",["pout","serious","determined"]],
       ["紫梦摄影光","Purple Dreams Photography","光影","0.65","无","紫色梦境般的摄影光感，夜景和氛围人像专用。（Krea2 版 Civitai 下载 4,501 次）",["soft-glow","purple-night","dreamy-pastel","film-photo"]],
-      ["紫调颗粒摄影","Purple Grainy Photography","光影","0.65","无","紫色调加胶片颗粒的摄影感，Lo-fi 和夜景专用。（Krea2 版 Civitai 下载 3,565 次）",["film-grain","purple-night","film-photo","lofi","neon"]],
+      ["紫调颗粒摄影","Purple Grainy Photography","光影","0.65","无","紫色调加胶片颗粒的摄影感，Lo-fi 和夜景专用。（Krea2 版 Civitai 下载 3,565 次）",["lens-heavy-grain","purple-night","film-photo","lofi","neon"]],
       ["暖光滑杆","Warm Light Slider","光影","0.65","无","整体暖光强弱的滑杆，黄昏、烛光和室内暖光微调。（Krea2 版 Civitai 下载 3,458 次）",["warm-muted","golden-hour","candlelight","sunset-glow"]],
       ["电影暗光","Cinematic Dark Lighting","光影","0.65","A dimly lit scene featuring","电影式的低照度暗光，压暗环境、突出主体。（Krea2 版 Civitai 下载 2,366 次）",["low-key","teal-orange","moonlight","silhouette"]],
       ["电影剧照感","Cinematic Movie Still","光影","0.65","cinematic movie still","电影剧照式的光影和构图，叙事单图专用。（Krea2 版 Civitai 下载 2,333 次）",["teal-orange","wide-shot","concept-art","low-key"]],
       ["热病梦境氛围","Fever Dream Mood","光影","0.65","无","发热梦境般的迷离光感，超现实和恍惚氛围专用。（Krea2 版 Civitai 下载 2,028 次）",["soft-glow","psychedelic","mood-dreamlike","bioluminescent"]],
-      ["复古胶片照片","Vintage Film Photo","光影","0.65","无","老胶片的色偏和颗粒，怀旧照片专用。（Krea2 版 Civitai 下载 1,957 次）",["retro-film","film-grain","polaroid","film-photo"]],
+      ["复古胶片照片","Vintage Film Photo","光影","0.65","无","老胶片的色偏和颗粒，怀旧照片专用。（Krea2 版 Civitai 下载 1,957 次）",["retro-film","lens-heavy-grain","polaroid","film-photo"]],
       ["夜幕降临","AfterDark","光影","0.65","无","入夜后的低光氛围，夜景和都市夜色专用。（Krea2 版 Civitai 下载 1,601 次）",["moonlight","low-key","neon","city-night"]],
       ["真第一人称视角","True First-Person POV","构图氛围","0.65","true first-person POV","真正的主观第一人称视角，能看到自己的手和身体边缘。（Krea2 版 Civitai 下载 3,336 次）",["pov","selfie-angle"]],
       ["POV 视角滑杆","POV Slider","构图氛围","0.65","无","调节第一人称代入感强弱的滑杆。（Krea2 版 Civitai 下载 2,751 次）",["pov","selfie-angle","eye-level"]],
@@ -2360,11 +2308,11 @@
       ["写实皮肤纹理","Krea 2 Realistic Skin Texture","细节增强","0.50","inline-skin-lora, detailed skin texture","真实皮肤纹理层，去塑料感，写实近景专用。（Krea2 版 Civitai 下载 3,456 次）",["semi-realistic","film-photo","close-up","glossy"]],
       ["美颜细节器","Detailer - Beauty for Krea2","细节增强","0.50","无","偏美颜向的细节增强，五官和皮肤一起变精致。（Krea2 版 Civitai 下载 3,280 次）",["sharp-eyes","detailed-hair","glossy","gentle-smile"]],
       ["Detailifier 细节化","Detailifier","细节增强","0.50","d3t41l1f13r","老牌细节化层，全图细节密度一起提。（Krea2 版 Civitai 下载 2,917 次）",["sharp-eyes","detailed-hair","lace-detail"]],
-      ["细节与景深滑杆","Detail Enhancement & DoF Slider","细节增强","0.50","无","细节增强加景深调节的二合一滑杆，虚化幅度可控。（Krea2 版 Civitai 下载 2,794 次）",["shallow-dof","foreground-bokeh","sharp-eyes","sharp-subject"]],
+      ["细节与景深滑杆","Detail Enhancement & DoF Slider","细节增强","0.50","无","细节增强加景深调节的二合一滑杆，虚化幅度可控。（Krea2 版 Civitai 下载 2,794 次）",["lens-shallow-dof","lens-shallow-dof","sharp-eyes","sharp-subject"]],
       ["真实皮肤（去合成感）","Real Skin (Less Synthetic)","细节增强","0.50","无","去掉 AI 合成感的皮肤层，面部更像真人照片。（Krea2 版 Civitai 下载 2,757 次）",["semi-realistic","film-photo","portrait-close"]],
       ["兽人增强","Furry Enhancer","画风","0.80","无","兽人/毛茸茸角色的增强层，兽耳娘和兽人题材专用。（Krea2 版 Civitai 下载 2,509 次）",["catgirl","foxgirl","wolfgirl","bunnygirl"]],
       ["美颜＋写实眼睛","Beauty Enhancer + Realistic Eyes","细节增强","0.50","无","美颜加写实眼球的二合一增强，特写和自拍专用。（Krea2 版 Civitai 下载 2,127 次）",["sharp-eyes","star-eyes","amber-eyes","glossy","close-up"]],
-      ["VHS 录像核心","VHS_CORE","质感媒介","0.75","无","VHS 录像带的噪点、色偏和扫描线，复古影像专用。（Krea2 版 Civitai 下载 1,652 次）",["film-photo","polaroid","retro-film","film-grain","lofi"]],
+      ["VHS 录像核心","VHS_CORE","质感媒介","0.75","无","VHS 录像带的噪点、色偏和扫描线，复古影像专用。（Krea2 版 Civitai 下载 1,652 次）",["film-photo","polaroid","retro-film","lens-heavy-grain","lofi"]],
       ["DC 广袤远景","DC Vast Expanse","背景场景","0.60","DCVSTEXP.","广袤无垠的大远景场景层，沙漠、海面和天空专用。（Krea2 版 Civitai 下载 2,361 次）",["desert","ocean","clouds","wide-shot"]],
       ["未完工地下室","Unfinished Dirty Basement","背景场景","0.60","Locations_UnfinishedBasement","未装修完的脏乱地下室场景，悬疑和恐怖题材专用。（Krea2 版 Civitai 下载 691 次）",["horror","bedroom","low-key"]],
       ["日式教室背景","Japanese Classroom Background","背景场景","0.60","JapCla","日式教室的背景层，课桌、黑板和窗光密度专用。（Krea2 版 Civitai 下载 626 次）",["classroom","student","school-uniform"]],
@@ -2391,13 +2339,13 @@
         ["POV Slider", ["lens-standard-50","lens-wide-24"]],
         ["Female POV", ["lens-standard-50","lens-portrait-85"]],
         ["First-Person Camera", ["lens-wide-24","lens-ccd"]],
-        ["Japanese Classroom", ["int-classroom-desks"]],
+        ["Japanese Classroom", ["classroom"]],
         ["Visual Novel Backgrounds", ["int-desk-clutter","int-library-desks","int-sofa-living"]],
         ["Furry Enhancer", ["fantasy-cat-ears","fantasy-fox-ears","fantasy-wolf-ears","fantasy-cat-tail","fantasy-fox-tails"]],
         ["Character Sheet Helper", ["lens-standard-50"]],
         ["Cinematic Shot", ["lens-anamorphic","lens-tele-200","lens-cinema-film"]],
-        ["Background Detail Enhancer", ["int-bookshelf-wall","int-library-desks","int-desk-clutter","int-study-lamp"]],
-        ["Ghibli", ["era-fairy-kingdom","fest-picnic","fantasy-deer-companion"]],
+        ["Background Detail Enhancer", ["library","int-library-desks","int-desk-clutter","int-study-lamp"]],
+        ["Ghibli", ["era-fairy-kingdom","garden-party","fantasy-deer-ears-tail"]],
         ["Granblue", ["fantasy-dragon-horns","occ-knight","era-fairy-kingdom"]],
         ["Mythic Fantasy", ["fantasy-angel-wings","fantasy-halo","occ-priestess","occ-queen"]],
         ["Cyberpunk 2077", ["era-cyber-city","era-future-tokyo","fantasy-android-seams"]],
@@ -2882,7 +2830,7 @@
       var fillRow = document.getElementById("fillRow");
       if (miss.length){
         fillRow.style.display = "flex";
-        document.getElementById("fillNote").textContent = "还有 " + miss.length + " 个类别未选：" + miss.map(function(c){ return c.title; }).join("、") + " — 可一键智能补齐，只挑不和已选打架的";
+        document.getElementById("fillNote").textContent = "还有 " + miss.length + " 个类别未选：" + miss.map(function(c){ return c.title; }).join("、") + " — 点上方「智能补齐」可一键补上";
       } else {
         fillRow.style.display = "none";
       }
@@ -2965,7 +2913,6 @@
       var left = detectConflicts({}).filter(function(c){ return c.sev === "hard"; }).length;
       showToast(left ? "已智能随机一组（仍有 " + left + " 处硬冲突，见匹配检查）" : "已智能随机一组，无硬冲突");
     });
-    document.getElementById("fixAllBtn").addEventListener("click", fixAllConflicts);
     document.getElementById("fixAllBtnPanel").addEventListener("click", fixAllConflicts);
     /* 只给「还没有任何选择」的类别随机生成，已选类别不动；避雷项不参与（与随机组合一致） */
     function missingCats(){
@@ -2978,7 +2925,6 @@
       showToast("已智能补齐 " + miss.length + " 个未选类别（按已选内容避开冲突）");
     }
     document.getElementById("fillMissingBtn").addEventListener("click", fillMissing);
-    document.getElementById("fillMissingBtnOut").addEventListener("click", fillMissing);
     document.getElementById("clearAllBtn").addEventListener("click", function(){
       CATS.forEach(function(c){ state[c.id].clear(); });
       syncAll(); render();
@@ -3030,12 +2976,6 @@
     document.getElementById("copyCnBtn").addEventListener("click", function(){ copyText(lastCn, "中文提示词已复制"); });
     document.getElementById("copyBothBtn").addEventListener("click", function(){
       copyText((lastEn ? "EN:\n" + lastEn : "") + (lastCn ? "\n\n中文：\n" + lastCn : ""), "两版提示词已复制");
-    });
-    document.getElementById("copyLoraNamesBtn").addEventListener("click", function(){
-      var act = activeLoraPicks();
-      if (!act.length){ showToast(lastLoraPicks.length ? "已加入的 LoRA 为空（全被取消了），先点卡片重新加入" : "还没有可复制的 LoRA，先选几项生成提示词"); return; }
-      var names = act.map(function(p){ var v = loraVerified(p.r.idx); return p.r.L[0] + " (" + p.r.L[1] + ")" + (v ? " · 文件 " + v.file + " · 下载 " + loraDlUrl(v) : ""); });
-      copyText(names.join("\n"), "已选 LoRA 已复制（带真实文件名和下载链接，共 " + names.length + " 个）");
     });
     document.getElementById("exportLoraBtn").addEventListener("click", function(){
       var act = activeLoraPicks();
