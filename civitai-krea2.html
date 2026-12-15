@@ -959,6 +959,60 @@ function amdFetch(cfg, path, payload, timeoutMs) {
     throw err;
   });
 }
+function amdFetchStream(cfg, payload) {
+  var ctl = ("AbortController" in window) ? new AbortController() : null;
+  var idleTimer = null, totalTimer = null;
+  function armIdle() {
+    if (!ctl) return;
+    if (idleTimer) clearTimeout(idleTimer);
+    idleTimer = setTimeout(function() { ctl.abort(); }, 90000);
+  }
+  if (ctl) totalTimer = setTimeout(function() { ctl.abort(); }, 300000);
+  armIdle();
+  var opts = { method: "POST", headers: { "Authorization": "Bearer " + cfg.key, "Content-Type": "application/json" }, body: JSON.stringify(payload) };
+  if (ctl) opts.signal = ctl.signal;
+  return fetch(cfg.base + "/chat/completions", opts).then(function(res) {
+    if (!res.ok || !res.body || !res.body.getReader) {
+      return res.text().then(function(t) {
+        var body = null; try { body = JSON.parse(t); } catch (e) {}
+        if (idleTimer) clearTimeout(idleTimer); if (totalTimer) clearTimeout(totalTimer);
+        var hint = (res.status === 502 || res.status === 503 || res.status === 504) ? "AMD 网关或中转上游暂时不可用" : amdErrorText({ status: res.status, body: body });
+        var e = new Error(hint + "（HTTP " + res.status + "）"); e.status = res.status; throw e;
+      });
+    }
+    var reader = res.body.getReader();
+    var decoder = new TextDecoder();
+    var buf = "", content = "";
+    function pump() {
+      return reader.read().then(function(part) {
+        if (part.done) {
+          if (idleTimer) clearTimeout(idleTimer); if (totalTimer) clearTimeout(totalTimer);
+          return content;
+        }
+        armIdle();
+        buf += decoder.decode(part.value, { stream: true });
+        var lines = buf.split("\n");
+        buf = lines.pop();
+        lines.forEach(function(line) {
+          line = line.trim();
+          if (line.indexOf("data:") !== 0) return;
+          var data = line.slice(5).trim();
+          if (!data || data === "[DONE]") return;
+          try {
+            var j = JSON.parse(data);
+            var d = j.choices && j.choices[0] && j.choices[0].delta;
+            if (d && typeof d.content === "string") content += d.content;
+          } catch (e) {}
+        });
+        return pump();
+      });
+    }
+    return pump();
+  }, function(err) {
+    if (idleTimer) clearTimeout(idleTimer); if (totalTimer) clearTimeout(totalTimer);
+    throw err;
+  });
+}
 function amdErrorText(r) {
   if (r && r.body && r.body.detail) return r.body.detail;
   if (r && r.body && r.body.error) return typeof r.body.error === "string" ? r.body.error : (r.body.error.message || JSON.stringify(r.body.error).slice(0, 160));
@@ -1023,8 +1077,8 @@ function normalizeAnalysis(obj) {
   if (!out.optimized_zh && out.summary_zh) out.optimized_zh = out.summary_zh;
   return out;
 }
-function amdAnalyzeOnce(cfg, item, model) {
-  var useVision = cfg.vision || !item.prompt;
+function amdAnalyzeOnce(cfg, item, model, forceText) {
+  var useVision = !forceText && (cfg.vision || !item.prompt);
   var content;
   if (useVision) {
     content = [
@@ -1036,21 +1090,16 @@ function amdAnalyzeOnce(cfg, item, model) {
   }
   var payload = {
     model: useVision ? "Qwen3.8-27B" : model,
-    temperature: 0.3, max_tokens: 2200,
+    temperature: 0.3, max_tokens: 1600, stream: true,
     messages: [
       { role: "system", content: ANA_SYSTEM },
       { role: "user", content: content }
     ]
   };
-  return amdFetch(cfg, "/chat/completions", payload, 220000).then(function(r) {
-    if (!r.ok) {
-      var hint = (r.status === 502 || r.status === 503 || r.status === 504) ? "AMD 网关或中转上游暂时不可用" : amdErrorText(r);
-      var e = new Error(hint + "（HTTP " + r.status + "）"); e.status = r.status; throw e;
-    }
-    var txt = r.body && r.body.choices && r.body.choices[0] && r.body.choices[0].message ? r.body.choices[0].message.content : "";
+  return amdFetchStream(cfg, payload).then(function(txt) {
     var obj = normalizeAnalysis(extractJson(txt));
     if (!obj) throw new Error("模型返回的不是可解析的拆解结果");
-    return { analysis: obj, model: payload.model };
+    return { analysis: obj, model: payload.model, vision: useVision };
   });
 }
 function analyzeAsset(id, opts) {
@@ -1072,21 +1121,24 @@ function analyzeAsset(id, opts) {
   render(); if (state.selectedId != null) renderDetail();
   var chain = [cfg.model || "Qwen4-35B-A3B"].concat(AMD_FALLBACKS.filter(function(m) { return m !== cfg.model; }));
   if (cfg.vision || !a.snapshot.prompt) chain = ["Qwen3.8-27B"];
-  var attempt = function(i, retried) {
-    return amdAnalyzeOnce(cfg, a.snapshot, chain[i]).catch(function(err) {
+  var textChain = [cfg.model || "Qwen4-35B-A3B"].concat(AMD_FALLBACKS.filter(function(m) { return m !== cfg.model; }));
+  var attempt = function(i, retried, forceText) {
+    var list = forceText ? textChain : chain;
+    return amdAnalyzeOnce(cfg, a.snapshot, list[i], forceText).catch(function(err) {
       var st = err && err.status;
       var transient = st === 502 || st === 503 || st === 504 || !st;
       if (transient && !retried) {
-        return new Promise(function(res) { setTimeout(res, 3000); }).then(function() { return attempt(i, true); });
+        return new Promise(function(res) { setTimeout(res, 3000); }).then(function() { return attempt(i, true, forceText); });
       }
-      if (i + 1 < chain.length) return attempt(i + 1, false);
+      if (i + 1 < list.length) return attempt(i + 1, false, forceText);
+      if (!forceText && a.snapshot.prompt) return attempt(0, false, true);
       throw err;
     });
   };
   return attempt(0).then(function(res) {
     a.analysis = res.analysis;
     a.analysisAt = new Date().toISOString();
-    a.analysisModel = res.model + ((cfg.vision || !a.snapshot.prompt) ? "（看图）" : "");
+    a.analysisModel = res.model + (res.vision ? "（看图）" : "");
     saveAssets();
     delete state.analyzing[id];
     if (!opts.quiet) notify("AMD 分析完成，拆解和优化版已存进资产");
