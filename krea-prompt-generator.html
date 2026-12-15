@@ -3006,5 +3006,48 @@
       syncAll(); render();
     })();
     </script>
+    <script>
+    /* 资产库交接：C站 Krea2 热门新图的资产库分析后送来的优化版提示词 */
+    (function(){
+      var raw = null;
+      try { raw = localStorage.getItem("krea2-handoff-v1"); } catch(e) {}
+      if (!raw) return;
+      var h = null;
+      try { h = JSON.parse(raw); } catch(e) {}
+      if (!h || !h.en) return;
+      function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+      var bar = document.createElement("div");
+      bar.setAttribute("role", "region");
+      bar.setAttribute("aria-label", "资产库送来的优化版提示词");
+      bar.style.cssText = "max-width:1240px;margin:14px auto 0;padding:0 16px;";
+      bar.innerHTML =
+        '<div style="background:var(--panel);border:1.5px solid var(--accent);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)">' +
+        '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><strong style="font-family:\'Noto Serif SC\',serif;font-size:16px">资产库送来的优化版提示词</strong>' +
+        '<span style="color:var(--ink-soft);font-size:12.5px">来自 C站 Krea2 热门新图 · 资产库 AMD 分析' + (h.source ? " · " + esc(h.source) : "") + '</span></div>' +
+        '<p style="margin:8px 0 0;font-size:13px;color:var(--ink-soft)">这是 AMD 拆解原图后给出的优化版。复制英文版可直接喂 Krea 2，也可以照着中文对照在本工具里点选改出自己的版本。</p>' +
+        '<div style="margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word">' + esc(h.en) + '</div>' +
+        (h.zh ? '<div style="margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink)">中文对照：' + esc(h.zh) + '</div>' : "") +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
+        '<button type="button" id="handoff-copy-en" style="border:0;background:var(--accent);color:var(--accent-ink);border-radius:999px;font:inherit;font-size:13.5px;font-weight:700;padding:8px 16px;cursor:pointer;min-height:38px">复制英文提示词</button>' +
+        (h.zh ? '<button type="button" id="handoff-copy-zh" style="border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;font:inherit;font-size:13.5px;font-weight:600;padding:8px 16px;cursor:pointer;min-height:38px">复制中文对照</button>' : "") +
+        '<button type="button" id="handoff-close" style="border:1px solid var(--line);background:var(--panel);color:var(--ink-soft);border-radius:999px;font:inherit;font-size:13.5px;padding:8px 16px;cursor:pointer;min-height:38px">收起并清除</button>' +
+        '<span id="handoff-msg" style="align-self:center;font-size:13px;color:var(--ok)"></span></div></div>';
+      var wrap = document.querySelector(".wrap");
+      if (wrap && wrap.firstChild) wrap.insertBefore(bar, wrap.firstChild);
+      else document.body.insertBefore(bar, document.body.firstChild);
+      function cp(text, msg){
+        function done(ok){ document.getElementById("handoff-msg").textContent = ok ? msg : "复制失败，请长按文本手动复制"; }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+        else done(false);
+      }
+      document.getElementById("handoff-copy-en").addEventListener("click", function(){ cp(h.en, "已复制英文提示词"); });
+      var zhBtn = document.getElementById("handoff-copy-zh");
+      if (zhBtn) zhBtn.addEventListener("click", function(){ cp(h.zh, "已复制中文对照"); });
+      document.getElementById("handoff-close").addEventListener("click", function(){
+        try { localStorage.removeItem("krea2-handoff-v1"); } catch(e) {}
+        bar.remove();
+      });
+    })();
+    </script>
   </body>
 </html>

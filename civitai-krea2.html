@@ -128,6 +128,49 @@
   .promptbox.neg{color:var(--ink-2);max-height:140px}
   .copybtn{margin-top:10px;width:100%}
 
+  /* ---------- 资产库 ---------- */
+  .pill.inasset{background:var(--accent);color:#fff}
+  .pill.inasset:hover{background:var(--accent-deep)}
+  .pill:disabled{opacity:.5;cursor:default}
+  .assetbar{display:none;margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .assetbar.open{display:block}
+  .assetbar h2{font-family:var(--serif);font-size:17px;margin:0 0 4px}
+  .assetbar .hint{color:var(--ink-2);font-size:13px;margin:0}
+  .assettools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .assettools .pill{border:1px solid var(--line);background:var(--surface)}
+  .assettools .pill.accent{border-color:var(--accent);background:var(--accent);color:#fff}
+  .assetmeta{color:var(--ink-3);font-size:12.5px;margin-top:8px}
+  .progress{height:8px;background:var(--surface-2);border-radius:999px;margin-top:10px;overflow:hidden;display:none}
+  .progress.open{display:block}
+  .progress i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s}
+  .settings{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+  .settings.open{display:block}
+  .settings .frow{display:grid;gap:4px;margin-top:10px}
+  .settings label{font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  .settings input,.settings select{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px;width:100%}
+  .settings .f2{display:grid;gap:10px}
+  @media (min-width:720px){.settings .f2{grid-template-columns:1fr 1fr}}
+  .settings .checkrow{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink)}
+  .settings .checkrow input{width:18px;height:18px;min-height:0;accent-color:var(--accent)}
+  .apistatus{display:none;margin-top:10px;font-size:13px;border-radius:10px;padding:9px 12px;line-height:1.55}
+  .apistatus.show{display:block}
+  .apistatus.ok{background:#eef7e6;color:#2e5b12}
+  .apistatus.err{background:#fdeceb;color:#8c1d12}
+  .apistatus.info{background:var(--surface-2);color:var(--ink-2)}
+  .ana{margin-top:6px}
+  .ana .sum{font-size:13px;color:var(--ink);background:var(--surface-2);border-radius:10px;padding:9px 11px;line-height:1.6}
+  .ana dl{display:grid;gap:5px;margin:10px 0 0}
+  .ana dt{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--ink-3)}
+  .ana dd{margin:0;font-size:13px;color:var(--ink);line-height:1.6}
+  .tagchips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .tagchip{background:var(--surface-2);border-radius:999px;padding:3px 9px;font-size:11.5px;color:var(--ink-2)}
+  .snippet{display:flex;gap:6px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px}
+  .snippet code{flex:1;font-family:var(--mono);font-size:11.5px;line-height:1.55;word-break:break-word}
+  .snippet button{flex:none;border:0;background:var(--surface-2);border-radius:999px;font:inherit;font-size:11.5px;font-weight:600;padding:5px 10px;cursor:pointer;min-height:28px}
+  .risklist{margin:6px 0 0;padding-left:18px;font-size:13px;color:#8c4a12;line-height:1.6}
+  .spin{display:inline-block;width:13px;height:13px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);font-size:13.5px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:88vw;text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{margin-top:56px;color:var(--ink-3);font-size:13px}
@@ -140,7 +183,7 @@
     <header class="top">
       <div class="brand">CIVITAI · KREA 2</div>
       <h1>C站 Krea2 热门新图</h1>
-      <p class="sub">每天自动从 Civitai 拉取 Krea 2 / Krea 2 Turbo 的日、周、月热门榜（按 Most Reactions 排序），图和提示词都是作者公开的原版，点开就能复制提示词喂回 Krea 2。图片均为 Civitai 官方 CDN 直链，下载、打开原图都和普通网站一样。<span class="upd" id="upd"></span></p>
+      <p class="sub">每天自动从 Civitai 拉取 Krea 2 / Krea 2 Turbo 的日、周、月热门榜（按 Most Reactions 排序），图和提示词都是作者公开的原版，点开就能复制提示词喂回 Krea 2。看中哪张点「＋资产库」一键入库，资产库会把图、提示词和参数整份存下来（掉出榜单也不丢），还能接入 AMD 模型 API 拆解提示词、给出优化版。图片均为 Civitai 官方 CDN 直链，下载、打开原图都和普通网站一样。<span class="upd" id="upd"></span></p>
     </header>
 
     <div class="controls">
@@ -153,6 +196,7 @@
         <div class="seg" role="tablist" aria-label="视图切换">
           <button type="button" id="view-feed" aria-pressed="true">榜单</button>
           <button type="button" id="view-fav" aria-pressed="false">我的收藏</button>
+          <button type="button" id="view-assets" aria-pressed="false">资产库</button>
         </div>
       </div>
       <div class="chiprow" id="periodrow">
@@ -165,6 +209,69 @@
       </div>
       <p class="note" id="filternote"></p>
     </div>
+
+    <section class="assetbar" id="assetbar" aria-label="资产库工具">
+      <h2>我的资产库</h2>
+      <p class="hint">入库的图会把提示词、参数和资源整份保存在这台设备的浏览器里，掉出榜单也不丢。分析结果也存在资产里，不会重复花额度。换设备前先导出一份备份。</p>
+      <div class="assettools">
+        <button type="button" class="pill accent" id="batch-analyze">批量分析未分析的</button>
+        <button type="button" class="pill" id="batch-stop" style="display:none">停止批量</button>
+        <button type="button" class="pill" id="settings-toggle" aria-expanded="false">AMD 接口设置</button>
+        <button type="button" class="pill" id="asset-export">导出资产库</button>
+        <button type="button" class="pill" id="asset-import-btn">导入资产库</button>
+        <input type="file" id="asset-import" accept=".json,application/json" style="display:none" aria-label="导入资产库 JSON 文件" />
+        <button type="button" class="pill" id="asset-clear">清空资产库</button>
+      </div>
+      <div class="chiprow" id="assetfilterrow">
+        <button type="button" class="chip" data-afilter="all" aria-pressed="true">全部资产</button>
+        <button type="button" class="chip" data-afilter="analyzed" aria-pressed="false">已分析</button>
+        <button type="button" class="chip" data-afilter="pending" aria-pressed="false">未分析</button>
+        <button type="button" class="chip" data-asort="added" aria-pressed="true">按入库时间</button>
+        <button type="button" class="chip" data-asort="hearts" aria-pressed="false">按爱心数</button>
+      </div>
+      <div class="progress" id="batch-progress"><i id="batch-bar" style="width:0%"></i></div>
+      <p class="assetmeta" id="asset-meta"></p>
+
+      <div class="settings" id="amd-settings">
+        <p class="hint" style="margin:0">资产库用 AMD 的模型接口分析提示词：把原词拆成风格、镜头、主体、姿势动作、场景道具、光线材质、图中文字七块，给出可复用片段、翻车提醒和优化版提示词。Key 只存在你这台设备的浏览器里，不上传、不进导出文件。</p>
+        <div class="frow">
+          <label for="amd-preset">接入方式</label>
+          <select id="amd-preset">
+            <option value="relay">AMD Token Factory（经中转，推荐）</option>
+            <option value="direct">自建模型 API 直连（vLLM 实例地址）</option>
+            <option value="custom">自定义 OpenAI 兼容接口</option>
+          </select>
+        </div>
+        <div class="frow">
+          <label for="amd-base">接口地址（Base URL）</label>
+          <input id="amd-base" type="url" inputmode="url" placeholder="https://你的中转地址:26447/v1" autocomplete="off" />
+        </div>
+        <div class="f2">
+          <div class="frow">
+            <label for="amd-key">AMD API Key</label>
+            <input id="amd-key" type="password" placeholder="rc- 开头的 Token Factory 密钥" autocomplete="off" />
+          </div>
+          <div class="frow">
+            <label for="amd-model">分析模型（读提示词）</label>
+            <select id="amd-model">
+              <option value="Qwen4-35B-A3B">Qwen4-35B-A3B（中文拆解稳）</option>
+              <option value="DeepSeek-V4-Flash">DeepSeek-V4-Flash（快）</option>
+              <option value="Qwen3.8-27B">Qwen3.8-27B</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow">
+          <label class="checkrow"><input type="checkbox" id="amd-vision" /> 看图分析：让模型同时看图核对提示词（Qwen3.8-27B，慢一些；作者没公开提示词的图靠它反推）</label>
+        </div>
+        <div class="assettools">
+          <button type="button" class="pill accent" id="amd-save">保存配置</button>
+          <button type="button" class="pill" id="amd-test">测试连接</button>
+          <button type="button" class="pill" id="amd-clear">清除配置</button>
+        </div>
+        <p class="apistatus" id="amd-status" role="status"></p>
+        <p class="hint">为什么要中转：AMD 接口不允许网页直接跨域调用，浏览器会被拦。中转只转发请求、不存你的 Key。额度提醒：Token Factory 免费档每天 5 点、和 GPU 实例共用，一次分析只花极小一部分；分析结果会缓存，重复点开不重复花钱。没填 Key 时也能用「本地拆解」按规则粗拆。</p>
+      </div>
+    </section>
 
     <section id="hero"></section>
     <div class="grid" id="grid" aria-live="polite"></div>
@@ -190,6 +297,10 @@
 "use strict";
 var PAGE_SIZE = 24;
 var FAV_KEY = "civitai-krea2-favorites";
+var ASSET_KEY = "civitai-krea2-assets-v1";
+var AMD_CFG_KEY = "civitai-krea2-amd-v1";
+var HANDOFF_KEY = "krea2-handoff-v1";
+var AMD_DEFAULT_BASE = ""; /* 中转 HTTPS 就绪后预置到这里 */
 var PERIODS = [ {v:"day",label:"今日榜"}, {v:"week",label:"本周榜"}, {v:"month",label:"本月榜"} ];
 var SORTS = [ {v:"rank",label:"热度名次"}, {v:"newest",label:"最新发布"}, {v:"hearts",label:"最多爱心"}, {v:"comments",label:"最多评论"} ];
 var MODELS = ["", "Krea 2", "Krea 2 Turbo"];
@@ -197,7 +308,9 @@ var MODELS = ["", "Krea 2", "Krea 2 Turbo"];
 var state = {
   data: null, view: "feed", period: "day", sort: "rank",
   baseModel: "", hideCastles: true, q: "", page: 1,
-  favs: loadFavs(), selectedId: null
+  favs: loadFavs(), selectedId: null,
+  assets: loadAssets(), afilter: "all", asort: "added",
+  analyzing: {}, batchStop: false
 };
 
 function loadFavs() {
@@ -216,6 +329,68 @@ function toggleFav(id) {
   else { state.favs.unshift(id); notify("已加入我的收藏"); }
   saveFavs(); render();
   if (state.selectedId != null) renderDetail();
+}
+
+/* ------------------------------- 资产库存储 ------------------------------- */
+function loadAssets() {
+  try {
+    var v = JSON.parse(localStorage.getItem(ASSET_KEY) || "[]");
+    if (!Array.isArray(v)) return [];
+    return v.filter(function(a) { return a && typeof a.civitaiId === "number" && a.snapshot; });
+  } catch (e) { return []; }
+}
+function saveAssets() {
+  try {
+    localStorage.setItem(ASSET_KEY, JSON.stringify(state.assets));
+    return true;
+  } catch (e) {
+    notify("资产库保存失败：浏览器本地空间满了，先导出备份再删一些资产");
+    return false;
+  }
+}
+function assetById(id) {
+  var found = null;
+  state.assets.forEach(function(a) { if (a.civitaiId === id) found = a; });
+  return found;
+}
+function inAssets(id) { return !!assetById(id); }
+function snapshotOf(item) {
+  var s = {};
+  ["civitaiId","username","postId","baseModel","width","height","prompt","negativePrompt",
+   "seed","steps","sampler","cfgScale","resources","likeCount","heartCount","laughCount",
+   "commentCount","reactions","isCastle","sourceUrl","thumbUrl","largeUrl","pageUrl","createdAt"]
+    .forEach(function(k) { s[k] = item[k] == null ? null : item[k]; });
+  return s;
+}
+function addToAssets(item, silent) {
+  if (!item) return false;
+  if (inAssets(item.civitaiId)) { if (!silent) notify("已经在资产库里了"); return false; }
+  state.assets.unshift({
+    civitaiId: item.civitaiId, addedAt: new Date().toISOString(),
+    snapshot: snapshotOf(item), analysis: null, analysisAt: null, analysisModel: null, local: null
+  });
+  if (!saveAssets()) { state.assets.shift(); return false; }
+  if (!silent) notify("已一键添加到资产库，去「资产库」页签分析提示词");
+  return true;
+}
+function removeAsset(id) {
+  var i = state.assets.findIndex(function(a) { return a.civitaiId === id; });
+  if (i < 0) return;
+  state.assets.splice(i, 1);
+  saveAssets();
+  notify("已从资产库移除");
+}
+function toggleAsset(id) {
+  if (inAssets(id)) removeAsset(id);
+  else {
+    var item = findItem(id);
+    if (item) addToAssets(item);
+  }
+  render();
+  if (state.selectedId != null) renderDetail();
+}
+function assetBytes() {
+  try { return (localStorage.getItem(ASSET_KEY) || "").length; } catch (e) { return 0; }
 }
 
 function esc(s) {
@@ -314,7 +489,27 @@ function statsHtml(item) {
 }
 function rankOf(item) { return item.ranks ? item.ranks[state.period] : null; }
 
+function assetList() {
+  var list = state.assets.slice();
+  if (state.afilter === "analyzed") list = list.filter(function(a) { return !!a.analysis; });
+  if (state.afilter === "pending") list = list.filter(function(a) { return !a.analysis; });
+  var q = state.q.trim().toLowerCase();
+  if (q) {
+    list = list.filter(function(a) {
+      var s = a.snapshot, an = a.analysis || {};
+      var hay = ((s.username || "") + " " + (s.prompt || "") + " " + (s.baseModel || "") + " " +
+        (an.summary_zh || "") + " " + (an.style || "") + " " + (an.subject || "") + " " +
+        (an.scene_props || "") + " " + (an.optimized_en || "")).toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+  }
+  if (state.asort === "hearts") list.sort(function(a, b) { return (b.snapshot.heartCount || 0) - (a.snapshot.heartCount || 0); });
+  else list.sort(function(a, b) { return new Date(b.addedAt) - new Date(a.addedAt); });
+  return list.map(function(a) { return a.snapshot; });
+}
+
 function currentList() {
+  if (state.view === "assets") return assetList();
   if (!state.data) return [];
   var items;
   if (state.view === "fav") {
@@ -364,15 +559,36 @@ function cardHtml(item, priority) {
           '<button type="button" class="iconbtn' + (fav ? " faved" : "") + '" data-fav="' + item.civitaiId + '" aria-pressed="' + fav + '" aria-label="' + (fav ? "取消收藏" : "收藏") + ' @' + esc(item.username) + ' 的作品">' + ICON_HEART(fav, 19) + '</button>' +
         '</span></div>' +
       statsHtml(item);
+  var inA = inAssets(item.civitaiId);
+  var assetBtn = '<button type="button" class="pill' + (inA ? " inasset" : "") + '" data-asset="' + item.civitaiId + '" aria-pressed="' + inA + '">' + (inA ? "✓ 已入库" : "＋ 资产库") + '</button>';
+  if (state.view === "assets") {
+    var a = assetById(item.civitaiId);
+    if (a && a.analysis) {
+      h += '<div class="ana"><p class="sum">' + esc(a.analysis.summary_zh || "已分析") + '</p></div>';
+    } else if (a && a.local) {
+      h += '<p class="promptprev">本地拆解：' + esc(a.local.summary || "") + '</p>';
+    } else if (item.prompt) {
+      h += '<p class="promptprev">' + esc(item.prompt) + '</p>';
+    } else {
+      h += '<p class="noprompt">作者未公开提示词，可看图反推</p>';
+    }
+    var busy = !!state.analyzing[item.civitaiId];
+    h += '<div class="btnrow">' +
+      '<button type="button" class="pill accent" data-analyze="' + item.civitaiId + '"' + (busy ? " disabled" : "") + '>' + (busy ? '<span class="spin"></span> 分析中…' : (a && a.analysis ? "重新分析" : "AMD 分析提示词")) + '</button>' +
+      '<button type="button" class="pill" data-open="' + item.civitaiId + '">看拆解</button>' +
+      assetBtn +
+      '</div>';
+    return h + '</div></article>';
+  }
   if (item.prompt) {
     h += '<p class="promptprev">' + esc(item.prompt) + '</p>' +
-      '<div class="btnrow">' +
+      '<div class="btnrow">' + assetBtn +
         '<button type="button" class="pill accent" data-copy="' + item.civitaiId + '">' + ICON_COPY + '复制提示词</button>' +
         '<a class="pill" data-dl="' + item.civitaiId + '" role="button" tabindex="0">' + ICON_DL + '下载图片</a>' +
       '</div>';
   } else {
     h += '<p class="noprompt">作者未公开提示词</p>' +
-      '<div class="btnrow"><a class="pill" data-dl="' + item.civitaiId + '" role="button" tabindex="0">' + ICON_DL + '下载图片</a></div>';
+      '<div class="btnrow">' + assetBtn + '<a class="pill" data-dl="' + item.civitaiId + '" role="button" tabindex="0">' + ICON_DL + '下载图片</a></div>';
   }
   return h + '</div></article>';
 }
@@ -403,9 +619,27 @@ function renderControls() {
   var favBtn = document.getElementById("view-fav");
   favBtn.setAttribute("aria-pressed", String(state.view === "fav"));
   favBtn.textContent = "我的收藏" + (state.favs.length ? " " + state.favs.length : "");
-  document.getElementById("periodrow").style.display = state.view === "fav" ? "none" : "";
+  var assetBtn = document.getElementById("view-assets");
+  assetBtn.setAttribute("aria-pressed", String(state.view === "assets"));
+  assetBtn.textContent = "资产库" + (state.assets.length ? " " + state.assets.length : "");
+  document.getElementById("periodrow").style.display = state.view === "feed" ? "" : "none";
+  document.getElementById("filterrow").style.display = state.view === "assets" ? "none" : "";
+  document.getElementById("assetbar").classList.toggle("open", state.view === "assets");
+  if (state.view === "assets") {
+    var done = state.assets.filter(function(a) { return !!a.analysis; }).length;
+    document.getElementById("asset-meta").textContent =
+      "共 " + state.assets.length + " 件资产 · 已 AMD 分析 " + done + " 件 · 本地占用约 " +
+      Math.max(1, Math.round(assetBytes() / 1024)) + " KB（浏览器本地空间有限，资产多了记得导出备份）";
+    document.querySelectorAll("[data-afilter]").forEach(function(b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-afilter") === state.afilter));
+    });
+    document.querySelectorAll("[data-asort]").forEach(function(b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-asort") === state.asort));
+    });
+  }
   document.getElementById("filternote").textContent =
-    state.view === "fav" ? "收藏保存在这台设备的浏览器里，换设备不会同步；已掉出当前榜单的图不在每日数据里，收藏会随之消失。" :
+    state.view === "assets" ? "资产库保存的是整份快照：图、提示词、参数、资源和分析结果都在，榜单刷新、图掉榜都不影响。点「AMD 分析提示词」拆解原词，结果会缓存。" :
+    state.view === "fav" ? "收藏保存在这台设备的浏览器里，换设备不会同步；已掉出当前榜单的图不在每日数据里，收藏会随之消失。想长期留住并分析提示词，用「＋资产库」入库。" :
     state.hideCastles ? "城堡竞赛图已按提示词过滤（本榜 " + bc + " 张）；作者没公开提示词的图无法判定题材，会照常显示。" :
     "城堡过滤已关，本榜 " + (counts[state.period] ? counts[state.period].total : 0) + " 张全显示。";
 }
@@ -433,6 +667,7 @@ function render() {
         statsHtml(hero) +
         (hero.prompt ? '<p class="promptprev">' + esc(hero.prompt) + '</p>' : '<p class="noprompt">作者未公开提示词</p>') +
         '<div class="btnrow">' +
+          '<button type="button" class="pill' + (inAssets(hero.civitaiId) ? " inasset" : "") + '" data-asset="' + hero.civitaiId + '" aria-pressed="' + inAssets(hero.civitaiId) + '">' + (inAssets(hero.civitaiId) ? "✓ 已入库" : "＋ 一键添加到资产库") + '</button>' +
           (hero.prompt ? '<button type="button" class="pill accent" data-copy="' + hero.civitaiId + '">' + ICON_COPY + '复制提示词</button>' : '') +
           '<a class="pill" data-dl="' + hero.civitaiId + '" role="button" tabindex="0">' + ICON_DL + '下载图片</a>' +
           '<a class="pill" href="' + esc(hero.sourceUrl) + '" target="_blank" rel="noopener">' + ICON_EXT + '打开原图</a>' +
@@ -444,14 +679,18 @@ function render() {
 
   var pageCount = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
   if (state.page > pageCount) state.page = pageCount;
-  var pageItems = state.view === "fav" ? list : list.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+  var pageItems = state.view === "feed" ? list.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE) : list;
   document.getElementById("grid").innerHTML = pageItems.map(function(item, i){ return cardHtml(item, i < 6); }).join("");
 
   var empty = document.getElementById("empty");
   if (list.length === 0) {
     empty.style.display = "";
-    document.getElementById("empty-title").textContent = state.view === "fav" ? "还没有收藏" : "没有符合条件的图";
-    document.getElementById("empty-desc").textContent = state.view === "fav" ? "在榜单里点图片右上角的爱心就能收藏到这里" : "换个关键词、关掉去城堡或清掉模型筛选试试";
+    document.getElementById("empty-title").textContent =
+      state.view === "assets" ? (state.assets.length ? "这个筛选下没有资产" : "资产库还是空的") :
+      state.view === "fav" ? "还没有收藏" : "没有符合条件的图";
+    document.getElementById("empty-desc").textContent =
+      state.view === "assets" ? (state.assets.length ? "换个筛选或搜索词试试" : "回榜单看中哪张图，点「＋资产库」一键入库，再回来分析提示词") :
+      state.view === "fav" ? "在榜单里点图片右上角的爱心就能收藏到这里" : "换个关键词、关掉去城堡或清掉模型筛选试试";
   } else empty.style.display = "none";
 
   var pager = document.getElementById("pager");
@@ -483,9 +722,8 @@ function stepDetail(dir) {
   if (idx >= 0 && n >= 0 && n < list.length) { state.selectedId = list[n].civitaiId; renderDetail(); }
 }
 function renderDetail() {
-  if (!state.data || state.selectedId == null) return;
-  var item = null;
-  state.data.items.forEach(function(i){ if (i.civitaiId === state.selectedId) item = i; });
+  if (state.selectedId == null) return;
+  var item = findItem(state.selectedId);
   if (!item) { closeDetail(); return; }
   var list = detailList();
   var idx = list.findIndex(function(i){ return i.civitaiId === item.civitaiId; });
@@ -510,7 +748,10 @@ function renderDetail() {
       '<p class="subline">' + esc(item.baseModel) + ' · ' + fmtDay(item.createdAt) + '发布' + (item.isCastle ? ' · 城堡题材' : '') + '</p>' +
       '<div style="margin-top:6px">' + statsHtml(item) + '</div>' +
       '<div class="actrow">' +
-        '<button type="button" class="btn' + (fav ? " faved" : " primary") + '" data-fav="' + item.civitaiId + '" aria-pressed="' + fav + '">' + ICON_HEART(fav, 17) + (fav ? "已收藏" : "收藏") + '</button>' +
+        '<button type="button" class="btn' + (inAssets(item.civitaiId) ? " faved" : " primary") + '" data-asset="' + item.civitaiId + '" aria-pressed="' + inAssets(item.civitaiId) + '">' + (inAssets(item.civitaiId) ? "✓ 已在资产库（点按移出）" : "＋ 一键添加到资产库") + '</button>' +
+      '</div>' +
+      '<div class="actrow">' +
+        '<button type="button" class="btn' + (fav ? " faved" : "") + '" data-fav="' + item.civitaiId + '" aria-pressed="' + fav + '">' + ICON_HEART(fav, 17) + (fav ? "已收藏" : "收藏") + '</button>' +
         '<a class="btn" href="' + esc(item.pageUrl) + '" target="_blank" rel="noopener">' + ICON_EXT + 'Civitai 原帖</a>' +
       '</div>' +
       '<div class="actrow">' +
@@ -540,9 +781,402 @@ function renderDetail() {
     h += '<h3 class="secttl">负面提示词</h3><div class="promptbox neg">' + esc(item.negativePrompt) + '</div>' +
       '<button type="button" class="btn copybtn" data-copyneg="' + item.civitaiId + '">' + ICON_COPY + '复制负面提示词</button>';
   }
+  h += analysisHtml(item);
   h += '</div></div>';
   document.getElementById("sheet").innerHTML = h;
   document.getElementById("sheet").scrollTop = 0;
+}
+
+/* ------------------------------- 提示词分析 ------------------------------- */
+var ANA_CATS = [
+  ["style", "风格 / 媒介"], ["camera", "镜头 / 景别"], ["subject", "主体"],
+  ["pose_action", "姿势 / 动作"], ["scene_props", "场景 / 道具"],
+  ["lighting_material", "光线 / 材质"], ["in_image_text", "图中文字"]
+];
+
+function analysisHtml(item) {
+  var a = assetById(item.civitaiId);
+  var h = '<h3 class="secttl">提示词拆解</h3>';
+  if (!a) {
+    h += '<div class="promptbox">先把这张图一键添加到资产库，就能在这里用 AMD 模型拆解提示词：分七块讲清原词怎么写的、哪些片段可直接复用、复刻时哪里容易翻车，并给出优化版提示词。</div>' +
+      '<button type="button" class="btn primary copybtn" data-asset="' + item.civitaiId + '">＋ 一键添加到资产库</button>';
+    return h;
+  }
+  var busy = !!state.analyzing[item.civitaiId];
+  var cfg = loadAmdCfg();
+  h += '<div class="actrow">' +
+    '<button type="button" class="btn primary" data-analyze="' + item.civitaiId + '"' + (busy ? " disabled" : "") + '>' +
+      (busy ? '<span class="spin"></span> AMD 分析中…' : (a.analysis ? "用 AMD 重新分析" : "用 AMD 分析提示词")) + '</button>' +
+    '<button type="button" class="btn" data-local="' + item.civitaiId + '">本地拆解（不用 Key）</button>' +
+    '</div>';
+  if (!cfg || !cfg.key || !cfg.base) {
+    h += '<p class="note">还没填 AMD 接口：去资产库页签点「AMD 接口设置」，填中转地址和你的 AMD Key 后就能分析。没填之前先用「本地拆解」按规则粗拆。</p>';
+  }
+  if (a.analysis) {
+    var an = a.analysis;
+    h += '<div class="ana">';
+    if (an.summary_zh) h += '<p class="sum">' + esc(an.summary_zh) + '</p>';
+    h += '<dl>' + ANA_CATS.map(function(c) {
+      return an[c[0]] ? '<div><dt>' + c[1] + '</dt><dd>' + esc(an[c[0]]) + '</dd></div>' : "";
+    }).join("") + '</dl>';
+    if (an.reusable_en && an.reusable_en.length) {
+      h += '<h3 class="secttl">可直接复用的英文片段</h3>' + an.reusable_en.map(function(s, i) {
+        return '<div class="snippet"><code>' + esc(s) + '</code><button type="button" data-snippet="' + item.civitaiId + ':' + i + '">复制</button></div>';
+      }).join("");
+    }
+    if (an.risks_zh && an.risks_zh.length) {
+      h += '<h3 class="secttl">复刻翻车提醒</h3><ul class="risklist">' + an.risks_zh.map(function(r) { return '<li>' + esc(r) + '</li>'; }).join("") + '</ul>';
+    }
+    if (an.optimized_en) {
+      h += '<h3 class="secttl">优化版提示词（英文，喂 Krea 2）</h3><div class="promptbox">' + esc(an.optimized_en) + '</div>' +
+        '<button type="button" class="btn primary copybtn" data-copyopt="' + item.civitaiId + '">' + ICON_COPY + '复制优化版</button>' +
+        '<button type="button" class="btn copybtn" data-handoff="' + item.civitaiId + '">送去 Krea2 提示词工具继续改</button>';
+    }
+    if (an.optimized_zh) {
+      h += '<h3 class="secttl">优化版中文对照</h3><div class="promptbox">' + esc(an.optimized_zh) + '</div>';
+    }
+    h += '<p class="note">分析模型：' + esc(a.analysisModel || "AMD") + (a.analysisAt ? " · " + fmtTime(a.analysisAt) : "") + '。结果已缓存，重开不重复花额度。</p></div>';
+  }
+  if (a.local) {
+    var lo = a.local;
+    h += '<div class="ana"><h3 class="secttl">本地拆解（规则粗拆，未用 AI）</h3>';
+    if (lo.summary) h += '<p class="sum">' + esc(lo.summary) + '</p>';
+    h += '<dl>' + ANA_CATS.map(function(c) {
+      return lo.cats && lo.cats[c[0]] && lo.cats[c[0]].length
+        ? '<div><dt>' + c[1] + '</dt><dd>' + esc(lo.cats[c[0]].join("；")) + '</dd></div>' : "";
+    }).join("") + '</dl>';
+    if (lo.hints && lo.hints.length) {
+      h += '<h3 class="secttl">检查提醒</h3><ul class="risklist">' + lo.hints.map(function(r) { return '<li>' + esc(r) + '</li>'; }).join("") + '</ul>';
+    }
+    h += '</div>';
+  }
+  return h;
+}
+
+/* 本地拆解：按关键词把原词句子归进七类，不联网、不花额度 */
+var LOCAL_RULES = {
+  style: ["painting","illustration","photograph","photo","cinematic","anime","watercolor","oil","digital art","render","3d","pixar","ghibli","style","aesthetic","realistic","photorealistic","sketch","poster","film still","movie"],
+  camera: ["close-up","close up","wide shot","full shot","medium shot","portrait shot","angle","view","perspective","lens","bokeh","depth of field","overhead","low-angle","high-angle","eye-level","shot","framing","composition"],
+  pose_action: ["sitting","standing","walking","running","holding","wearing","smiling","looking","riding","dancing","jumping","lying","leaning","reaching","gazing","pose","expression","gesture"],
+  scene_props: ["background","scene","room","street","forest","beach","city","garden","table","chair","window","sky","sea","mountain","castle","interior","outdoor","setting","environment","props"],
+  lighting_material: ["light","lighting","shadow","golden","glow","sunset","sunrise","neon","soft light","rim light","backlit","texture","matte","glossy","leather","silk","metal","glass","warm palette","color palette","tones","atmosphere"]
+};
+function localBreakdown(item) {
+  var prompt = (item.prompt || "").trim();
+  var cats = { style: [], camera: [], subject: [], pose_action: [], scene_props: [], lighting_material: [], in_image_text: [] };
+  var hints = [];
+  if (!prompt) {
+    return { summary: "作者未公开提示词，本地拆解无词可拆；填好 AMD 接口后可用看图分析反推。", cats: cats, hints: ["没有原词：复刻只能靠看图反推，建议开启看图分析。"] };
+  }
+  var sentences = (prompt.match(/[^.!?]+[.!?]+/g) || [prompt]).map(function(s) { return s.trim(); }).filter(Boolean);
+  var words = prompt.split(/\s+/).filter(Boolean).length;
+  sentences.forEach(function(s) {
+    var low = s.toLowerCase(), hit = false;
+    Object.keys(LOCAL_RULES).forEach(function(k) {
+      if (LOCAL_RULES[k].some(function(w) { return low.indexOf(w) >= 0; })) { cats[k].push(s); hit = true; }
+    });
+    if (!hit) cats.subject.push(s);
+  });
+  var quoted = prompt.match(/"([^"]{2,60})"|“([^”]{2,60})”/g);
+  if (quoted) cats.in_image_text = quoted.map(function(q) { return q.replace(/["“”]/g, ""); });
+  if (words < 25) hints.push("原词偏短（" + words + " 词）：Krea 2 吃自然语言长描述，复刻时建议补主体细节、光线和氛围。");
+  if (words > 220) hints.push("原词很长（" + words + " 词）：细节多但互相打架的风险高，复刻时先抓主体和风格主线。");
+  if (!cats.camera.length) hints.push("没看到镜头/景别词：复刻时构图容易飘，建议补 close-up / wide shot / low-angle 这类词。");
+  if (!cats.lighting_material.length) hints.push("没看到光线/材质词：画面质感主要靠这类词，建议补光线方向和材质。");
+  if (!item.negativePrompt) hints.push("作者没给负面提示词：Krea 2 Turbo 常用 CFG 1.0，负面词基本不起作用，不用硬加。");
+  if (/age spots?|liver spots?|wrinkl|blemish|sagging skin|old skin/i.test(prompt)) hints.push("原词含衰老瑕疵类词（老年斑/皱纹等）：按你的规矩，复刻前先确认要不要保留。");
+  if (item.steps != null && item.steps <= 8) hints.push("参数是 " + item.steps + " 步：Turbo 快速档，复刻时步数和 CFG 照抄作者参数最稳。");
+  var summary = "共 " + sentences.length + " 句、" + words + " 词。" +
+    (cats.style.length ? "风格句 " + cats.style.length + " 句；" : "") +
+    (cats.subject.length ? "主体句 " + cats.subject.length + " 句；" : "") +
+    (cats.scene_props.length ? "场景句 " + cats.scene_props.length + " 句。" : "");
+  return { summary: summary, cats: cats, hints: hints };
+}
+function runLocal(id) {
+  var a = assetById(id); if (!a) return;
+  a.local = localBreakdown(a.snapshot);
+  saveAssets();
+  notify("本地拆解完成，在详情里看七类归类");
+  render(); renderDetail();
+}
+
+/* ------------------------------- AMD 接口 ------------------------------- */
+var AMD_FALLBACKS = ["Qwen4-35B-A3B", "DeepSeek-V4-Flash", "Qwen3.8-27B"];
+function loadAmdCfg() {
+  try {
+    var c = JSON.parse(localStorage.getItem(AMD_CFG_KEY) || "null");
+    return c && typeof c === "object" ? c : null;
+  } catch (e) { return null; }
+}
+function saveAmdCfg(c) {
+  try { localStorage.setItem(AMD_CFG_KEY, JSON.stringify(c)); return true; } catch (e) { return false; }
+}
+function amdStatus(kind, msg) {
+  var el = document.getElementById("amd-status");
+  el.className = "apistatus show " + kind;
+  el.textContent = msg;
+}
+function fillAmdForm() {
+  var c = loadAmdCfg();
+  var preset = document.getElementById("amd-preset");
+  if (c) {
+    preset.value = ["relay", "direct", "custom"].indexOf(c.preset) >= 0 ? c.preset : "relay";
+    document.getElementById("amd-base").value = c.base || "";
+    document.getElementById("amd-key").value = c.key || "";
+    document.getElementById("amd-model").value = c.model || "Qwen4-35B-A3B";
+    document.getElementById("amd-vision").checked = !!c.vision;
+    amdStatus("ok", "已读取本机配置：" + (c.model || "Qwen4-35B-A3B") + (c.vision ? " + 看图分析" : "") + "。改完点「保存配置」，再点「测试连接」验证。");
+  } else {
+    document.getElementById("amd-base").value = AMD_DEFAULT_BASE;
+    amdStatus("info", "还没配置：填中转地址（形如 https://你的中转:26447/v1）和你的 AMD Key，保存后点「测试连接」。Key 只存在这台设备浏览器里。");
+  }
+}
+function formAmdCfg() {
+  return {
+    preset: document.getElementById("amd-preset").value,
+    base: document.getElementById("amd-base").value.trim().replace(/\/+$/, ""),
+    key: document.getElementById("amd-key").value.trim(),
+    model: document.getElementById("amd-model").value,
+    vision: document.getElementById("amd-vision").checked
+  };
+}
+function amdFetch(cfg, path, payload, timeoutMs) {
+  var ctl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctl ? setTimeout(function() { ctl.abort(); }, timeoutMs || 95000) : null;
+  var opts = { method: payload ? "POST" : "GET", headers: { "Authorization": "Bearer " + cfg.key } };
+  if (payload) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(payload); }
+  if (ctl) opts.signal = ctl.signal;
+  return fetch(cfg.base + path, opts).then(function(res) {
+    if (timer) clearTimeout(timer);
+    return res.text().then(function(t) {
+      var body = null;
+      try { body = JSON.parse(t); } catch (e) {}
+      return { status: res.status, ok: res.ok, body: body, text: t };
+    });
+  }, function(err) {
+    if (timer) clearTimeout(timer);
+    throw err;
+  });
+}
+function amdErrorText(r) {
+  if (r && r.body && r.body.detail) return r.body.detail;
+  if (r && r.body && r.body.error) return typeof r.body.error === "string" ? r.body.error : (r.body.error.message || JSON.stringify(r.body.error).slice(0, 160));
+  return r ? ("HTTP " + r.status) : "网络错误";
+}
+function testAmd() {
+  var c = formAmdCfg();
+  if (!c.base) { amdStatus("err", "接口地址还没填。"); return; }
+  if (!c.key) { amdStatus("err", "AMD API Key 还没填：把 rc- 开头的密钥粘贴进来再保存。"); return; }
+  saveAmdCfg(c);
+  amdStatus("info", "正在测试连接…");
+  amdFetch(c, "/models", null, 30000).then(function(r) {
+    if (r.ok) {
+      var n = r.body && r.body.data ? r.body.data.length : 0;
+      amdStatus("ok", "连接成功：接口可达，Key 有效（模型列表 " + n + " 个）。现在可以对资产点「AMD 分析提示词」了。");
+      notify("AMD 接口连接成功");
+    } else if (r.status === 401 || r.status === 403) {
+      amdStatus("err", "连接失败（" + r.status + "）：Key 无效或没复制完整。详情：" + amdErrorText(r));
+    } else {
+      amdStatus("err", "接口返回 " + r.status + "：" + amdErrorText(r) + "。检查中转地址是否以 /v1 结尾。");
+    }
+  }).catch(function(e) {
+    amdStatus("err", "连不上：浏览器没能到达中转地址（地址写错、中转没开或证书问题）。" + (e && e.message ? e.message : "") + "。确认地址是 https 开头且中转服务在运行。");
+  });
+}
+
+var ANA_SYSTEM = "你是 Krea 2 图像提示词分析师，帮用户拆解 Civitai 上 Krea 2 / Krea 2 Turbo 热门图的原提示词，目标是让用户能复刻和改出自己的版本。只输出一个 JSON 对象，不要 markdown 代码块，不要任何解释文字。字段固定为：{\"summary_zh\":\"一句话中文概括画面\",\"style\":\"风格/媒介(中文)\",\"camera\":\"镜头/景别(中文)\",\"subject\":\"主体(中文)\",\"pose_action\":\"姿势/动作(中文)\",\"scene_props\":\"场景/道具(中文)\",\"lighting_material\":\"光线/材质(中文)\",\"in_image_text\":\"图中文字(中文,没有写无)\",\"reusable_en\":[\"可直接复用的英文短语片段\"],\"risks_zh\":[\"复刻时容易翻车的点\"],\"optimized_en\":\"优化后的完整英文提示词\",\"optimized_zh\":\"优化版中文对照\"}。要求：optimized_en 用自然语言完整句，保留原图风格（写实图保持真人写实表述，插画图保持插画风格，不要擅自改风格），只用正面描述、不要否定句式，把镜头、光线、材质补齐；原词若含老年斑/皮肤瑕疵等衰老措辞，在 risks_zh 里明确提醒；图中若有文字，在 optimized_en 里写明文字内容和位置。";
+function analysisUserText(item) {
+  var lines = [];
+  lines.push("基础模型：" + (item.baseModel || "Krea 2"));
+  if (item.prompt) lines.push("作者公开的原提示词：\n" + item.prompt);
+  else lines.push("作者没有公开提示词。请看图反推一条能复刻这张图的 Krea 2 英文提示词，放进 optimized_en，并在 risks_zh 说明这是看图反推、与原词会有出入。");
+  if (item.negativePrompt) lines.push("负面提示词：" + item.negativePrompt);
+  var meta = [];
+  if (item.steps != null) meta.push("Steps " + item.steps);
+  if (item.cfgScale) meta.push("CFG " + item.cfgScale);
+  if (item.sampler) meta.push("Sampler " + item.sampler);
+  meta.push("尺寸 " + item.width + "×" + item.height);
+  lines.push("生成参数：" + meta.join("，"));
+  if (item.resources && item.resources.length) {
+    lines.push("使用的资源：" + item.resources.map(function(r) { return r.name + (r.weight != null ? "（权重 " + r.weight + "）" : ""); }).join("；"));
+  }
+  lines.push("请按系统要求输出 JSON。");
+  return lines.join("\n\n");
+}
+function extractJson(text) {
+  if (!text) return null;
+  var s = String(text).trim();
+  if (s.indexOf("```") >= 0) s = s.replace(/```[a-zA-Z]*/g, "").trim();
+  var i = s.indexOf("{"), j = s.lastIndexOf("}");
+  if (i < 0 || j <= i) return null;
+  try { return JSON.parse(s.slice(i, j + 1)); } catch (e) { return null; }
+}
+function normalizeAnalysis(obj) {
+  if (!obj || typeof obj !== "object") return null;
+  var out = {};
+  ["summary_zh","style","camera","subject","pose_action","scene_props","lighting_material","in_image_text","optimized_en","optimized_zh"]
+    .forEach(function(k) { out[k] = typeof obj[k] === "string" ? obj[k].trim() : ""; });
+  out.reusable_en = Array.isArray(obj.reusable_en) ? obj.reusable_en.filter(function(x) { return typeof x === "string" && x.trim(); }).slice(0, 10) : [];
+  out.risks_zh = Array.isArray(obj.risks_zh) ? obj.risks_zh.filter(function(x) { return typeof x === "string" && x.trim(); }).slice(0, 8) : [];
+  if (!out.summary_zh && !out.optimized_en) return null;
+  if (!out.optimized_zh && out.summary_zh) out.optimized_zh = out.summary_zh;
+  return out;
+}
+function amdAnalyzeOnce(cfg, item, model) {
+  var useVision = cfg.vision || !item.prompt;
+  var content;
+  if (useVision) {
+    content = [
+      { type: "text", text: analysisUserText(item) },
+      { type: "image_url", image_url: { url: item.largeUrl || item.sourceUrl } }
+    ];
+  } else {
+    content = analysisUserText(item);
+  }
+  var payload = {
+    model: useVision ? "Qwen3.8-27B" : model,
+    temperature: 0.3, max_tokens: 2200,
+    messages: [
+      { role: "system", content: ANA_SYSTEM },
+      { role: "user", content: content }
+    ]
+  };
+  return amdFetch(cfg, "/chat/completions", payload, 95000).then(function(r) {
+    if (!r.ok) throw new Error(amdErrorText(r) + "（HTTP " + r.status + "）");
+    var txt = r.body && r.body.choices && r.body.choices[0] && r.body.choices[0].message ? r.body.choices[0].message.content : "";
+    var obj = normalizeAnalysis(extractJson(txt));
+    if (!obj) throw new Error("模型返回的不是可解析的拆解结果");
+    return { analysis: obj, model: payload.model };
+  });
+}
+function analyzeAsset(id, opts) {
+  opts = opts || {};
+  var a = assetById(id);
+  if (!a || state.analyzing[id]) return Promise.resolve(false);
+  var cfg = loadAmdCfg();
+  if (!cfg || !cfg.base || !cfg.key) {
+    if (!opts.quiet) {
+      notify("还没填 AMD 接口，先去资产库的接口设置填中转地址和 Key");
+      state.view = "assets"; render();
+      document.getElementById("amd-settings").classList.add("open");
+      document.getElementById("settings-toggle").setAttribute("aria-expanded", "true");
+      fillAmdForm();
+    }
+    return Promise.resolve(false);
+  }
+  state.analyzing[id] = true;
+  render(); if (state.selectedId != null) renderDetail();
+  var chain = [cfg.model || "Qwen4-35B-A3B"].concat(AMD_FALLBACKS.filter(function(m) { return m !== cfg.model; }));
+  if (cfg.vision || !a.snapshot.prompt) chain = ["Qwen3.8-27B"];
+  var attempt = function(i) {
+    return amdAnalyzeOnce(cfg, a.snapshot, chain[i]).catch(function(err) {
+      if (i + 1 < chain.length) return attempt(i + 1);
+      throw err;
+    });
+  };
+  return attempt(0).then(function(res) {
+    a.analysis = res.analysis;
+    a.analysisAt = new Date().toISOString();
+    a.analysisModel = res.model + ((cfg.vision || !a.snapshot.prompt) ? "（看图）" : "");
+    saveAssets();
+    delete state.analyzing[id];
+    if (!opts.quiet) notify("AMD 分析完成，拆解和优化版已存进资产");
+    render(); if (state.selectedId != null) renderDetail();
+    return true;
+  }).catch(function(err) {
+    delete state.analyzing[id];
+    render(); if (state.selectedId != null) renderDetail();
+    if (!opts.quiet) notify("分析失败：" + (err && err.message ? err.message : "接口没响应") + "。先用本地拆解顶着，稍后再试。");
+    return false;
+  });
+}
+function batchAnalyze() {
+  var pending = state.assets.filter(function(a) { return !a.analysis; });
+  if (!pending.length) { notify("资产库里没有未分析的资产"); return; }
+  var cfg = loadAmdCfg();
+  if (!cfg || !cfg.base || !cfg.key) {
+    notify("还没填 AMD 接口，先点「AMD 接口设置」填好再批量分析");
+    document.getElementById("amd-settings").classList.add("open");
+    fillAmdForm();
+    return;
+  }
+  if (!window.confirm("将用 AMD 分析 " + pending.length + " 件未分析资产，每件一次接口调用（结果缓存，不重复花额度）。开始吗？")) return;
+  state.batchStop = false;
+  document.getElementById("batch-stop").style.display = "";
+  document.getElementById("batch-progress").classList.add("open");
+  var done = 0, okCount = 0;
+  var step = function() {
+    if (state.batchStop || done >= pending.length) {
+      document.getElementById("batch-stop").style.display = "none";
+      document.getElementById("batch-bar").style.width = "100%";
+      notify(state.batchStop ? "批量分析已停止，完成 " + okCount + " 件" : "批量分析完成，成功 " + okCount + " / " + pending.length + " 件");
+      setTimeout(function() { document.getElementById("batch-progress").classList.remove("open"); }, 1200);
+      render();
+      return;
+    }
+    var a = pending[done];
+    analyzeAsset(a.civitaiId, { quiet: true }).then(function(ok) {
+      if (ok) okCount++;
+      done++;
+      document.getElementById("batch-bar").style.width = Math.round(done / pending.length * 100) + "%";
+      step();
+    });
+  };
+  step();
+}
+
+/* ------------------------------- 导出 / 导入 / 交接 ------------------------------- */
+function exportAssets() {
+  if (!state.assets.length) { notify("资产库是空的，没有可导出的"); return; }
+  var payload = { app: "civitai-krea2-assets", version: 1, exportedAt: new Date().toISOString(), assets: state.assets };
+  var blob = new Blob([JSON.stringify(payload, null, 1)], { type: "application/json" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "krea2-资产库-" + new Date().toISOString().slice(0, 10) + ".json";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function() { URL.revokeObjectURL(url); }, 4000);
+  notify("已导出 " + state.assets.length + " 件资产（不含 AMD Key）");
+}
+function importAssets(file) {
+  var reader = new FileReader();
+  reader.onload = function() {
+    try {
+      var data = JSON.parse(String(reader.result || ""));
+      var list = Array.isArray(data) ? data : data.assets;
+      if (!Array.isArray(list)) throw new Error("格式不对");
+      var added = 0, skipped = 0;
+      list.forEach(function(a) {
+        if (!a || typeof a.civitaiId !== "number" || !a.snapshot) { skipped++; return; }
+        if (inAssets(a.civitaiId)) { skipped++; return; }
+        state.assets.push({
+          civitaiId: a.civitaiId, addedAt: a.addedAt || new Date().toISOString(),
+          snapshot: a.snapshot, analysis: a.analysis || null,
+          analysisAt: a.analysisAt || null, analysisModel: a.analysisModel || null, local: a.local || null
+        });
+        added++;
+      });
+      state.assets.sort(function(x, y) { return new Date(y.addedAt) - new Date(x.addedAt); });
+      saveAssets(); render();
+      notify("导入完成：新增 " + added + " 件，跳过已有/无效 " + skipped + " 件");
+    } catch (e) {
+      notify("导入失败：文件不是资产库导出的 JSON");
+    }
+  };
+  reader.readAsText(file);
+}
+function sendToGenerator(id) {
+  var a = assetById(id);
+  if (!a || !a.analysis || !a.analysis.optimized_en) return;
+  try {
+    localStorage.setItem(HANDOFF_KEY, JSON.stringify({
+      en: a.analysis.optimized_en, zh: a.analysis.optimized_zh || "",
+      source: "@" + (a.snapshot.username || "") + " · " + (a.snapshot.baseModel || "Krea 2"),
+      at: new Date().toISOString()
+    }));
+  } catch (e) {}
+  window.open("krea-prompt-generator.html", "_blank");
+  notify("已送去 Krea2 提示词工具，新页面顶部会显示这条优化版提示词");
 }
 
 /* ------------------------------- 事件 ------------------------------- */
@@ -559,6 +1193,54 @@ document.getElementById("qclear").addEventListener("click", function() {
 });
 document.getElementById("view-feed").addEventListener("click", function() { state.view = "feed"; state.page = 1; render(); });
 document.getElementById("view-fav").addEventListener("click", function() { state.view = "fav"; state.page = 1; render(); });
+document.getElementById("view-assets").addEventListener("click", function() { state.view = "assets"; state.page = 1; render(); fillAmdForm(); });
+document.getElementById("assetfilterrow").addEventListener("click", function(e) {
+  var f = e.target.closest("[data-afilter]");
+  if (f) { state.afilter = f.getAttribute("data-afilter"); render(); return; }
+  var s = e.target.closest("[data-asort]");
+  if (s) { state.asort = s.getAttribute("data-asort"); render(); }
+});
+document.getElementById("settings-toggle").addEventListener("click", function() {
+  var p = document.getElementById("amd-settings");
+  var open = p.classList.toggle("open");
+  this.setAttribute("aria-expanded", String(open));
+  if (open) fillAmdForm();
+});
+document.getElementById("amd-preset").addEventListener("change", function() {
+  var base = document.getElementById("amd-base");
+  if (this.value === "relay" && !base.value.trim()) base.value = AMD_DEFAULT_BASE;
+  if (this.value === "direct") amdStatus("info", "直连填你自建模型 API 的地址（形如 https://实例地址/v1），Key 填实例的 sk- 密钥。自建 vLLM 默认允许网页跨域，可直连。");
+  if (this.value === "relay") amdStatus("info", "中转地址形如 https://你的中转:26447/v1，Key 填 AMD Token Factory 的 rc- 密钥。");
+});
+document.getElementById("amd-save").addEventListener("click", function() {
+  var c = formAmdCfg();
+  if (!c.base) { amdStatus("err", "接口地址还没填。"); return; }
+  if (!c.key) { amdStatus("err", "AMD API Key 还没填。"); return; }
+  if (saveAmdCfg(c)) { amdStatus("ok", "已保存到本机浏览器。点「测试连接」验证通了就能分析。"); notify("AMD 接口配置已保存"); }
+  else amdStatus("err", "保存失败：浏览器不允许本地保存。");
+});
+document.getElementById("amd-test").addEventListener("click", testAmd);
+document.getElementById("amd-clear").addEventListener("click", function() {
+  try { localStorage.removeItem(AMD_CFG_KEY); } catch (e) {}
+  document.getElementById("amd-key").value = "";
+  amdStatus("info", "已清除本机保存的 AMD 配置。");
+  notify("AMD 配置已清除");
+});
+document.getElementById("batch-analyze").addEventListener("click", batchAnalyze);
+document.getElementById("batch-stop").addEventListener("click", function() { state.batchStop = true; });
+document.getElementById("asset-export").addEventListener("click", exportAssets);
+document.getElementById("asset-import-btn").addEventListener("click", function() { document.getElementById("asset-import").click(); });
+document.getElementById("asset-import").addEventListener("change", function() {
+  if (this.files && this.files[0]) importAssets(this.files[0]);
+  this.value = "";
+});
+document.getElementById("asset-clear").addEventListener("click", function() {
+  if (!state.assets.length) { notify("资产库已经是空的"); return; }
+  if (!window.confirm("确定清空资产库？共 " + state.assets.length + " 件资产和分析结果都会删掉，删前建议先导出备份。")) return;
+  state.assets = [];
+  saveAssets(); render();
+  notify("资产库已清空");
+});
 document.getElementById("castle").addEventListener("click", function() { state.hideCastles = !state.hideCastles; state.page = 1; render(); });
 document.getElementById("periods").addEventListener("click", function(e) {
   var b = e.target.closest("[data-period]"); if (!b) return;
@@ -585,6 +1267,30 @@ document.addEventListener("click", function(e) {
   if (open) { openDetail(Number(open.getAttribute("data-open"))); return; }
   var fav = e.target.closest("[data-fav]");
   if (fav) { toggleFav(Number(fav.getAttribute("data-fav"))); return; }
+  var asBtn = e.target.closest("[data-asset]");
+  if (asBtn) { toggleAsset(Number(asBtn.getAttribute("data-asset"))); return; }
+  var anBtn = e.target.closest("[data-analyze]");
+  if (anBtn) { analyzeAsset(Number(anBtn.getAttribute("data-analyze"))); return; }
+  var loBtn = e.target.closest("[data-local]");
+  if (loBtn) { runLocal(Number(loBtn.getAttribute("data-local"))); return; }
+  var coBtn = e.target.closest("[data-copyopt]");
+  if (coBtn) {
+    var ca = assetById(Number(coBtn.getAttribute("data-copyopt")));
+    if (ca && ca.analysis && ca.analysis.optimized_en) {
+      copyText(ca.analysis.optimized_en).then(function(ok) { notify(ok ? "已复制优化版提示词，去 Krea 粘贴出图" : "复制失败，请长按文本手动复制"); });
+    }
+    return;
+  }
+  var hoBtn = e.target.closest("[data-handoff]");
+  if (hoBtn) { sendToGenerator(Number(hoBtn.getAttribute("data-handoff"))); return; }
+  var snBtn = e.target.closest("[data-snippet]");
+  if (snBtn) {
+    var parts = snBtn.getAttribute("data-snippet").split(":");
+    var sa = assetById(Number(parts[0]));
+    var sn = sa && sa.analysis && sa.analysis.reusable_en ? sa.analysis.reusable_en[Number(parts[1])] : null;
+    if (sn) copyText(sn).then(function(ok) { notify(ok ? "已复制片段：" + sn.slice(0, 40) : "复制失败，请手动复制"); });
+    return;
+  }
   var cp = e.target.closest("[data-copy]");
   if (cp) {
     var it = findItem(Number(cp.getAttribute("data-copy")));
@@ -617,10 +1323,11 @@ document.addEventListener("keydown", function(e) {
   if (dl) { e.preventDefault(); dl.click(); }
 });
 function findItem(id) {
-  if (!state.data) return null;
   var found = null;
-  state.data.items.forEach(function(i){ if (i.civitaiId === id) found = i; });
-  return found;
+  if (state.data) state.data.items.forEach(function(i){ if (i.civitaiId === id) found = i; });
+  if (found) return found;
+  var a = assetById(id);
+  return a ? a.snapshot : null;
 }
 
 /* ------------------------------- 启动 ------------------------------- */
