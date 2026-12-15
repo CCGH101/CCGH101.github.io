@@ -244,7 +244,7 @@
         </div>
         <div class="frow">
           <label for="amd-base">接口地址（Base URL）</label>
-          <input id="amd-base" type="url" inputmode="url" placeholder="https://你的中转地址:26447/v1" autocomplete="off" />
+          <input id="amd-base" type="url" inputmode="url" placeholder="https://relay.everly18.ccwu.cc:26447/v1" autocomplete="off" />
         </div>
         <div class="f2">
           <div class="frow">
@@ -300,7 +300,7 @@ var FAV_KEY = "civitai-krea2-favorites";
 var ASSET_KEY = "civitai-krea2-assets-v1";
 var AMD_CFG_KEY = "civitai-krea2-amd-v1";
 var HANDOFF_KEY = "krea2-handoff-v1";
-var AMD_DEFAULT_BASE = ""; /* 中转 HTTPS 就绪后预置到这里 */
+var AMD_DEFAULT_BASE = "https://relay.everly18.ccwu.cc:26447/v1"; /* 自建中转（VPS 直连，TLS 在 VPS 终止） */
 var PERIODS = [ {v:"day",label:"今日榜"}, {v:"week",label:"本周榜"}, {v:"month",label:"本月榜"} ];
 var SORTS = [ {v:"rank",label:"热度名次"}, {v:"newest",label:"最新发布"}, {v:"hearts",label:"最多爱心"}, {v:"comments",label:"最多评论"} ];
 var MODELS = ["", "Krea 2", "Krea 2 Turbo"];
@@ -928,7 +928,7 @@ function fillAmdForm() {
     amdStatus("ok", "已读取本机配置：" + (c.model || "Qwen4-35B-A3B") + (c.vision ? " + 看图分析" : "") + "。改完点「保存配置」，再点「测试连接」验证。");
   } else {
     document.getElementById("amd-base").value = AMD_DEFAULT_BASE;
-    amdStatus("info", "还没配置：填中转地址（形如 https://你的中转:26447/v1）和你的 AMD Key，保存后点「测试连接」。Key 只存在这台设备浏览器里。");
+    amdStatus("info", "中转地址已预置好：粘贴你的 AMD Key（rc- 开头），点「保存配置」再点「测试连接」。Key 只存在这台设备浏览器里。");
   }
 }
 function formAmdCfg() {
@@ -1210,7 +1210,7 @@ document.getElementById("amd-preset").addEventListener("change", function() {
   var base = document.getElementById("amd-base");
   if (this.value === "relay" && !base.value.trim()) base.value = AMD_DEFAULT_BASE;
   if (this.value === "direct") amdStatus("info", "直连填你自建模型 API 的地址（形如 https://实例地址/v1），Key 填实例的 sk- 密钥。自建 vLLM 默认允许网页跨域，可直连。");
-  if (this.value === "relay") amdStatus("info", "中转地址形如 https://你的中转:26447/v1，Key 填 AMD Token Factory 的 rc- 密钥。");
+  if (this.value === "relay") amdStatus("info", "中转地址已预置（relay.everly18.ccwu.cc），Key 填 AMD Token Factory 的 rc- 密钥，保存后点「测试连接」。");
 });
 document.getElementById("amd-save").addEventListener("click", function() {
   var c = formAmdCfg();
