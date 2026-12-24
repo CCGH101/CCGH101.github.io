@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<script src="gate.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>自然语言转结构化提示词工具</title>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js" data-home="index.html" defer></script>
+<style>
+  :root{
+    --bg:#070a12; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.07);
+    --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.16);
+    --text:#eef1f8; --muted:#9aa5bd; --faint:#6b7690;
+    --teal:#2dd4bf; --violet:#8b7cf6; --blue:#4f9cf9; --amber:#f5c451; --red:#fb7185; --green:#34d399;
+    --radius:18px; --radius-s:12px;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--text); background:var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 12% -10%, rgba(45,212,191,.20), transparent 60%),
+      radial-gradient(1000px 600px at 88% -14%, rgba(139,124,246,.24), transparent 62%),
+      radial-gradient(760px 520px at 55% 112%, rgba(79,156,249,.13), transparent 60%),
+      linear-gradient(180deg,#0a0e1a 0%,#070a12 55%,#06080f 100%);
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;min-height:40px}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  .wrap{max-width:1600px;margin:0 auto;padding:26px 24px 44px}
+  header.intro{max-width:860px;margin:4px 0 22px}
+  header.intro h1{font-size:clamp(26px,3.4vw,38px);line-height:1.18;margin:0 0 8px;font-weight:750;letter-spacing:-.01em}
+  header.intro h1 .grad{background:linear-gradient(92deg,var(--teal),var(--blue) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header.intro p{margin:0;color:var(--muted);font-size:15px}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;color:var(--faint);font-size:13px}
+  .flow b{color:var(--muted);font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .flow span{color:var(--faint)}
+
+  .grid{display:grid;grid-template-columns:minmax(300px,380px) minmax(320px,1fr) minmax(340px,1.12fr);gap:18px;align-items:start}
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.032));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 18px 44px rgba(0,0,0,.34);
+  }
+  .card + .card{margin-top:18px}
+  .step{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+  .step .num{
+    width:26px;height:26px;flex:0 0 26px;border-radius:9px;display:grid;place-items:center;
+    font-size:13px;font-weight:700;color:#06121a;
+    background:linear-gradient(135deg,var(--teal),var(--blue));
+  }
+  .step h2{font-size:17px;margin:0;font-weight:700}
+  .step .en{color:var(--faint);font-size:12px;font-family:var(--mono);margin-left:auto}
+  .hint{color:var(--muted);font-size:13px;margin:6px 0 14px}
+
+  label.flabel{display:block;font-size:13px;font-weight:650;margin:14px 0 6px}
+  label.flabel .en{font-family:var(--mono);font-weight:500;color:var(--teal);font-size:12px;margin-right:7px}
+  label.flabel .note{color:var(--faint);font-weight:400;font-size:12px;margin-left:6px}
+  textarea,input[type="text"],input[type="password"],input[type="url"],select{
+    width:100%;background:rgba(5,8,15,.55);border:1px solid var(--line);border-radius:var(--radius-s);
+    padding:11px 13px;font-size:14px;line-height:1.55;transition:border-color .15s;
+  }
+  textarea{resize:vertical;min-height:44px}
+  textarea::placeholder,input::placeholder{color:var(--faint)}
+  textarea:focus,input:focus,select:focus{border-color:rgba(45,212,191,.55);outline:none;box-shadow:0 0 0 3px rgba(45,212,191,.14)}
+  select{min-height:42px}
+  select option{background:#101625;color:var(--text)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+  .chip{
+    border:1px solid var(--line2);background:var(--panel2);color:var(--text);
+    border-radius:999px;padding:7px 14px;font-size:13px;min-height:36px;transition:border-color .15s,background .15s;
+  }
+  .chip:hover{border-color:rgba(45,212,191,.6);background:rgba(45,212,191,.1)}
+  .chip.active{border-color:var(--teal);background:rgba(45,212,191,.16);color:#b8fff2}
+
+  .segmented{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(5,8,15,.55);border:1px solid var(--line);border-radius:13px;padding:4px;margin-top:6px}
+  .segmented button{
+    border:0;background:transparent;color:var(--muted);border-radius:9px;padding:9px 6px;font-size:13.5px;font-weight:600;min-height:40px;
+  }
+  .segmented button[aria-pressed="true"]{background:linear-gradient(135deg,rgba(45,212,191,.24),rgba(139,124,246,.24));color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  .segmented small{display:block;font-weight:400;font-size:11.5px;color:var(--faint);margin-top:1px}
+  .segmented button[aria-pressed="true"] small{color:var(--muted)}
+
+  .btn{
+    border:1px solid var(--line2);background:var(--panel2);color:var(--text);
+    border-radius:12px;padding:10px 16px;font-size:14px;font-weight:650;min-height:42px;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:border-color .15s,background .15s,opacity .15s;
+  }
+  .btn:hover{border-color:rgba(255,255,255,.32)}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .btn.primary{
+    border:0;color:#04141c;width:100%;margin-top:16px;padding:13px 16px;font-size:15px;
+    background:linear-gradient(92deg,var(--teal),var(--blue) 58%,var(--violet));
+    box-shadow:0 10px 26px rgba(45,212,191,.22);
+  }
+  .btn.primary:hover{filter:brightness(1.07)}
+  .btn.ghost-danger{color:#fda4af}
+  .btn.ghost-danger:hover{border-color:rgba(251,113,133,.55)}
+
+  .clarify{
+    margin-top:16px;border:1px solid rgba(245,196,81,.45);background:rgba(245,196,81,.09);
+    border-radius:var(--radius-s);padding:13px 15px;font-size:13.5px;
+  }
+  .clarify h3{margin:0 0 6px;font-size:13.5px;color:var(--amber)}
+  .clarify ul{margin:0;padding-left:18px;color:#f3e3b3}
+  .clarify p{margin:8px 0 0;color:var(--muted);font-size:12.5px}
+  .hidden{display:none !important}
+
+  .api{margin-top:16px;border:1px dashed var(--line2);border-radius:var(--radius-s);padding:14px 15px;background:rgba(5,8,15,.35)}
+  .api h3{margin:0;font-size:14px}
+  .api .note{color:var(--muted);font-size:12.5px;margin:6px 0 2px}
+  .api label.flabel{margin-top:11px}
+
+  .status{margin-top:14px;font-size:13px;color:var(--muted);min-height:20px}
+  .status.ok{color:var(--green)}
+  .status.err{color:#fda4af}
+  .status.warn{color:var(--amber)}
+
+  .tabs{display:flex;gap:4px;background:rgba(5,8,15,.55);border:1px solid var(--line);border-radius:13px;padding:4px;margin:14px 0 12px}
+  .tabs button{flex:1;border:0;background:transparent;color:var(--muted);border-radius:9px;padding:9px 4px;font-size:13.5px;font-weight:650;min-height:40px;font-family:var(--mono)}
+  .tabs button[aria-selected="true"]{background:linear-gradient(135deg,rgba(45,212,191,.24),rgba(139,124,246,.24));color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  pre.output{
+    margin:0;background:rgba(4,7,13,.72);border:1px solid var(--line);border-radius:var(--radius-s);
+    padding:16px;font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word;
+    max-height:560px;overflow:auto;color:#dbe7f5;
+  }
+  .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+  .actions .btn{flex:1 1 auto}
+  .tplrow{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:9px}
+  .tplrow select{grid-column:1}
+  .meta{color:var(--faint);font-size:12px;margin-top:10px;font-family:var(--mono)}
+
+  .score-head{display:flex;align-items:baseline;gap:10px}
+  .score-num{font-size:40px;font-weight:780;line-height:1;letter-spacing:-.02em}
+  .score-num small{font-size:16px;color:var(--faint);font-weight:600}
+  .score-label{color:var(--muted);font-size:13px}
+  .bar{height:9px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:14px 0 16px}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(92deg,var(--teal),var(--blue),var(--violet));transition:width .35s ease}
+  ul.checks{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  ul.checks li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted)}
+  ul.checks li .mark{
+    flex:0 0 20px;width:20px;height:20px;border-radius:7px;display:grid;place-items:center;font-size:12px;margin-top:1px;
+    border:1px solid var(--line2);color:var(--faint);
+  }
+  ul.checks li.pass{color:var(--text)}
+  ul.checks li.pass .mark{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.5);color:var(--green)}
+  ul.checks li .pts{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--faint);white-space:nowrap}
+  ul.checks li.pass .pts{color:var(--teal)}
+  ul.checks li .why{display:block;color:var(--faint);font-size:12px}
+
+  footer{max-width:1600px;margin:26px auto 0;padding:0 24px;color:var(--faint);font-size:12.5px}
+  footer .inner{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-wrap:wrap;gap:6px 22px}
+
+  @media (max-width:1180px){
+    .grid{grid-template-columns:1fr;max-width:880px;margin:0 auto}
+    header.intro{max-width:880px;margin-left:auto;margin-right:auto}
+    pre.output{max-height:480px}
+  }
+  @media (max-width:560px){
+    .wrap{padding:18px 14px 36px}
+    .card{padding:16px}
+    .tplrow{grid-template-columns:1fr}
+    .actions .btn{flex:1 1 42%}
+    footer{padding:0 14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bar i{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="intro">
+    <h1>说人话，生成<span class="grad">结构化提示词</span></h1>
+    <p>把一句自然语言需求拆成 Role / Task / Input / Output Format / Constraints / Examples / Validation 七个稳定字段，再拼成可直接复制、可复用、可校验的标准提示词。</p>
+    <div class="flow" aria-hidden="true"><b>自然语言需求</b><span>→</span><b>七字段解析</b><span>→</span><b>标准提示词 / JSON / YAML</b><span>→</span><b>质量评分</b></div>
+  </header>
+
+  <div class="grid">
+    <!-- 左栏：输入与解析 -->
+    <section class="card" aria-labelledby="h-input">
+      <div class="step"><span class="num">1</span><h2 id="h-input">描述你的需求</h2><span class="en">INPUT</span></div>
+      <p class="hint">用一句话说清：给 AI 什么、让它做什么、输出成什么样、有什么限制。说得越具体，拆得越准。</p>
+
+      <label class="flabel" for="nl-input">自然语言需求</label>
+      <textarea id="nl-input" rows="5" placeholder="例如：我会输入一段合同文本，帮我判断风险点，输出 JSON，不要编造，每条风险都要给出原文依据"></textarea>
+
+      <div class="chips" id="preset-chips" role="group" aria-label="示例预设"></div>
+
+      <label class="flabel" id="mode-label">解析方式</label>
+      <div class="segmented" role="group" aria-labelledby="mode-label">
+        <button type="button" id="mode-local" aria-pressed="true">本地规则解析<small>零配置 · 即时 · 不联网</small></button>
+        <button type="button" id="mode-api" aria-pressed="false">大模型解析<small>接你自己的 API Key</small></button>
+      </div>
+
+      <div class="api hidden" id="api-settings">
+        <h3>API 设置（OpenAI 兼容接口）</h3>
+        <p class="note">密钥只保存在本机浏览器（localStorage），请求由浏览器直连你填的接口，不经过任何中间服务器。注意：部分接口未开放浏览器跨域（CORS），直连会被浏览器拦截——那时请换支持 CORS 的接口，或切回本地规则解析。</p>
+        <label class="flabel" for="api-base">接口地址</label>
+        <input type="url" id="api-base" placeholder="https://api.openai.com/v1" autocomplete="off" spellcheck="false">
+        <label class="flabel" for="api-key">API Key</label>
+        <input type="password" id="api-key" placeholder="sk-…" autocomplete="off" spellcheck="false">
+        <label class="flabel" for="api-model">模型名</label>
+        <input type="text" id="api-model" placeholder="例如 gpt-4o-mini" autocomplete="off" spellcheck="false">
+      </div>
+
+      <button type="button" class="btn primary" id="parse-btn">解析并生成提示词</button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+
+      <div class="clarify hidden" id="clarify-box">
+        <h3>需求还没说清这几处</h3>
+        <ul id="clarify-list"></ul>
+        <p>已先用默认值填充中间的字段，你可以直接改字段，或在左侧补充后重新解析。</p>
+      </div>
+    </section>
+
+    <!-- 中栏：七字段 -->
+    <section class="card" aria-labelledby="h-fields">
+      <div class="step"><span class="num">2</span><h2 id="h-fields">七个字段，可直接编辑</h2><span class="en">FIELDS</span></div>
+      <p class="hint">改任何一个字段，右侧结果和评分都会实时更新。约束与校验规则每行一条。</p>
+      <div id="fields"></div>
+    </section>
+
+    <!-- 右栏：结果 + 评分 -->
+    <div>
+      <section class="card" aria-labelledby="h-output">
+        <div class="step"><span class="num">3</span><h2 id="h-output">生成结果</h2><span class="en">OUTPUT</span></div>
+        <div class="tabs" role="tablist" aria-label="输出格式">
+          <button type="button" role="tab" id="tab-prompt" aria-selected="true" data-tab="prompt">标准提示词</button>
+          <button type="button" role="tab" id="tab-json" aria-selected="false" data-tab="json">JSON</button>
+          <button type="button" role="tab" id="tab-yaml" aria-selected="false" data-tab="yaml">YAML</button>
+        </div>
+        <pre class="output" id="output" tabindex="0" aria-label="生成结果预览"></pre>
+        <div class="actions">
+          <button type="button" class="btn" id="copy-btn">复制</button>
+          <button type="button" class="btn" id="download-btn">下载</button>
+        </div>
+        <label class="flabel" for="tpl-name">存为模板<span class="note">保存在本机浏览器，随时载入复用</span></label>
+        <div class="tplrow">
+          <input type="text" id="tpl-name" placeholder="模板名，留空自动命名">
+          <button type="button" class="btn" id="tpl-save">保存模板</button>
+        </div>
+        <div class="tplrow">
+          <select id="tpl-select" aria-label="已保存的模板"></select>
+          <button type="button" class="btn ghost-danger" id="tpl-delete">删除</button>
+        </div>
+        <div class="meta" id="output-meta"></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-score">
+        <div class="step"><span class="num">4</span><h2 id="h-score">质量评分</h2><span class="en">SCORE</span></div>
+        <div class="score-head" style="margin-top:12px">
+          <div class="score-num"><span id="score-num">0</span><small> / 10</small></div>
+          <div class="score-label" id="score-label">—</div>
+        </div>
+        <div class="bar" role="progressbar" aria-label="提示词质量评分" aria-valuemin="0" aria-valuemax="10" id="score-bar-wrap"><i id="score-bar"></i></div>
+        <ul class="checks" id="checks"></ul>
+      </section>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="inner">
+    <span>本地规则解析全程在浏览器内完成，不联网、不上传你的输入。</span>
+    <span>大模型解析只直连你填写的接口，密钥仅存本机浏览器。</span>
+    <span>模板同样只存本机，换浏览器或清缓存后会消失，重要模板请下载备份。</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 基础工具 ---------- */
+  function $(id){ return document.getElementById(id); }
+  function trim(s){ return (s == null ? "" : String(s)).trim(); }
+  function lines(s){
+    return trim(s).split(/\r?\n/).map(function(x){ return x.replace(/^[-•·]\s*/,"").trim(); }).filter(Boolean);
+  }
+  function uniq(arr){
+    var seen = {}, out = [];
+    arr.forEach(function(x){ if(x && !seen[x]){ seen[x]=1; out.push(x); } });
+    return out;
+  }
+  var store = {
+    get: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k,v){ try { window.localStorage.setItem(k,v); return true; } catch(e){ return false; } }
+  };
+
+  /* ---------- 七字段定义 ---------- */
+  var FIELD_DEFS = [
+    { key:"role",          en:"Role",          zh:"角色",     rows:2, ph:"你是一个专业的……（专家身份、语气、立场）" },
+    { key:"task",          en:"Task",          zh:"任务",     rows:3, ph:"要模型做什么，一句话说清目标" },
+    { key:"input",         en:"Input",         zh:"输入",     rows:2, ph:"用户会提供什么资料（类型、来源、长度）" },
+    { key:"output_format", en:"Output Format", zh:"输出格式", rows:4, ph:"JSON / Markdown / 表格……写清结构与字段" },
+    { key:"constraints",   en:"Constraints",   zh:"约束",     rows:4, ph:"每行一条：必须做什么、不能做什么", note:"每行一条" },
+    { key:"examples",      en:"Examples",      zh:"示例",     rows:3, ph:"可选：给一个输入→输出的例子（few-shot），一致性会明显更好", note:"可选" },
+    { key:"validation",    en:"Validation",    zh:"校验规则", rows:3, ph:"每行一条可程序验证的要求，如：输出为合法 JSON", note:"每行一条" }
+  ];
+  var fieldEls = {};
+  (function buildFields(){
+    var host = $("fields");
+    FIELD_DEFS.forEach(function(def){
+      var label = document.createElement("label");
+      label.className = "flabel";
+      label.setAttribute("for", "f-" + def.key);
+      label.innerHTML = '<span class="en">[' + def.en + ']</span>' + def.zh +
+        (def.note ? '<span class="note">' + def.note + '</span>' : '');
+      var ta = document.createElement("textarea");
+      ta.id = "f-" + def.key;
+      ta.rows = def.rows;
+      ta.placeholder = def.ph;
+      ta.addEventListener("input", render);
+      host.appendChild(label);
+      host.appendChild(ta);
+      fieldEls[def.key] = ta;
+    });
+  })();
+
+  function readFields(){
+    var f = {};
+    FIELD_DEFS.forEach(function(d){ f[d.key] = trim(fieldEls[d.key].value); });
+    return f;
+  }
+  function writeFields(f){
+    FIELD_DEFS.forEach(function(d){
+      var v = f ? f[d.key] : "";
+      if (Array.isArray(v)) v = v.join("\n");
+      fieldEls[d.key].value = v == null ? "" : String(v);
+    });
+  }
+
+  /* ---------- 示例预设 ---------- */
+  var PRESETS = [
+    { name:"合同风险分析", text:"我会输入一段合同文本，帮我判断风险点，输出 JSON，不要编造，每条风险都要给出原文依据，按严重程度分级" },
+    { name:"文章总结",     text:"帮我总结一篇文章，输出 Markdown，控制在 300 字以内，保留关键数据，不要加入原文没有的观点" },
+    { name:"代码审查",     text:"我会贴一段代码，帮我做代码审查，找出 bug 和性能问题，按严重程度分级，给出修改后的版本，输出 Markdown 列表" },
+    { name:"小红书文案",   text:"帮我写小红书文案，口语化，带 emoji 和话题标签，控制在 500 字以内，给出 3 个标题备选" },
+    { name:"数据抽取",     text:"从一段新闻文本里抽取人名、地名和时间，输出 JSON，不要猜，抽不到的字段填 null" }
+  ];
+  (function buildChips(){
+    var host = $("preset-chips");
+    PRESETS.forEach(function(p, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = p.name;
+      b.addEventListener("click", function(){
+        $("nl-input").value = p.text;
+        host.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("active"); });
+        b.classList.add("active");
+        runParse();
+      });
+      host.appendChild(b);
+    });
+  })();
+
+  /* ---------- 本地规则解析 ---------- */
+  var ROLE_RULES = [
+    { re:/合同|法务|法律|条款|合规/, role:"你是一名资深法务顾问，熟悉合同审查与风险识别，判断严谨、只依据文本说话。", type:"contract" },
+    { re:/代码|程序|bug|函数|接口|重构|审查.*代码|code/i, role:"你是一名资深软件工程师，擅长代码审查，能定位缺陷、性能问题与可维护性风险。", type:"code" },
+    { re:/总结|摘要|提炼|概括|归纳/, role:"你是一名专业编辑，擅长提炼长文本的核心观点与关键信息，表达简洁准确。", type:"summary" },
+    { re:/小红书|文案|种草|标题|朋友圈|微博|公众号|营销|广告/, role:"你是一名资深文案策划，熟悉社交平台的表达习惯，擅长写抓人但不浮夸的文案。", type:"copy" },
+    { re:/抽取|提取|结构化|字段|实体/, role:"你是一名数据抽取专家，只从原文中提取明确出现的信息，不推测、不补全。", type:"extract" },
+    { re:/翻译|译成|译为/, role:"你是一名专业翻译，译文准确自然，保留原文的语气与专有名词。", type:"translate" },
+    { re:/分类|打标签|归类|判断.*类别/, role:"你是一名文本分类专家，分类标准一致，边界情况给出最接近的一类。", type:"classify" },
+    { re:/简历|面试|招聘/, role:"你是一名资深 HR 顾问，熟悉岗位要求与简历评估标准。", type:"hr" },
+    { re:/数据|表格|统计|报表|分析.*数/, role:"你是一名数据分析师，结论必须有数据依据，口径交代清楚。", type:"data" },
+    { re:/写|创作|故事|小说|诗歌|文章/, role:"你是一名专业作者，文笔流畅，结构完整，贴合目标读者的阅读习惯。", type:"writing" }
+  ];
+
+  var CONSTRAINT_RULES = [
+    { re:/不要编造|不能编造|别编|不许编|不要虚构/, c:"只基于输入内容作答，不得编造输入中不存在的事实" },
+    { re:/不要猜|不能猜|别猜|不要推测|不推测/, c:"信息不足时明确说明缺失，不得猜测或自行补全" },
+    { re:/原文依据|引用原文|给出依据|标注出处|原文出处/, c:"每个结论都必须给出原文依据（引用或定位到具体段落）" },
+    { re:/原文没有|不要加入|不加入|不要添加原文/, c:"不得加入原文没有的观点、数据或结论" },
+    { re:/口语化|口语|像朋友|聊天感/, c:"使用口语化表达，像朋友聊天一样自然，避免书面腔" },
+    { re:/emoji|表情符号/i, c:"适当加入 emoji 点缀，但不要堆砌" },
+    { re:/话题标签|#标签|hashtag/i, c:"文末带上相关的话题标签" },
+    { re:/严重程度|分级|优先级|按.*排序/, c:"按严重程度从高到低分级排序" },
+    { re:/修改后|改好的|修复后|给出.*版本/, c:"每个问题都要给出修改后的版本" },
+    { re:/保留.*数据|关键数据|数字不能改|保留数字/, c:"保留原文的关键数据与数字，不得改写或省略" },
+    { re:/抽不到|没有的字段|填 null|填null|空值/i, c:"抽取不到的字段填 null，不要用空字符串或猜测值代替" },
+    { re:/只输出|不要解释|别解释|不要废话|直接给/, c:"只输出结果本身，不要附加解释或寒暄" },
+    { re:/中文|用中文/, c:"使用中文输出" },
+    { re:/英文|用英文|english/i, c:"使用英文输出" },
+    { re:/正式|严肃|专业语气/, c:"语气正式、专业" },
+    { re:/幽默|搞笑|有趣/, c:"语气幽默有趣，但不牺牲准确性" }
+  ];
+
+  function detectInput(text, type){
+    var m;
+    var known = [
+      [/合同/, "合同文本全文"],
+      [/新闻/, "新闻文本"],
+      [/文章|长文|帖子/, "一篇文章的全文"],
+      [/代码|程序/, "一段源代码（注明语言更佳）"],
+      [/简历/, "候选人简历文本"],
+      [/会议记录|会议纪要|录音转写/, "会议记录或转写文本"],
+      [/表格|excel|csv/i, "表格数据"],
+      [/图片|照片|截图/, "一张图片"],
+      [/产品|商品/, "产品信息（名称、卖点、价格等）"],
+      [/主题|关键词|选题/, "一个主题或关键词"]
+    ];
+    for (var i = 0; i < known.length; i++){
+      if (known[i][0].test(text)) return { desc: known[i][1], known: true };
+    }
+    m = text.match(/(?:输入|贴|给|提供|发)(?:一段|一篇|一份|一个|一)?\s*([^，。；、]{2,14}?)(?:文本|内容|材料|资料)?(?:，|,|。|；|帮|让|$)/);
+    if (m && m[1] && !/^(我|你|它)/.test(m[1])) return { desc: "用户提供的" + m[1].trim(), known: true };
+    if (type === "copy" || type === "writing") return { desc: "写作主题与关键信息（产品/事件/观点）", known: false };
+    return { desc: "用户提供的文本内容", known: false };
+  }
+
+  function taskFor(type, text){
+    switch(type){
+      case "contract": return "分析用户提供的合同文本，识别潜在风险点，逐条说明风险内容与依据";
+      case "code":     return "审查用户提供的代码，找出缺陷、性能问题与可维护性风险，并给出修改建议";
+      case "summary":  return "总结用户提供的文章，提炼核心观点与关键信息";
+      case "copy":     return "根据用户给出的主题与信息，撰写一篇可直接发布的文案";
+      case "extract":  return "从用户提供的文本中抽取指定字段，整理为结构化数据";
+      case "translate":return "将用户提供的文本翻译成目标语言，保持原意与语气";
+      case "classify": return "对用户提供的文本进行分类，给出类别与判断依据";
+      case "hr":       return "评估用户提供的简历与岗位的匹配程度，指出亮点与短板";
+      case "data":     return "分析用户提供的数据，给出有依据的结论";
+      case "writing":  return "根据用户给出的主题与要求完成写作";
+      default: {
+        var t = text.replace(/^(请)?(帮我|麻烦|给我|我要|我想|需要你?)/, "").replace(/[。；;]+$/, "").trim();
+        return t || "完成用户在输入中描述的任务";
+      }
+    }
+  }
+
+  function outputFor(type, text, wordLimit, count){
+    var fmt = null;
+    if (/json/i.test(text)) fmt = "json";
+    else if (/yaml/i.test(text)) fmt = "yaml";
+    else if (/csv/i.test(text)) fmt = "csv";
+    else if (/markdown|md格式/i.test(text)) fmt = "markdown";
+    else if (/表格|table/i.test(text)) fmt = "table";
+    else if (/列表|清单|条目/.test(text)) fmt = "list";
+
+    var parts = [];
+    if (fmt === "json"){
+      if (type === "contract"){
+        parts.push('输出 JSON，结构如下：\n{\n  "risks": [\n    { "clause": "风险条款原文", "risk_level": "高/中/低", "reason": "风险说明", "evidence": "原文依据" }\n  ],\n  "summary": "整体风险概述"\n}');
+      } else if (type === "extract"){
+        var fields = [];
+        if (/人名|姓名|人物/.test(text)) fields.push('"persons": ["人名"]');
+        if (/地名|地点|城市/.test(text)) fields.push('"places": ["地名"]');
+        if (/时间|日期/.test(text)) fields.push('"times": ["时间"]');
+        if (/金额|价格|钱/.test(text)) fields.push('"amounts": ["金额"]');
+        if (/机构|公司|组织/.test(text)) fields.push('"organizations": ["机构名"]');
+        if (!fields.length) fields.push('"field": "抽取结果"');
+        parts.push("输出 JSON，结构如下：\n{\n  " + fields.join(",\n  ") + "\n}");
+      } else {
+        parts.push('输出 JSON，结构如下：\n{\n  "result": "",\n  "summary": "",\n  "suggestions": []\n}');
+      }
+    } else if (fmt === "yaml"){
+      parts.push("输出 YAML，字段命名使用英文小写加下划线，结构与任务字段一一对应");
+    } else if (fmt === "csv"){
+      parts.push("输出 CSV，第一行为表头，字段之间用英文逗号分隔，含逗号的内容用双引号包裹");
+    } else if (fmt === "table"){
+      parts.push("输出 Markdown 表格，列名与任务字段一一对应，每行一条记录");
+    } else if (fmt === "markdown" || fmt === "list"){
+      if (type === "summary"){
+        parts.push("输出 Markdown：先用一句话概括主旨，再用无序列表列出关键要点");
+      } else if (type === "code"){
+        parts.push("输出 Markdown 列表：每个问题一条，包含【严重程度】【位置】【问题】【修改后版本】");
+      } else {
+        parts.push("输出 Markdown，使用标题与无序列表组织内容，层次清楚");
+      }
+    } else {
+      if (type === "copy"){
+        parts.push("输出可直接发布的纯文本：标题在前，正文分段，段落之间空一行");
+      } else {
+        parts.push("输出结构清晰的纯文本，分点陈述，避免一整段堆叠");
+      }
+    }
+    if (count) parts.push("共输出 " + count.n + " " + count.unit + "（" + count.what + "）");
+    if (wordLimit) parts.push("总字数控制在 " + wordLimit + " 字以内");
+    return { text: parts.join("\n"), fmt: fmt };
+  }
+
+  function parseLocal(raw){
+    var text = trim(raw);
+    var missing = [];
+    var type = "generic", role = "";
+    for (var i = 0; i < ROLE_RULES.length; i++){
+      if (ROLE_RULES[i].re.test(text)){ role = ROLE_RULES[i].role; type = ROLE_RULES[i].type; break; }
+    }
+    if (!role) role = "你是一名专业助手，回答准确、结构清晰，只依据用户提供的信息作答。";
+
+    var wordMatch = text.match(/(\d+)\s*字/);
+    var wordLimit = wordMatch ? parseInt(wordMatch[1], 10) : null;
+    var count = null;
+    var countMatch = text.match(/(\d+)\s*(个|条|项|点)\s*([^，。；、]{0,6})/);
+    if (countMatch && !/字/.test(countMatch[3] || "")){
+      count = { n: parseInt(countMatch[1], 10), unit: countMatch[2], what: trim(countMatch[3]) || "条目" };
+    }
+
+    var inputInfo = detectInput(text, type);
+    var out = outputFor(type, text, wordLimit, count);
+
+    var constraints = [];
+    CONSTRAINT_RULES.forEach(function(r){ if (r.re.test(text)) constraints.push(r.c); });
+    if (type === "contract" && !/原文依据/.test(text)) constraints.push("每个结论都必须给出原文依据（引用或定位到具体段落）");
+    if ((type === "extract" || type === "contract") && !constraints.length)
+      constraints.push("只基于输入内容作答，不得编造输入中不存在的事实");
+    if (!constraints.length) constraints.push("信息不足时明确说明缺失项，不要自行编造补全");
+
+    var validation = [];
+    if (out.fmt === "json"){
+      validation.push("输出必须是合法 JSON，可被程序直接解析");
+      validation.push("JSON 字段齐全，字段名与输出格式定义完全一致");
+    }
+    if (out.fmt === "table") validation.push("输出为 Markdown 表格，列数与表头一致");
+    if (wordLimit) validation.push("总字数 ≤ " + wordLimit + " 字");
+    if (count) validation.push("输出条数恰好为 " + count.n + " " + count.unit);
+    if (/原文依据|引用原文/.test(text) || type === "contract") validation.push("每条结论都包含非空的原文依据");
+    if (/严重程度|分级/.test(text)) validation.push("每条结果都标注严重程度（高/中/低）");
+    if (!validation.length) validation.push("输出非空，且完整覆盖任务要求的全部内容");
+
+    var examples = "";
+    var exMatch = text.match(/(?:例如|比如|示例[:：]?)\s*([^。；;]{4,120})/);
+    if (exMatch) examples = "参考示例：" + trim(exMatch[1]);
+
+    if (!out.fmt) missing.push("输出格式没说清：要 JSON、Markdown、表格还是纯文本？已先按纯文本填充。");
+    if (!inputInfo.known) missing.push("输入类型没说清：用户会给你什么资料（文本、表格、图片…）？已先按通用文本填充。");
+    if (!wordLimit && (type === "summary" || type === "copy" || type === "writing"))
+      missing.push("长度没说清：希望输出多长（字数上限）？补充后会自动写入约束与校验。");
+    if (type === "generic")
+      missing.push("任务类型较模糊：补充动词会更准，如分析 / 抽取 / 分类 / 生成 / 改写。");
+
+    return {
+      fields: {
+        role: role,
+        task: taskFor(type, text),
+        input: inputInfo.desc,
+        output_format: out.text,
+        constraints: uniq(constraints).join("\n"),
+        examples: examples,
+        validation: uniq(validation).join("\n")
+      },
+      missing: missing
+    };
+  }
+
+  /* ---------- 大模型解析 ---------- */
+  var META_PROMPT = [
+    "你是一名提示词工程专家。用户会用自然语言描述一个想让大模型完成的任务，请把它拆解成结构化提示词字段。",
+    "只输出一个 JSON 对象，不要输出任何解释、不要用代码块包裹。JSON 必须包含以下字段：",
+    '{"role":"专家角色与语气","task":"要模型做什么","input":"用户会提供什么资料","output_format":"输出结构，含格式与字段定义","constraints":["约束，每条一个字符串"],"examples":"few-shot 示例，用户没给就填空字符串","validation":["可程序验证的规则，每条一个字符串"],"missing":["用户没说清、需要澄清的问题，没有就填空数组"]}',
+    "要求：语言简洁明确、避免歧义；用户没说清的输出格式/输入类型/长度要用合理默认值填充，并在 missing 里列出澄清问题；约束与校验规则要具体可执行；不要编造用户没提到的业务事实。"
+  ].join("\n");
+
+  function apiSettings(){
+    return {
+      base: trim($("api-base").value),
+      key: trim($("api-key").value),
+      model: trim($("api-model").value)
+    };
+  }
+  function saveApiSettings(){
+    store.set("prompt-tool-api-settings", JSON.stringify(apiSettings()));
+  }
+  function loadApiSettings(){
+    try {
+      var raw = store.get("prompt-tool-api-settings");
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (s.base) $("api-base").value = s.base;
+      if (s.key) $("api-key").value = s.key;
+      if (s.model) $("api-model").value = s.model;
+    } catch(e){ /* 忽略损坏的本地设置 */ }
+  }
+  ["api-base","api-key","api-model"].forEach(function(id){
+    $(id).addEventListener("input", saveApiSettings);
+  });
+
+  function parseWithApi(text){
+    var s = apiSettings();
+    if (!s.base) return Promise.reject(new Error("还没填接口地址"));
+    if (!s.key) return Promise.reject(new Error("还没填 API Key"));
+    if (!s.model) return Promise.reject(new Error("还没填模型名"));
+    var url = s.base.replace(/\/+$/, "");
+    if (!/\/chat\/completions$/.test(url)) url += "/chat/completions";
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + s.key },
+      body: JSON.stringify({
+        model: s.model,
+        temperature: 0.2,
+        messages: [
+          { role: "system", content: META_PROMPT },
+          { role: "user", content: text }
+        ]
+      })
+    }).then(function(res){
+      return res.text().then(function(body){
+        if (!res.ok) throw new Error("接口返回 HTTP " + res.status + "：" + body.slice(0, 200));
+        var data;
+        try { data = JSON.parse(body); }
+        catch(e){ throw new Error("接口返回的不是 JSON：" + body.slice(0, 200)); }
+        var content = data && data.choices && data.choices[0] && data.choices[0].message
+          ? data.choices[0].message.content : "";
+        if (!trim(content)) throw new Error("模型返回了空内容");
+        var cleaned = trim(content).replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+        var obj;
+        try { obj = JSON.parse(cleaned); }
+        catch(e){ throw new Error("模型输出不是合法 JSON，无法解析字段"); }
+        if (!obj || typeof obj !== "object" || !trim(obj.task))
+          throw new Error("模型输出缺少必填字段 task，校验未通过");
+        function asText(v){ return Array.isArray(v) ? v.map(trim).filter(Boolean).join("\n") : trim(v); }
+        return {
+          fields: {
+            role: asText(obj.role),
+            task: asText(obj.task),
+            input: asText(obj.input),
+            output_format: asText(obj.output_format),
+            constraints: asText(obj.constraints),
+            examples: asText(obj.examples),
+            validation: asText(obj.validation)
+          },
+          missing: Array.isArray(obj.missing) ? obj.missing.map(trim).filter(Boolean) : []
+        };
+      });
+    }).catch(function(err){
+      if (err instanceof TypeError)
+        throw new Error("请求没发出去（多半是接口未开放浏览器跨域 CORS，或地址不可达）");
+      throw err;
+    });
+  }
+
+  /* ---------- 渲染输出 ---------- */
+  var currentTab = "prompt";
+  function buildPrompt(f){
+    var parts = [];
+    parts.push("[Role]\n" + (f.role || "（待填写）"));
+    parts.push("[Task]\n" + (f.task || "（待填写）"));
+    parts.push("[Input]\n" + (f.input || "（待填写）"));
+    parts.push("[Output Format]\n" + (f.output_format || "（待填写）"));
+    var cons = lines(f.constraints);
+    parts.push("[Constraints]\n" + (cons.length ? cons.map(function(c){ return "- " + c; }).join("\n") : "- （待填写）"));
+    if (f.examples) parts.push("[Examples]\n" + f.examples);
+    var vals = lines(f.validation);
+    parts.push("[Validation]\n" + (vals.length ? vals.map(function(c){ return "- " + c; }).join("\n") : "- （待填写）"));
+    return parts.join("\n\n");
+  }
+  function buildJson(f){
+    return JSON.stringify({
+      role: f.role, task: f.task, input: f.input, output_format: f.output_format,
+      constraints: lines(f.constraints), examples: f.examples, validation: lines(f.validation)
+    }, null, 2);
+  }
+  function yamlScalar(s){ return JSON.stringify(s == null ? "" : String(s)); }
+  function buildYaml(f){
+    var out = [];
+    out.push("role: " + yamlScalar(f.role));
+    out.push("task: " + yamlScalar(f.task));
+    out.push("input: " + yamlScalar(f.input));
+    out.push("output_format: " + yamlScalar(f.output_format));
+    var cons = lines(f.constraints);
+    out.push("constraints:" + (cons.length ? "\n" + cons.map(function(c){ return "  - " + yamlScalar(c); }).join("\n") : " []"));
+    out.push("examples: " + yamlScalar(f.examples));
+    var vals = lines(f.validation);
+    out.push("validation:" + (vals.length ? "\n" + vals.map(function(c){ return "  - " + yamlScalar(c); }).join("\n") : " []"));
+    return out.join("\n");
+  }
+  function currentOutput(){
+    var f = readFields();
+    if (currentTab === "json") return buildJson(f);
+    if (currentTab === "yaml") return buildYaml(f);
+    return buildPrompt(f);
+  }
+
+  /* ---------- 质量评分 ---------- */
+  function scoreFields(f){
+    var cons = lines(f.constraints), vals = lines(f.validation);
+    var checks = [
+      { name:"任务明确", pts:2, pass: f.task.length >= 8,
+        why: f.task.length >= 8 ? "" : "Task 太短或为空，写清要模型做什么" },
+      { name:"输入已定义", pts:1.5, pass: f.input.length >= 4,
+        why: f.input.length >= 4 ? "" : "说明用户会提供什么资料" },
+      { name:"输出格式可验证", pts:2,
+        pass: /json|markdown|表格|列表|csv|yaml|字|条|字段|结构/i.test(f.output_format) && f.output_format.length >= 6,
+        why: "写清格式与字段，如 JSON 结构、字数上限" },
+      { name:"约束可执行", pts:1.5, pass: cons.length >= 1 && cons.join("").length >= 8,
+        why: cons.length ? "" : "至少一条具体约束，如只基于原文" },
+      { name:"有校验规则", pts:1.5, pass: vals.length >= 1,
+        why: vals.length ? "" : "加一条可程序验证的规则" },
+      { name:"有 few-shot 示例", pts:0.5, pass: f.examples.length >= 6,
+        why: f.examples.length >= 6 ? "" : "可选：给一个例子，一致性更好" },
+      { name:"角色已设定", pts:1, pass: f.role.length >= 6,
+        why: f.role.length >= 6 ? "" : "给模型一个专家身份" }
+    ];
+    checks.forEach(function(c){ if (c.pass) c.why = ""; });
+    var total = checks.reduce(function(sum, c){ return sum + (c.pass ? c.pts : 0); }, 0);
+    return { total: Math.round(total * 10) / 10, checks: checks };
+  }
+  function scoreLabel(s){
+    if (s >= 9) return "结构完整，可直接投入使用";
+    if (s >= 7.5) return "质量不错，补上未过项更稳";
+    if (s >= 5.5) return "能用，但有明显短板";
+    if (s >= 3) return "字段缺得较多，先补任务与输出格式";
+    return "还只是草稿，逐项补齐吧";
+  }
+
+  function render(){
+    var f = readFields();
+    var text = currentOutput();
+    $("output").textContent = text;
+    $("output-meta").textContent = text.length + " 字符 · " + text.split("\n").length + " 行";
+    var scored = scoreFields(f);
+    $("score-num").textContent = (scored.total % 1 === 0 ? scored.total.toFixed(0) : scored.total.toFixed(1));
+    $("score-label").textContent = scoreLabel(scored.total);
+    $("score-bar").style.width = (scored.total * 10) + "%";
+    $("score-bar-wrap").setAttribute("aria-valuenow", scored.total);
+    var host = $("checks");
+    host.innerHTML = "";
+    scored.checks.forEach(function(c){
+      var li = document.createElement("li");
+      if (c.pass) li.className = "pass";
+      li.innerHTML = '<span class="mark">' + (c.pass ? "✓" : "·") + '</span>' +
+        '<span>' + c.name + (c.why ? '<span class="why">' + c.why + '</span>' : '') + '</span>' +
+        '<span class="pts">' + (c.pass ? "+" : "") + c.pts + '</span>';
+      host.appendChild(li);
+    });
+  }
+
+  /* ---------- 状态与澄清 ---------- */
+  function setStatus(msg, kind){
+    var el = $("status");
+    el.textContent = msg || "";
+    el.className = "status" + (kind ? " " + kind : "");
+  }
+  function showClarify(missing){
+    var box = $("clarify-box"), list = $("clarify-list");
+    list.innerHTML = "";
+    if (!missing || !missing.length){ box.classList.add("hidden"); return; }
+    missing.forEach(function(q){
+      var li = document.createElement("li");
+      li.textContent = q;
+      list.appendChild(li);
+    });
+    box.classList.remove("hidden");
+  }
+
+  /* ---------- 解析流程 ---------- */
+  var mode = "local";
+  function setMode(next){
+    mode = next;
+    $("mode-local").setAttribute("aria-pressed", String(next === "local"));
+    $("mode-api").setAttribute("aria-pressed", String(next === "api"));
+    $("api-settings").classList.toggle("hidden", next !== "api");
+    $("parse-btn").textContent = next === "api" ? "用大模型解析并生成" : "解析并生成提示词";
+  }
+  $("mode-local").addEventListener("click", function(){ setMode("local"); });
+  $("mode-api").addEventListener("click", function(){ setMode("api"); });
+
+  var parsing = false;
+  function applyResult(result){
+    writeFields(result.fields);
+    showClarify(result.missing);
+    render();
+  }
+  function runParse(){
+    var text = trim($("nl-input").value);
+    if (!text){ setStatus("先在左侧写一句需求，或点一个示例试试。", "warn"); $("nl-input").focus(); return; }
+    if (parsing) return;
+    if (mode === "local"){
+      applyResult(parseLocal(text));
+      setStatus("本地规则解析完成，字段可继续编辑。", "ok");
+      return;
+    }
+    parsing = true;
+    var btn = $("parse-btn");
+    btn.disabled = true;
+    btn.textContent = "大模型解析中…";
+    setStatus("正在直连你填写的接口解析…");
+    parseWithApi(text).then(function(result){
+      applyResult(result);
+      setStatus("大模型解析完成，字段可继续编辑。", "ok");
+    }).catch(function(err){
+      applyResult(parseLocal(text));
+      setStatus("大模型解析失败：" + err.message + "。已自动回退到本地规则解析，结果在中间栏。", "err");
+    }).then(function(){
+      parsing = false;
+      btn.disabled = false;
+      btn.textContent = "用大模型解析并生成";
+    });
+  }
+  $("parse-btn").addEventListener("click", runParse);
+  $("nl-input").addEventListener("keydown", function(e){
+    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") runParse();
+  });
+
+  /* ---------- Tabs / 复制 / 下载 ---------- */
+  document.querySelectorAll(".tabs button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      currentTab = btn.getAttribute("data-tab");
+      document.querySelectorAll(".tabs button").forEach(function(b){
+        b.setAttribute("aria-selected", String(b === btn));
+      });
+      render();
+    });
+  });
+
+  $("copy-btn").addEventListener("click", function(){
+    var text = currentOutput();
+    function done(){ setStatus("已复制到剪贴板。", "ok"); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ setStatus("复制失败，请长按/选中右侧文本手动复制。", "err"); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  $("download-btn").addEventListener("click", function(){
+    var ext = currentTab === "json" ? "json" : currentTab === "yaml" ? "yaml" : "txt";
+    var mime = currentTab === "json" ? "application/json" : "text/plain";
+    var blob = new Blob([currentOutput()], { type: mime + ";charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "structured-prompt." + ext;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    setStatus("已下载 structured-prompt." + ext + "。", "ok");
+  });
+
+  /* ---------- 模板 ---------- */
+  var TPL_KEY = "prompt-tool-templates";
+  function loadTemplates(){
+    try { return JSON.parse(store.get(TPL_KEY) || "{}") || {}; }
+    catch(e){ return {}; }
+  }
+  function refreshTemplateSelect(selected){
+    var tpls = loadTemplates();
+    var sel = $("tpl-select");
+    sel.innerHTML = "";
+    var names = Object.keys(tpls).sort();
+    if (!names.length){
+      var opt = document.createElement("option");
+      opt.value = ""; opt.textContent = "（还没有保存的模板）";
+      sel.appendChild(opt);
+      sel.disabled = true;
+      $("tpl-delete").disabled = true;
+      return;
+    }
+    sel.disabled = false;
+    $("tpl-delete").disabled = false;
+    var placeholder = document.createElement("option");
+    placeholder.value = ""; placeholder.textContent = "选择模板载入…";
+    sel.appendChild(placeholder);
+    names.forEach(function(name){
+      var opt = document.createElement("option");
+      opt.value = name; opt.textContent = name;
+      sel.appendChild(opt);
+    });
+    if (selected) sel.value = selected;
+  }
+  $("tpl-save").addEventListener("click", function(){
+    var f = readFields();
+    if (!f.task){ setStatus("Task 还是空的，先解析或填写字段再存模板。", "warn"); return; }
+    var name = trim($("tpl-name").value);
+    if (!name){
+      var base = (f.role.replace(/^你是一名|^你是一个/, "").slice(0, 12) || "提示词模板");
+      name = base + " · " + new Date().toLocaleString("zh-CN", { month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit" });
+    }
+    var tpls = loadTemplates();
+    tpls[name] = { fields: f, savedAt: new Date().toISOString() };
+    if (!store.set(TPL_KEY, JSON.stringify(tpls))){
+      setStatus("浏览器拒绝了本地存储，模板没存上——请改用下载备份。", "err");
+      return;
+    }
+    $("tpl-name").value = "";
+    refreshTemplateSelect(name);
+    setStatus("模板「" + name + "」已保存到本机浏览器。", "ok");
+  });
+  $("tpl-select").addEventListener("change", function(){
+    var name = this.value;
+    if (!name) return;
+    var tpls = loadTemplates();
+    if (tpls[name] && tpls[name].fields){
+      writeFields(tpls[name].fields);
+      showClarify([]);
+      render();
+      setStatus("已载入模板「" + name + "」。", "ok");
+    }
+  });
+  $("tpl-delete").addEventListener("click", function(){
+    var name = $("tpl-select").value;
+    if (!name){ setStatus("先在下拉里选一个要删除的模板。", "warn"); return; }
+    var tpls = loadTemplates();
+    delete tpls[name];
+    store.set(TPL_KEY, JSON.stringify(tpls));
+    refreshTemplateSelect();
+    setStatus("模板「" + name + "」已删除。", "ok");
+  });
+
+  /* ---------- 初始化：默认载入第一个示例 ---------- */
+  loadApiSettings();
+  refreshTemplateSelect();
+  $("nl-input").value = PRESETS[0].text;
+  var firstChip = $("preset-chips").querySelector(".chip");
+  if (firstChip) firstChip.classList.add("active");
+  applyResult(parseLocal(PRESETS[0].text));
+  setStatus("已载入示例「合同风险分析」，改左侧需求或点其它示例即可重新解析。", "ok");
+})();
+</script>
+</body>
+</html>
