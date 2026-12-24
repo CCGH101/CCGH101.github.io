@@ -4,104 +4,276 @@
 <script src="gate.js"></script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="color-scheme" content="light" />
+<meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>小工具</title>
+<title>小工具 · Tools</title>
 <style>
   :root{
-    --bg:#fffaf5; --surface:#ffffff; --ink:#221407; --ink-2:#7a5a44; --ink-3:#b08a6d;
-    --line:#f3ddcb; --accent:#e85d04; --accent-deep:#c24e02;
+    --bg:#07080c; --bg2:#0c0e14; --surface:rgba(255,255,255,.045); --surface2:rgba(255,255,255,.08);
+    --ink:#f4f1ea; --ink2:#a8a29a; --ink3:#6f6a63; --line:rgba(255,255,255,.09);
+    --accent:#ff7a1a; --accent2:#ffb347; --violet:#8b7cf6; --teal:#2dd4bf;
+    --radius:20px; --ease:cubic-bezier(.22,1,.36,1);
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
-  .wrap{max-width:640px;margin:0 auto;padding:72px 24px 64px}
-  .brand{font-size:13px;letter-spacing:.35em;color:var(--accent);font-weight:700}
-  h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-size:44px;line-height:1.15;margin:18px 0 12px;font-weight:600}
-  .sub{color:var(--ink-2);font-size:16px;line-height:1.7;margin:0 0 48px}
-  .rule{height:1px;background:var(--line);margin:0 0 8px}
-  .tool{display:flex;align-items:baseline;gap:16px;padding:22px 4px;text-decoration:none;color:var(--ink);
-    border-bottom:1px solid var(--line)}
-  .tool:hover .name{color:var(--accent-deep)}
-  .no{font-family:Georgia,serif;font-style:italic;color:var(--ink-3);font-size:15px;min-width:28px}
-  .name{font-size:19px;font-weight:600;transition:color .15s}
-  .desc{color:var(--ink-2);font-size:14px;margin-top:4px;line-height:1.6}
-  .arrow{margin-left:auto;color:var(--accent);font-size:18px}
-  footer{margin-top:56px;color:var(--ink-3);font-size:13px}
-  footer a{color:var(--ink-2)}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  #aurora{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.85;pointer-events:none}
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+  .wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 24px 80px}
+  /* nav */
+  nav{display:flex;align-items:center;gap:14px;padding:22px 0}
+  .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#140a02;
+    background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 6px 24px rgba(255,122,26,.35)}
+  .brand{font-weight:700;letter-spacing:.02em}
+  .brand small{display:block;font-weight:500;color:var(--ink3);font-size:11px;letter-spacing:.28em}
+  .nav-right{margin-left:auto;display:flex;gap:10px;align-items:center}
+  .pill{font-size:12.5px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:var(--surface)}
+  .pill b{color:var(--teal);font-weight:600}
+  /* hero */
+  .hero{padding:72px 0 54px;max-width:820px}
+  .kicker{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;letter-spacing:.22em;color:var(--accent2);
+    border:1px solid rgba(255,179,71,.3);background:rgba(255,122,26,.08);padding:7px 14px;border-radius:999px}
+  .kicker i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  h1{font-size:clamp(44px,7.5vw,84px);line-height:1.04;margin:26px 0 20px;font-weight:800;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(92deg,var(--accent2),var(--accent) 45%,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--ink2);font-size:clamp(15.5px,2vw,18.5px);line-height:1.75;margin:0 0 36px;max-width:620px}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .cta{position:relative;display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#180b02;font-weight:700;
+    font-size:16px;padding:16px 30px;border-radius:16px;background:linear-gradient(135deg,var(--accent2),var(--accent));
+    box-shadow:0 12px 36px rgba(255,122,26,.38),inset 0 1px 0 rgba(255,255,255,.5);
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(255,122,26,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+  .cta:active{transform:translateY(0) scale(.98)}
+  .cta .arr{transition:transform .35s var(--ease)}
+  .cta:hover .arr{transform:translateX(4px)}
+  .cta-ghost{color:var(--ink);background:var(--surface);border:1px solid var(--line);box-shadow:none;font-weight:600}
+  .cta-ghost:hover{background:var(--surface2);box-shadow:none}
+  .stats{display:flex;gap:38px;margin-top:48px;flex-wrap:wrap}
+  .stat b{font-size:26px;font-weight:800;display:block;letter-spacing:-.01em}
+  .stat span{color:var(--ink3);font-size:12.5px;letter-spacing:.08em}
+  /* toolbar */
+  .toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:26px 0 22px;position:sticky;top:14px;z-index:5;
+    padding:12px;border:1px solid var(--line);border-radius:18px;background:rgba(10,11,16,.72);backdrop-filter:blur(14px)}
+  .search{flex:1;min-width:200px;display:flex;align-items:center;gap:10px;background:var(--surface);
+    border:1px solid var(--line);border-radius:12px;padding:11px 15px;transition:border-color .2s}
+  .search:focus-within{border-color:rgba(255,179,71,.55)}
+  .search svg{flex:none;opacity:.55}
+  .search input{flex:1;background:none;border:0;outline:0;color:var(--ink);font-size:15px;font-family:inherit}
+  .search input::placeholder{color:var(--ink3)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink2);
+    font-size:13.5px;padding:9px 16px;border-radius:999px;font-family:inherit;transition:all .25s var(--ease)}
+  .chip:hover{color:var(--ink);background:var(--surface2)}
+  .chip.on{color:#180b02;background:linear-gradient(135deg,var(--accent2),var(--accent));border-color:transparent;font-weight:700}
+  /* bento grid */
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .card{position:relative;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);
+    grid-column:span 2;padding:26px;border-radius:var(--radius);border:1px solid var(--line);
+    background:linear-gradient(160deg,var(--surface2),var(--surface) 55%);
+    transition:transform .4s var(--ease),border-color .4s,box-shadow .4s;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,150,60,.14),transparent 65%)}
+  .card:hover{transform:translateY(-4px);border-color:rgba(255,179,71,.4);box-shadow:0 22px 48px rgba(0,0,0,.45)}
+  .card:hover::before{opacity:1}
+  .card.wide{grid-column:span 3}
+  .card .top{display:flex;align-items:center;gap:12px}
+  .icon{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:19px;
+    background:rgba(255,255,255,.06);border:1px solid var(--line)}
+  .tag{margin-left:auto;font-size:11px;letter-spacing:.14em;color:var(--ink3);border:1px solid var(--line);
+    padding:4px 10px;border-radius:999px}
+  .card h2{font-size:19px;margin:2px 0 0;font-weight:700;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--ink2);font-size:14px;line-height:1.7;flex:1}
+  .go{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--accent2)}
+  .go .arr{transition:transform .35s var(--ease)}
+  .card:hover .go .arr{transform:translateX(4px)}
+  .card.hide{display:none}
+  .empty{display:none;text-align:center;color:var(--ink3);padding:56px 0;font-size:15px}
+  footer{margin-top:64px;padding-top:26px;border-top:1px solid var(--line);
+    display:flex;gap:14px;flex-wrap:wrap;color:var(--ink3);font-size:13px}
+  footer .right{margin-left:auto}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media (max-width:900px){.card,.card.wide{grid-column:span 3}}
+  @media (max-width:600px){
+    .card,.card.wide{grid-column:span 6}
+    .hero{padding:44px 0 36px}.stats{gap:24px}.pill{display:none}
+    .toolbar{top:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important}
+    .reveal{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="brand">TOOLS</div>
-    <h1>小工具</h1>
-    <p class="sub">一些随手做的小工具，打开就能用，不用注册，所有生成都在本地完成。</p>
-    <div class="rule"></div>
-    <a class="tool" href="account-generator.html">
-      <span class="no">01</span>
-      <span>
-        <span class="name">随机账号 · 密码 · 名字生成器</span>
-        <div class="desc">一次生成成套组合：单个英文词名字 + 10 位以内短账号（可加自定义后缀）+ 特殊字符只有「.」的密码。</div>
-      </span>
-      <span class="arrow">→</span>
+<canvas id="aurora" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="wrap">
+  <nav>
+    <div class="logo">工</div>
+    <div class="brand">小工具<small>TOOLS</small></div>
+    <div class="nav-right">
+      <span class="pill"><b>●</b> 全部本地运行 · 零注册</span>
+      <span class="pill">深色重做版</span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="kicker"><i></i>PERSONAL TOOLBOX</span>
+    <h1>随手打开，<br/>就能用的<span class="grad">小工具</span>。</h1>
+    <p class="sub">提示词生成、C 站热门榜、资产库、歌单播放器——不用注册，生成都在本地完成。挑一个开始，或者先搜一下你想要的。</p>
+    <div class="cta-row">
+      <a class="cta" href="krea-prompt-generator.html">开始生成提示词 <span class="arr">→</span></a>
+      <a class="cta cta-ghost" href="#tools">浏览全部 8 个工具</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>工具</span></div>
+      <div class="stat"><b>811</b><span>KREA2 选项</span></div>
+      <div class="stat"><b>6,162</b><span>形衣颜参考</span></div>
+      <div class="stat"><b>0</b><span>注册 / 上传</span></div>
+    </div>
+  </header>
+
+  <div class="toolbar" id="tools">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="搜索工具：提示词、LoRA、歌单…" autocomplete="off" />
+    </label>
+    <div class="chips" role="tablist">
+      <button class="chip on" data-cat="all">全部</button>
+      <button class="chip" data-cat="prompt">提示词</button>
+      <button class="chip" data-cat="civitai">C 站榜单</button>
+      <button class="chip" data-cat="life">日常</button>
+    </div>
+  </div>
+
+  <main class="grid" id="grid">
+    <a class="card wide reveal" data-cat="prompt" data-kw="krea2 提示词 prompt 生成 lora 冲突 随机" href="krea-prompt-generator.html">
+      <div class="top"><span class="icon">✦</span><span class="tag">PROMPT</span></div>
+      <h2>Krea2 提示词生成工具</h2>
+      <p>点选媒介、风格、主体、场景、光线等 22 个分类，拼出 Krea2 自然语言提示词。带冲突检查、智能随机 / 补齐和 LoRA 推荐，一键复制。</p>
+      <span class="go">打开工具 <span class="arr">→</span></span>
     </a>
-    <a class="tool" href="krea-prompt-generator.html">
-      <span class="no">02</span>
-      <span>
-        <span class="name">Krea2 提示词生成工具</span>
-        <div class="desc">点选媒介、风格、主体、场景、光线等分类，拼出 Krea2 自然语言提示词，带冲突检查、智能随机 / 补齐和 LoRA 推荐，一键复制。</div>
-      </span>
-      <span class="arrow">→</span>
+    <a class="card reveal" data-cat="prompt" data-kw="illustrious 插画 danbooru 标签 负面 comfyui" href="illustrious-prompt-generator.html">
+      <div class="top"><span class="icon">❋</span><span class="tag">PROMPT</span></div>
+      <h2>Illustrious 提示词工具</h2>
+      <p>点选拼出 Danbooru 风格英文标签串，带负面提示词区、冲突检查和 LoRA 推荐，复制即可喂进 ComfyUI / WebUI。</p>
+      <span class="go">打开工具 <span class="arr">→</span></span>
     </a>
-    <a class="tool" href="illustrious-prompt-generator.html">
-      <span class="no">03</span>
-      <span>
-        <span class="name">Illustrious 插画系提示词生成工具</span>
-        <div class="desc">Illustrious 版：点选拼出 Danbooru 风格英文标签串，带负面提示词区、冲突检查和 Illustrious LoRA 推荐，复制即可喂进 ComfyUI / WebUI。</div>
-      </span>
-      <span class="arrow">→</span>
+    <a class="card reveal" data-cat="civitai" data-kw="civitai c站 krea2 热门 新图 资产库 amd 分析" href="civitai-krea2.html">
+      <div class="top"><span class="icon">◈</span><span class="tag">CIVITAI</span></div>
+      <h2>C站 Krea2 热门新图</h2>
+      <p>日、周、月热门榜每日更新，点开看大图、复制作者提示词，一键存入资产库并用 AMD 模型拆解优化。</p>
+      <span class="go">看榜单 <span class="arr">→</span></span>
     </a>
-    <a class="tool" href="civitai-krea2.html">
-      <span class="no">04</span>
-      <span>
-        <span class="name">C站 Krea2 热门新图</span>
-        <div class="desc">每天自动更新 Civitai 上 Krea 2 / Krea 2 Turbo 的日、周、月热门榜，图片是 CDN 直链可直接下载，点开看大图、复制作者公开的提示词喂回 Krea 2。看中哪张一键添加到资产库整份保存，资产库可接入 AMD 模型 API 拆解提示词、给优化版并送去提示词工具，带去城堡过滤和本地收藏。</div>
-      </span>
-      <span class="arrow">→</span>
+    <a class="card reveal" data-cat="civitai" data-kw="civitai c站 krea2 lora 热门 触发词 收藏" href="civitai-krea2-loras.html">
+      <div class="top"><span class="icon">⬡</span><span class="tag">CIVITAI</span></div>
+      <h2>C站 Krea2 热门 LoRA</h2>
+      <p>日、周、月各 Top 50，每条最多 8 张示例图，带画廊、文件大小，一键复制触发词，本地收藏。</p>
+      <span class="go">看榜单 <span class="arr">→</span></span>
     </a>
-    <a class="tool" href="civitai-krea2-loras.html">
-      <span class="no">05</span>
-      <span>
-        <span class="name">C站 Krea2 热门 LoRA</span>
-        <div class="desc">每天自动更新 Civitai 上 Krea 2 / Krea 2 Turbo 的 LoRA 热门榜，日、周、月各 Top 50，每条最多 8 张示例图，点开看画廊、介绍、文件大小，一键复制触发词，带本地收藏。</div>
-      </span>
-      <span class="arrow">→</span>
+    <a class="card reveal" data-cat="civitai" data-kw="civitai c站 海螺 h3 minimax lora 热门 触发词" href="civitai-h3-loras.html">
+      <div class="top"><span class="icon">◎</span><span class="tag">CIVITAI</span></div>
+      <h2>C站 海螺H3 热门 LoRA</h2>
+      <p>MiniMax H3 的 LoRA 热门榜，日、周、月各 Top 50，带下载量、点赞、触发词和文件大小。</p>
+      <span class="go">看榜单 <span class="arr">→</span></span>
     </a>
-    <a class="tool" href="civitai-h3-loras.html">
-      <span class="no">06</span>
-      <span>
-        <span class="name">C站 海螺H3 热门 LoRA</span>
-        <div class="desc">Civitai 上 MiniMax H3（海螺）的 LoRA 热门榜，日、周、月各 Top 50，每条最多 8 张示例图，带下载量、点赞、触发词和文件大小，点开直达 C 站原页。</div>
-      </span>
-      <span class="arrow">→</span>
+    <a class="card wide reveal" data-cat="life" data-kw="形衣颜 动作 服饰 面孔 参考 角色 配方 pose" href="pose-atlas/">
+      <div class="top"><span class="icon">♡</span><span class="tag">REFERENCE</span></div>
+      <h2>形衣颜手册</h2>
+      <p>动作 · 服饰 · 面孔参考库：1,439 组动作、3,224 套服饰、1,499 张面孔，选三张拼出你的角色配方。</p>
+      <span class="go">打开手册 <span class="arr">→</span></span>
     </a>
-    <a class="tool" href="music-player.html">
-      <span class="no">07</span>
-      <span>
-        <span class="name">我的歌单播放器</span>
-        <div class="desc">HeartMuLa 生成的 10 首原创歌在线播放：CD 旋转封面、频谱律动、每首专属粒子氛围，歌词随播放滚动高亮，点任意一行跳到那句开播。</div>
-      </span>
-      <span class="arrow">→</span>
+    <a class="card reveal" data-cat="life" data-kw="歌单 播放器 音乐 heartmula 歌词 cd" href="music-player.html">
+      <div class="top"><span class="icon">♪</span><span class="tag">MUSIC</span></div>
+      <h2>我的歌单播放器</h2>
+      <p>HeartMuLa 生成的 10 首原创歌：CD 旋转封面、频谱律动、歌词滚动高亮，点任意一行跳到那句。</p>
+      <span class="go">去听歌 <span class="arr">→</span></span>
     </a>
-    <a class="tool" href="pose-atlas/">
-      <span class="no">08</span>
-      <span>
-        <span class="name">形衣颜手册</span>
-        <div class="desc">动作·服饰·面孔参考库：1,439 组动作、3,224 套服饰、1,499 张面孔，选三张拼角色配方，带密码门。</div>
-      </span>
-      <span class="arrow">→</span>
+    <a class="card reveal" data-cat="life" data-kw="账号 密码 名字 生成器 随机" href="account-generator.html">
+      <div class="top"><span class="icon">⚿</span><span class="tag">UTILITY</span></div>
+      <h2>随机账号 · 密码 · 名字</h2>
+      <p>一次生成成套组合：英文词名字 + 10 位以内短账号（可加后缀）+ 特殊字符只有「.」的密码。</p>
+      <span class="go">打开工具 <span class="arr">→</span></span>
     </a>
-    <footer>© 2026</footer>
   </main>
+  <div class="empty" id="empty">没找到这个工具，换个词试试。</div>
+
+  <footer>
+    <span>© 2026 小工具</span>
+    <span>所有生成都在本地完成</span>
+    <span class="right">深色重做版</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* --- aurora shader-style background (lightweight canvas, pauses offscreen/hidden) --- */
+  var cv=document.getElementById('aurora'),ctx=cv.getContext('2d'),W,H,t=0,raf=null;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(){W=cv.width=Math.ceil(innerWidth/2);H=cv.height=Math.ceil(innerHeight/2);}
+  resize();addEventListener('resize',resize);
+  var blobs=[
+    {x:.18,y:.08,r:.55,c:'255,122,26',a:.30,sx:.00011,sy:.00007,p:0},
+    {x:.85,y:.15,r:.5,c:'139,124,246',a:.24,sx:.00009,sy:.00012,p:2.1},
+    {x:.55,y:.75,r:.6,c:'45,212,191',a:.13,sx:.00007,sy:.00009,p:4.2},
+    {x:.1,y:.9,r:.45,c:'255,179,71',a:.16,sx:.00013,sy:.00006,p:1.3}
+  ];
+  function frame(ts){
+    t=ts||0;ctx.clearRect(0,0,W,H);ctx.fillStyle='#07080c';ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    for(var i=0;i<blobs.length;i++){var b=blobs[i];
+      var x=(b.x+Math.sin(t*b.sx+b.p)*.09)*W, y=(b.y+Math.cos(t*b.sy+b.p)*.09)*H, r=b.r*Math.max(W,H);
+      var g=ctx.createRadialGradient(x,y,0,x,y,r);
+      g.addColorStop(0,'rgba('+b.c+','+b.a+')');g.addColorStop(1,'rgba('+b.c+',0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fill();
+    }
+    ctx.globalCompositeOperation='source-over';
+    if(!reduced&&!document.hidden)raf=requestAnimationFrame(frame);
+  }
+  frame(0);
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden&&!reduced){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}
+  });
+
+  /* --- search + category filter --- */
+  var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),
+      chips=[].slice.call(document.querySelectorAll('.chip')),empty=document.getElementById('empty'),cat='all';
+  function apply(){
+    var kw=q.value.trim().toLowerCase(),shown=0;
+    cards.forEach(function(c){
+      var ok=(cat==='all'||c.dataset.cat===cat)&&(!kw||(c.dataset.kw+' '+c.textContent).toLowerCase().indexOf(kw)>-1);
+      c.classList.toggle('hide',!ok);if(ok)shown++;
+    });
+    empty.style.display=shown?'none':'block';
+  }
+  q.addEventListener('input',apply);
+  chips.forEach(function(ch){ch.addEventListener('click',function(){
+    chips.forEach(function(c){c.classList.remove('on')});ch.classList.add('on');cat=ch.dataset.cat;apply();
+  });});
+
+  /* --- card spotlight + reveal --- */
+  cards.forEach(function(c){c.addEventListener('pointermove',function(e){
+    var r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });});
+  if('IntersectionObserver' in window&&!reduced){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+    });},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el,i){
+      el.style.transitionDelay=(i%3*70)+'ms';io.observe(el);
+    });
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+  }
+})();
+</script>
 </body>
 </html>

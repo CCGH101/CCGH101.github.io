@@ -1,0 +1,72 @@
+/* 小工具重做预览 · 共享设计系统（铺到 8 个内页，覆盖各页原有 CSS 变量）
+   设计语言：深色底 + 极光渐变 + 玻璃面 + 琥珀强调色，与首页一致。
+   回滚：删掉各页 head 里的 theme 注入块即可恢复原样式。 */
+:root{
+  --bg:#07080c; --bg-deep:#0a0b10;
+  --surface:#12141c; --surface-2:#171a24; --surface-3:#1d212e;
+  --panel:#12141c; --panel2:#171a24; --panel-2:#171a24;
+  --card:#12141c; --imgbg:#171a24; --sidebar:#0c0e14;
+  --ink:#f4f1ea; --ink-2:#a8a29a; --ink-soft:#a8a29a; --muted:#a8a29a;
+  --ink-3:#7d786f; --ink-faint:#7d786f; --faint:#5f5a53;
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.14); --line2:rgba(255,255,255,.14);
+  --accent:#ff7a1a; --accent-deep:#ff8c3a; --accent-ink:#1a0d02;
+  --accent-soft:rgba(255,122,26,.16); --accent-bg:rgba(255,122,26,.16);
+  --chip:#171a24; --chip-on:#ff7a1a; --pill-hover:rgba(255,122,26,.22);
+  --gold:#ffb347; --silver:#c0c6d4; --bronze:#e0a458;
+  --ok:#4ade80; --ok-bg:rgba(74,222,128,.14);
+  --warn:#fbbf24; --warn-bg:rgba(251,191,36,.14);
+  --hard:#ff6b5e; --pink:#fb7185; --pink-bg:rgba(251,113,133,.14);
+  --black:#f4f1ea; --black-ink:#14100a; --night:#8b7cf6;
+  --gal-bg:#0a0b10; --gal-thumb:#171a24;
+  --shadow:0 18px 44px rgba(0,0,0,.5);
+  --cover-shadow:0 18px 44px rgba(0,0,0,.55);
+  --radius:16px;
+  color-scheme:dark;
+}
+html{background:#07080c}
+body{
+  background:
+    radial-gradient(900px 520px at 12% -6%,rgba(255,122,26,.16),transparent 62%),
+    radial-gradient(820px 520px at 88% -4%,rgba(139,124,246,.14),transparent 62%),
+    radial-gradient(760px 560px at 55% 108%,rgba(45,212,191,.08),transparent 62%),
+    #07080c !important;
+  background-attachment:fixed !important;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(255,122,26,.45);color:#fff}
+*{scrollbar-color:rgba(255,255,255,.22) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:8px;border:2px solid #07080c}
+::-webkit-scrollbar-track{background:transparent}
+/* 表单控件统一深色玻璃 */
+input,textarea,select{
+  background:rgba(255,255,255,.05) !important;color:var(--ink) !important;
+  border-color:rgba(255,255,255,.14) !important;border-radius:12px;
+}
+input::placeholder,textarea::placeholder{color:#6f6a63 !important}
+input:focus,textarea:focus,select:focus{
+  outline:none;border-color:rgba(255,179,71,.6) !important;
+  box-shadow:0 0 0 3px rgba(255,122,26,.18);
+}
+button{border-radius:12px;transition:transform .25s cubic-bezier(.22,1,.36,1),filter .25s,background .25s}
+button:hover{filter:brightness(1.08)}
+button:active{transform:scale(.97)}
+a{transition:color .2s}
+/* 浮动回首页 */
+#tools-home-pill{
+  position:fixed;left:16px;bottom:16px;z-index:99999;
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  color:#f4f1ea;font-size:13.5px;font-weight:600;
+  padding:10px 16px;border-radius:999px;
+  background:rgba(14,15,21,.78);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(0,0,0,.5);
+  transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+#tools-home-pill:hover{transform:translateY(-2px);border-color:rgba(255,179,71,.55)}
+#tools-home-pill .dot{width:8px;height:8px;border-radius:3px;
+  background:linear-gradient(135deg,#ffb347,#ff7a1a);box-shadow:0 0 10px rgba(255,122,26,.7)}
+@media (prefers-reduced-motion:reduce){
+  button,#tools-home-pill{transition:none}
+}
